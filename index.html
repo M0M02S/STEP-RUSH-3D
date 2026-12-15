@@ -3,28 +3,29 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>ASCEND // ULTIMATE GLOW-UP & EMPIRE CHRONICLES</title>
+<title>ASCEND // ULTIMATE GLOW-UP & EMPIRE ODYSSEY (10 CHAPTERS)</title>
 <style>
   :root {
-    --bg-0: #05060a;
-    --bg-1: #0b0d14;
-    --bg-2: #121624;
-    --bg-3: #1a2034;
-    --panel: rgba(14, 18, 29, 0.90);
-    --panel-solid: #0f1320;
+    --bg-0: #040509;
+    --bg-1: #090c14;
+    --bg-2: #101522;
+    --bg-3: #171e30;
+    --panel: rgba(13, 17, 29, 0.92);
+    --panel-elevated: rgba(20, 26, 44, 0.96);
     --border: rgba(255, 255, 255, 0.09);
-    --border-gold: rgba(245, 194, 107, 0.42);
+    --border-gold: rgba(245, 194, 107, 0.44);
     --gold: #f5c26b;
-    --gold-bright: #ffe4ab;
-    --gold-dim: #9e7634;
+    --gold-bright: #ffe6b0;
+    --gold-dim: #9c722d;
     --cyan: #38bdf8;
     --purple: #a855f7;
     --rose: #fb7185;
     --emerald: #34d399;
-    --text-main: #f4f6fa;
-    --text-sub: #9ea8be;
-    --text-muted: #64708a;
-    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.78);
+    --amber: #fbbf24;
+    --text-main: #f5f7fb;
+    --text-sub: #a3aec4;
+    --text-muted: #66728c;
+    --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.85);
     --radius-lg: 18px;
     --radius-md: 13px;
     --radius-sm: 9px;
@@ -57,9 +58,8 @@
 
   ::-webkit-scrollbar { width: 5px; height: 5px; }
   ::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
-  ::-webkit-scrollbar-thumb { background: rgba(245,194,107,0.32); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb { background: rgba(245,194,107,0.34); border-radius: 99px; }
 
-  /* Ambient Canvas */
   #bg-canvas {
     position: fixed;
     inset: 0;
@@ -77,11 +77,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at 50% 18%, #181e33 0%, #06070c 78%);
+    background: radial-gradient(circle at 50% 18%, #1c233b 0%, #05060b 80%);
     padding: calc(12px + var(--safe-top)) 12px calc(12px + var(--safe-bottom)) 12px;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    transition: opacity 0.38s ease, visibility 0.38s ease;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
   }
   .overlay-screen.hidden {
     opacity: 0;
@@ -94,13 +94,13 @@
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 720px;
+    max-width: 740px;
     margin: auto;
-    background: linear-gradient(165deg, rgba(21, 26, 43, 0.96), rgba(9, 11, 19, 0.98));
+    background: linear-gradient(165deg, rgba(22, 28, 46, 0.97), rgba(8, 10, 18, 0.99));
     border: 1px solid var(--border-gold);
     border-radius: 24px;
     padding: 26px 24px;
-    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.14);
     backdrop-filter: blur(22px);
   }
 
@@ -110,8 +110,8 @@
     gap: 7px;
     padding: 5px 12px;
     border-radius: 99px;
-    background: rgba(245, 194, 107, 0.13);
-    border: 1px solid rgba(245, 194, 107, 0.38);
+    background: rgba(245, 194, 107, 0.14);
+    border: 1px solid rgba(245, 194, 107, 0.4);
     color: var(--gold);
     font-size: 11px;
     font-weight: 800;
@@ -125,7 +125,7 @@
     font-size: clamp(24px, 4.5vw, 38px);
     font-weight: 700;
     margin: 0 0 6px 0;
-    background: linear-gradient(135deg, #fff 10%, var(--gold-bright) 55%, var(--gold) 100%);
+    background: linear-gradient(135deg, #fff 12%, var(--gold-bright) 55%, var(--gold) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -134,7 +134,7 @@
     color: var(--text-sub);
     font-size: 13.5px;
     margin: 0 0 20px 0;
-    line-height: 1.45;
+    line-height: 1.48;
   }
 
   .setup-section-label {
@@ -146,6 +146,7 @@
     margin-bottom: 10px;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
   }
 
@@ -171,12 +172,12 @@
   }
   .choice-tile:hover {
     background: rgba(255, 255, 255, 0.065);
-    border-color: rgba(245, 194, 107, 0.45);
+    border-color: rgba(245, 194, 107, 0.48);
   }
   .choice-tile.selected {
     background: linear-gradient(160deg, rgba(245, 194, 107, 0.18), rgba(245, 194, 107, 0.05));
     border-color: var(--gold);
-    box-shadow: 0 0 24px rgba(245, 194, 107, 0.22);
+    box-shadow: 0 0 24px rgba(245, 194, 107, 0.24);
   }
   .choice-tile .tile-icon { font-size: 26px; line-height: 1; }
   .choice-tile .tile-title { font-weight: 700; font-size: 14.5px; color: var(--text-main); }
@@ -188,10 +189,10 @@
     padding: 14px 20px;
     border: none;
     border-radius: 14px;
-    background: linear-gradient(135deg, #f7ca79 0%, #d49235 100%);
+    background: linear-gradient(135deg, #f8cf80 0%, #d49031 100%);
     color: #090a0e;
     font-weight: 800;
-    font-size: 14px;
+    font-size: 13.5px;
     letter-spacing: 0.7px;
     text-transform: uppercase;
     cursor: pointer;
@@ -205,23 +206,23 @@
   .primary-btn:hover { filter: brightness(1.07); }
   .primary-btn:active { transform: scale(0.97); }
 
-  /* Character Creator Screen - Optimized for both Desktop & Mobile */
+  /* Character Creator */
   .creator-container {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1160px;
     height: 100%;
-    max-height: 820px;
-    background: linear-gradient(165deg, rgba(18, 22, 36, 0.97), rgba(8, 10, 17, 0.99));
+    max-height: 840px;
+    background: linear-gradient(165deg, rgba(18, 23, 38, 0.98), rgba(7, 9, 16, 0.99));
     border: 1px solid var(--border-gold);
     border-radius: 22px;
     display: grid;
-    grid-template-columns: 370px 1fr;
+    grid-template-columns: 380px 1fr;
     overflow: hidden;
     box-shadow: var(--shadow-lg);
   }
 
   .creator-preview-pane {
-    background: radial-gradient(circle at 50% 35%, #232c47 0%, #0c0f1a 82%);
+    background: radial-gradient(circle at 50% 35%, #26314f 0%, #0b0e18 84%);
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
@@ -240,8 +241,8 @@
     justify-content: center;
     position: relative;
     border-radius: 16px;
-    background: radial-gradient(circle at 50% 32%, rgba(245,194,107,0.12), transparent 72%);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: radial-gradient(circle at 50% 32%, rgba(245,194,107,0.13), transparent 72%);
+    border: 1px solid rgba(255,255,255,0.09);
     overflow: hidden;
     margin: 8px 0;
   }
@@ -276,7 +277,6 @@
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
-    transition: all 0.18s;
   }
   .creator-tab-btn.active {
     background: rgba(245, 194, 107, 0.18);
@@ -305,7 +305,7 @@
 
   .hair-card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
     gap: 10px;
     margin-bottom: 16px;
   }
@@ -323,24 +323,16 @@
   }
   .hair-option-card:hover { background: rgba(255,255,255,0.065); }
   .hair-option-card.active {
-    background: rgba(245, 194, 107, 0.16);
+    background: rgba(245, 194, 107, 0.17);
     border-color: var(--gold);
   }
-  .hair-option-card .h-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: #fff;
-  }
+  .hair-option-card .h-title { font-size: 13px; font-weight: 700; color: #fff; }
   .hair-option-card.active .h-title { color: var(--gold-bright); }
-  .hair-option-card .h-sub {
-    font-size: 11px;
-    color: var(--text-sub);
-    line-height: 1.3;
-  }
+  .hair-option-card .h-sub { font-size: 11px; color: var(--text-sub); line-height: 1.3; }
 
   .option-pill-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
     gap: 9px;
     margin-bottom: 16px;
   }
@@ -354,7 +346,6 @@
     font-weight: 600;
     cursor: pointer;
     text-align: center;
-    transition: all 0.16s;
   }
   .option-pill.active {
     background: rgba(245, 194, 107, 0.18);
@@ -367,7 +358,7 @@
     padding: 12px 14px;
     border-radius: 12px;
     border: 1px solid var(--border-gold);
-    background: rgba(0,0,0,0.4);
+    background: rgba(0,0,0,0.42);
     color: #fff;
     font-size: 15px;
     font-weight: 600;
@@ -377,7 +368,7 @@
   }
 
   /* ==========================================================================
-     MAIN GAME SHELL (MOBILE-FIRST + DESKTOP RESPONSIVE)
+     MAIN GAME SHELL
      ========================================================================== */
   #app-shell {
     position: relative;
@@ -387,19 +378,19 @@
     height: 100dvh;
     display: flex;
     flex-direction: column;
-    max-width: 1540px;
+    max-width: 1580px;
     margin: 0 auto;
     padding-top: var(--safe-top);
   }
 
-  /* Top HUD Bar */
+  /* Top HUD */
   .top-hud {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     padding: 8px 14px;
-    background: rgba(10, 13, 22, 0.94);
+    background: rgba(9, 12, 21, 0.95);
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(16px);
     flex-shrink: 0;
@@ -422,7 +413,7 @@
     padding: 3px 9px;
     border-radius: 99px;
     background: rgba(168, 85, 247, 0.18);
-    border: 1px solid rgba(168, 85, 247, 0.42);
+    border: 1px solid rgba(168, 85, 247, 0.45);
     color: #e9d5ff;
     font-size: 10.5px;
     font-weight: 700;
@@ -479,7 +470,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.16s;
   }
   .icon-btn:hover, .icon-btn:active {
     color: #fff;
@@ -492,13 +482,13 @@
     flex: 1;
     min-height: 0;
     display: grid;
-    grid-template-columns: 350px 1fr;
+    grid-template-columns: 355px 1fr;
     gap: 14px;
     padding: 12px 14px;
     overflow: hidden;
   }
 
-  /* Left Sidebar: Live Avatar Mirror */
+  /* Left Sidebar */
   .avatar-sidebar {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -533,37 +523,66 @@
   .avatar-viewport {
     position: relative;
     width: 100%;
-    height: 325px;
+    height: 310px;
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid rgba(255,255,255,0.11);
-    background: radial-gradient(circle at 50% 35%, #1d243b 0%, #0b0e17 85%);
+    background: radial-gradient(circle at 50% 35%, #1e2640 0%, #0a0d16 85%);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     flex-shrink: 0;
   }
 
   .avatar-viewport .aura-glow {
     position: absolute;
     inset: -20%;
-    background: radial-gradient(circle at 50% 45%, rgba(245, 194, 107, 0.28), rgba(168, 85, 247, 0.14) 45%, transparent 72%);
+    background: radial-gradient(circle at 50% 45%, rgba(245, 194, 107, 0.3), rgba(168, 85, 247, 0.16) 45%, transparent 72%);
     opacity: 0;
-    transition: opacity 0.6s ease;
+    transition: opacity 0.5s ease;
     pointer-events: none;
   }
+
+  /* Chapter Roadmap Box inside Sidebar */
+  .roadmap-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(245,194,107,0.25);
+    border-radius: 12px;
+    padding: 10px 11px;
+    margin-bottom: 10px;
+  }
+  .roadmap-title {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .roadmap-req-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+  }
+  .rm-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .rm-item.done { color: var(--emerald); }
+  .rm-item.pending { color: var(--rose); }
 
   .morph-bars {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
-  .morph-row {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
+  .morph-row { display: flex; flex-direction: column; gap: 3px; }
   .morph-row-top {
     display: flex;
     justify-content: space-between;
@@ -619,7 +638,7 @@
 
   .nav-tabs {
     display: flex;
-    background: rgba(8, 10, 17, 0.85);
+    background: rgba(8, 10, 17, 0.88);
     border-bottom: 1px solid var(--border);
     padding: 7px 8px;
     gap: 6px;
@@ -643,7 +662,7 @@
     white-space: nowrap;
   }
   .nav-tab.active {
-    background: linear-gradient(135deg, rgba(245,194,107,0.2), rgba(245,194,107,0.06));
+    background: linear-gradient(135deg, rgba(245,194,107,0.22), rgba(245,194,107,0.06));
     border-color: var(--border-gold);
     color: var(--gold-bright);
   }
@@ -654,24 +673,20 @@
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding: 14px;
-    padding-bottom: calc(18px + var(--safe-bottom));
+    padding-bottom: calc(20px + var(--safe-bottom));
   }
 
   /* Visual Novel Stage */
-  .vn-stage {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .vn-stage { display: flex; flex-direction: column; gap: 12px; }
 
   .scene-backdrop {
     position: relative;
     width: 100%;
-    height: 245px;
+    height: 260px;
     border-radius: 16px;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.14);
-    box-shadow: inset 0 0 60px rgba(0,0,0,0.75);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: inset 0 0 65px rgba(0,0,0,0.78);
     flex-shrink: 0;
   }
 
@@ -682,8 +697,8 @@
     z-index: 4;
     padding: 5px 11px;
     border-radius: 99px;
-    background: rgba(7, 9, 15, 0.82);
-    border: 1px solid rgba(245,194,107,0.3);
+    background: rgba(7, 9, 15, 0.85);
+    border: 1px solid rgba(245,194,107,0.35);
     backdrop-filter: blur(8px);
     font-size: 10.5px;
     font-weight: 700;
@@ -702,29 +717,43 @@
   }
 
   .cast-actor {
-    height: 225px;
-    width: 185px;
+    height: 238px;
+    width: 195px;
     transition: transform 0.35s ease, filter 0.35s ease;
-    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.8));
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.82));
   }
   .cast-actor.dimmed {
-    filter: brightness(0.55) drop-shadow(0 12px 24px rgba(0,0,0,0.8));
+    filter: brightness(0.55) drop-shadow(0 12px 24px rgba(0,0,0,0.82));
     transform: scale(0.95);
   }
   .cast-actor.speaking {
     transform: scale(1.03) translateY(-3px);
-    filter: brightness(1.06) drop-shadow(0 14px 28px rgba(245,194,107,0.32));
+    filter: brightness(1.06) drop-shadow(0 14px 28px rgba(245,194,107,0.34));
   }
 
   .dialogue-card {
-    background: linear-gradient(180deg, rgba(19, 24, 39, 0.95), rgba(10, 13, 22, 0.98));
+    background: linear-gradient(180deg, rgba(19, 25, 42, 0.96), rgba(10, 13, 22, 0.99));
     border: 1px solid var(--border-gold);
     border-radius: 16px;
     padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  }
+
+  .next-goal-banner {
+    background: rgba(245, 194, 107, 0.09);
+    border: 1px dashed rgba(245, 194, 107, 0.4);
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 12px;
+    color: var(--gold-bright);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .speaker-header {
@@ -743,19 +772,15 @@
   }
   .dialogue-text {
     font-size: 14.5px;
-    line-height: 1.6;
+    line-height: 1.62;
     color: var(--text-main);
     margin: 0;
   }
 
-  .dialogue-choices {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
+  .dialogue-choices { display: flex; flex-direction: column; gap: 9px; }
   .story-choice-btn {
     width: 100%;
-    min-height: 50px;
+    min-height: 52px;
     text-align: left;
     padding: 13px 15px;
     border-radius: 12px;
@@ -775,16 +800,13 @@
     background: rgba(245, 194, 107, 0.16);
     border-color: var(--gold);
   }
-  .story-choice-btn:disabled {
-    opacity: 0.48;
-    cursor: not-allowed;
-  }
+  .story-choice-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .req-badge {
     font-size: 11px;
     font-family: var(--font-mono);
     padding: 4px 8px;
     border-radius: 6px;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0.52);
     border: 1px solid rgba(255,255,255,0.14);
     white-space: nowrap;
     flex-shrink: 0;
@@ -795,12 +817,12 @@
   /* Cards Grid */
   .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
     gap: 11px;
   }
 
   .action-card {
-    background: linear-gradient(165deg, rgba(23, 29, 47, 0.9), rgba(12, 15, 25, 0.96));
+    background: linear-gradient(165deg, rgba(23, 30, 49, 0.92), rgba(11, 14, 24, 0.97));
     border: 1px solid var(--border);
     border-radius: 15px;
     padding: 14px;
@@ -811,14 +833,10 @@
   }
   .action-card.owned {
     border-color: rgba(52, 211, 153, 0.48);
-    background: linear-gradient(165deg, rgba(16, 44, 37, 0.7), rgba(12, 15, 25, 0.96));
+    background: linear-gradient(165deg, rgba(16, 44, 37, 0.72), rgba(11, 14, 24, 0.97));
   }
 
-  .card-top {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
+  .card-top { display: flex; align-items: flex-start; gap: 10px; }
   .card-icon {
     width: 40px;
     height: 40px;
@@ -837,10 +855,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 11.5px;
+    font-size: 11px;
     font-family: var(--font-mono);
     color: var(--gold);
-    background: rgba(0,0,0,0.32);
+    background: rgba(0,0,0,0.35);
     padding: 6px 10px;
     border-radius: 8px;
   }
@@ -908,22 +926,9 @@
     cursor: pointer;
   }
 
-  /* Animated Cutscene Modal */
-  #cutscene-overlay {
-    z-index: 2000;
-    background: #030407;
-    flex-direction: column;
-    padding: 0;
-  }
-  .cutscene-stage {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-  }
+  /* Cutscene Modal */
+  #cutscene-overlay { z-index: 2000; background: #030407; flex-direction: column; padding: 0; }
+  .cutscene-stage { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
   .letterbox-bar {
     width: 100%;
     min-height: calc(50px + var(--safe-top));
@@ -941,13 +946,7 @@
     min-height: calc(66px + var(--safe-bottom));
     padding: 0 18px var(--safe-bottom) 18px;
   }
-  #cutscene-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-  }
+  #cutscene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
   .cutscene-caption-box {
     position: relative;
     z-index: 8;
@@ -963,34 +962,15 @@
     box-shadow: 0 20px 60px rgba(0,0,0,0.92);
     animation: fadeSlideUp 0.45s ease;
   }
-  .cutscene-chapter-tag {
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 5px;
-  }
-  .cutscene-headline {
-    font-family: var(--font-serif);
-    font-size: clamp(19px, 4vw, 27px);
-    font-weight: 700;
-    color: #fff;
-    margin: 0 0 8px 0;
-  }
-  .cutscene-body {
-    font-size: 14px;
-    line-height: 1.55;
-    color: #dbe1ed;
-    margin: 0;
-  }
+  .cutscene-chapter-tag { font-size: 10.5px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+  .cutscene-headline { font-family: var(--font-serif); font-size: clamp(19px, 4vw, 27px); font-weight: 700; color: #fff; margin: 0 0 8px 0; }
+  .cutscene-body { font-size: 14px; line-height: 1.55; color: #dbe1ed; margin: 0; }
 
   @keyframes fadeSlideUp {
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Toast */
   #toast-container {
     position: fixed;
     top: calc(58px + var(--safe-top));
@@ -1017,7 +997,6 @@
     animation: fadeSlideUp 0.22s ease;
   }
 
-  /* Keyboard Shortcut Hints */
   .kbd-hint {
     display: inline-block;
     padding: 2px 5px;
@@ -1032,13 +1011,10 @@
   body.mode-touch .buy-btn { min-height: 48px; font-size: 13.5px; }
   body.mode-touch .story-choice-btn { min-height: 54px; font-size: 14px; }
 
-  /* ==========================================================================
-     MOBILE & TABLET SPECIFIC OVERRIDES (NO TRAPPED SCROLLING, COMPACT HUD)
-     ========================================================================== */
   @media (max-width: 920px) {
     .creator-container {
       grid-template-columns: 1fr;
-      grid-template-rows: 235px 1fr;
+      grid-template-rows: 225px 1fr;
       height: 100%;
       max-height: none;
       border-radius: 18px;
@@ -1050,80 +1026,22 @@
       flex-direction: row;
       gap: 12px;
     }
-    .mirror-frame {
-      width: 175px;
-      height: 205px;
-      flex: none;
-      margin: 0;
-    }
-    .creator-preview-info {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-    }
-    .creator-controls-pane {
-      padding: 14px 16px;
-    }
+    .mirror-frame { width: 165px; height: 200px; flex: none; margin: 0; }
+    .creator-preview-info { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .creator-controls-pane { padding: 14px 16px; }
 
-    /* Main Workspace Mobile Layout: Compact Horizontal Avatar Card + Bottom Fixed Nav Bar */
-    .top-hud {
-      padding: 7px 10px;
-      flex-wrap: wrap;
-    }
-    .hud-stats-row {
-      order: 3;
-      width: 100%;
-      justify-content: space-between;
-      padding-top: 4px;
-    }
-    .stat-chip {
-      flex: 1;
-      justify-content: center;
-      padding: 5px 6px;
-      font-size: 11px;
-    }
+    .top-hud { padding: 7px 10px; flex-wrap: wrap; }
+    .hud-stats-row { order: 3; width: 100%; justify-content: space-between; padding-top: 4px; }
+    .stat-chip { flex: 1; justify-content: center; padding: 5px 6px; font-size: 11px; }
     .stat-label-text { display: none; }
 
-    .main-workspace {
-      display: flex;
-      flex-direction: column;
-      padding: 8px 10px 0 10px;
-      gap: 8px;
-    }
+    .main-workspace { display: flex; flex-direction: column; padding: 8px 10px 0 10px; gap: 8px; }
+    .avatar-sidebar { flex-direction: row; align-items: center; padding: 8px 10px; gap: 10px; flex-shrink: 0; overflow: visible; }
+    .avatar-viewport { width: 92px; height: 114px; margin-bottom: 0; border-radius: 12px; }
+    .avatar-details-col { flex: 1; min-width: 0; }
+    .roadmap-box, .equipped-summary { display: none; }
 
-    .avatar-sidebar {
-      flex-direction: row;
-      align-items: center;
-      padding: 8px 10px;
-      gap: 10px;
-      flex-shrink: 0;
-      overflow: visible;
-    }
-    .avatar-viewport {
-      width: 96px;
-      height: 116px;
-      margin-bottom: 0;
-      border-radius: 12px;
-    }
-    .avatar-details-col {
-      flex: 1;
-      min-width: 0;
-    }
-    .equipped-summary {
-      display: none;
-    }
-
-    .right-stage {
-      flex: 1;
-      min-height: 0;
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
-      border-bottom: none;
-    }
-
-    /* Bottom Ergonomic Thumb Navigation Bar on Mobile/Tablet */
+    .right-stage { flex: 1; min-height: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: none; }
     .nav-tabs {
       order: 2;
       padding: 6px 8px calc(6px + var(--safe-bottom)) 8px;
@@ -1132,27 +1050,11 @@
       background: rgba(8, 10, 17, 0.98);
       gap: 5px;
     }
-    .nav-tab {
-      flex-direction: column;
-      gap: 2px;
-      padding: 7px 4px;
-      font-size: 11px;
-      min-width: 0;
-    }
-    .tab-content-area {
-      order: 1;
-      padding: 12px;
-    }
-    .scene-backdrop {
-      height: 195px;
-    }
-    .cast-actor {
-      width: 145px;
-      height: 185px;
-    }
-    .cards-grid {
-      grid-template-columns: 1fr;
-    }
+    .nav-tab { flex-direction: column; gap: 2px; padding: 7px 4px; font-size: 11px; min-width: 0; }
+    .tab-content-area { order: 1; padding: 12px; }
+    .scene-backdrop { height: 195px; }
+    .cast-actor { width: 145px; height: 185px; }
+    .cards-grid { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 520px) {
@@ -1170,21 +1072,21 @@
 <!-- STEP 1: DEVICE & LANGUAGE GATE -->
 <div id="setup-overlay" class="overlay-screen">
   <div class="setup-card">
-    <div class="brand-badge">✦ CINEMATIC EDITION // 60FPS</div>
+    <div class="brand-badge">✦ 10-CHAPTER ODYSSEY // ULTRA EDITION</div>
     <h1 class="setup-title" id="setup-heading">ASCEND: THE GLOW UP</h1>
-    <p class="setup-subtitle" id="setup-sub">Configure your controls and language before stepping into the story.</p>
+    <p class="setup-subtitle" id="setup-sub">Select your preferred language and control interface before entering the story.</p>
 
     <div class="setup-section-label">1. <span id="lbl-lang">Language / Sprache</span></div>
     <div class="choice-grid-2" id="lang-choices">
       <div class="choice-tile selected" data-lang="en" onclick="selectLanguage('en')">
         <div class="tile-icon">🇬🇧</div>
         <div class="tile-title">English (Default)</div>
-        <div class="tile-desc">Original cinematic script & full UI</div>
+        <div class="tile-desc">Original 10-chapter script & full UI</div>
       </div>
       <div class="choice-tile" data-lang="de" onclick="selectLanguage('de')">
         <div class="tile-icon">🇩🇪</div>
         <div class="tile-title">Deutsch</div>
-        <div class="tile-desc">Komplette deutsche Story & Oberfläche</div>
+        <div class="tile-desc">Komplette deutsche 10-Kapitel-Story & UI</div>
       </div>
     </div>
 
@@ -1198,7 +1100,7 @@
       <div class="choice-tile" data-device="touch" onclick="selectDevice('touch')">
         <div class="tile-icon">📱</div>
         <div class="tile-title" id="dev-touch-title">Mobile & Tablet</div>
-        <div class="tile-desc" id="dev-touch-desc">Bottom thumb navigation, enlarged touch buttons & zero-zoom</div>
+        <div class="tile-desc" id="dev-touch-desc">Bottom thumb bar, large touch buttons & zero-zoom</div>
       </div>
     </div>
 
@@ -1216,14 +1118,14 @@
       <div class="creator-preview-info" style="text-align:center;">
         <div><span class="brand-badge" style="margin:0;" id="badge-live-preview">LIVE MIRROR</span></div>
         <div style="font-size:11.5px; color:var(--text-sub); margin-top:4px;" id="creator-mirror-hint">
-          Every change updates your character live across all cutscenes.
+          Every change updates your character live across all scenes & cutscenes.
         </div>
       </div>
     </div>
 
     <div class="creator-controls-pane">
       <h2 class="setup-title" style="font-size:23px; margin-bottom:2px;" id="creator-title">Design Your Protagonist</h2>
-      <p class="setup-subtitle" style="margin-bottom:10px; font-size:12.5px;" id="creator-desc">Customize skin tone, eyes, hair, mouth, brows, and starter outfit.</p>
+      <p class="setup-subtitle" style="margin-bottom:10px; font-size:12.5px;" id="creator-desc">Customize hair, skin tone, eyes, mouth, brows, and starter drip.</p>
 
       <input type="text" id="player-name-input" class="name-input-box" maxlength="18" value="Leo" placeholder="Enter your name..." oninput="updateCreatorName(this.value)" />
 
@@ -1271,16 +1173,15 @@
 
 <!-- MAIN GAME APPLICATION -->
 <div id="app-shell">
-  <!-- TOP HUD -->
   <header class="top-hud">
     <div class="hud-brand">
       <span class="hud-logo">ASCEND</span>
-      <span class="chapter-pill" id="hud-chapter-pill">CH. 1 // THE REJECTION</span>
+      <span class="chapter-pill" id="hud-chapter-pill">CH. 1/10 // THE REJECTION</span>
     </div>
 
     <div class="hud-stats-row">
       <div class="stat-chip cash">💰 <span class="stat-label-text" id="lbl-hud-cash">Cash:</span> <span class="val" id="val-cash">$45</span></div>
-      <div class="stat-chip looks">💎 <span class="stat-label-text" id="lbl-hud-looks">Aesthetics:</span> <span class="val" id="val-looks">10</span></div>
+      <div class="stat-chip looks">💎 <span class="stat-label-text" id="lbl-hud-looks">Looks:</span> <span class="val" id="val-looks">10</span></div>
       <div class="stat-chip aura">⚡ <span class="stat-label-text" id="lbl-hud-aura">Aura:</span> <span class="val" id="val-aura">8</span></div>
       <div class="stat-chip energy">🔋 <span class="stat-label-text" id="lbl-hud-energy">Energy:</span> <span class="val" id="val-energy">100/100</span></div>
     </div>
@@ -1293,9 +1194,8 @@
     </div>
   </header>
 
-  <!-- WORKSPACE -->
   <main class="main-workspace">
-    <!-- LEFT SIDEBAR: LIVE MORPHING CHARACTER MIRROR -->
+    <!-- LEFT SIDEBAR: LIVE MORPHING MIRROR + NEXT CHAPTER REQUIREMENTS -->
     <aside class="avatar-sidebar">
       <div class="avatar-viewport" id="main-avatar-mount">
         <div class="aura-glow" id="avatar-aura-glow"></div>
@@ -1304,8 +1204,11 @@
       <div class="avatar-details-col">
         <div class="avatar-stage-header">
           <strong style="font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebar-char-name">Leo</strong>
-          <span class="tier-badge" id="sidebar-tier-badge">TIER 1: INVISIBLE</span>
+          <span class="tier-badge" id="sidebar-tier-badge">STAGE 1: INVISIBLE</span>
         </div>
+
+        <!-- Next Chapter Progress Tracker -->
+        <div class="roadmap-box" id="sidebar-roadmap-box"></div>
 
         <div class="morph-bars">
           <div class="morph-row">
@@ -1343,7 +1246,7 @@
       </div>
     </aside>
 
-    <!-- RIGHT STAGE: TABS & GAMEPLAY -->
+    <!-- RIGHT STAGE -->
     <section class="right-stage">
       <nav class="nav-tabs">
         <button class="nav-tab active" data-tab="story" onclick="switchTab('story')">
@@ -1374,23 +1277,23 @@
 const I18N = {
   en: {
     setupHeading: "ASCEND: THE GLOW UP",
-    setupSub: "Select your preferred language and control interface before entering the story.",
+    setupSub: "Select your preferred language and control interface before entering the 10-chapter story.",
     lblLang: "Language / Sprache",
     lblDevice: "Control Mode / Steuerung",
     devPcTitle: "Keyboard & Mouse",
     devPcDesc: "Precision hover states & hotkeys (1-4, Space, Enter)",
     devTouchTitle: "Mobile & Tablet",
-    devTouchDesc: "Bottom thumb bar, large touch buttons & responsive mobile layout",
+    devTouchDesc: "Bottom thumb bar, large touch buttons & zero-zoom",
     btnToCreator: "CONTINUE TO CHARACTER STUDIO →",
     badgeLivePreview: "LIVE MIRROR",
     creatorTitle: "Design Your Protagonist",
-    creatorDesc: "Customize hair, skin tone, eyes, mouth, brows, and starter outfit in real time.",
-    creatorMirrorHint: "Every trait updates live and carries into all story scenes & cutscenes.",
+    creatorDesc: "Customize hair, skin tone, eyes, mouth, brows, and starter drip in real time.",
+    creatorMirrorHint: "Every change updates live and carries into all 10 chapters & cutscenes.",
     ctabSkin: "Skin Tone",
     ctabEyes: "Eyes & Brows",
     ctabHair: "Hair & Color",
     ctabMouth: "Mouth & Nose",
-    ctabStyle: "Outfit & Jewelry",
+    ctabStyle: "Outfit & Drip",
     btnStartStory: "BEGIN CHAPTER 1: THE REJECTION →",
     tabStory: "Story",
     tabGlowup: "Glow-Up",
@@ -1406,44 +1309,50 @@ const I18N = {
     btnNextCs: "NEXT SCENE →",
     btnFinishCs: "ENTER SCENE ▶",
     btnSkipCs: "SKIP ⏭",
-    workBtn: "GRIND FREELANCE SHIFT",
+    workBtn: "GRIND HUSTLE SHIFT",
     restBtn: "DEEP SLEEP (+100 ENERGY)",
     passiveIncome: "Passive Income",
     perSec: "/sec",
-    owned: "EQUIPPED / OWNED",
+    owned: "EQUIPPED",
     equip: "EQUIP",
     buy: "PURCHASE",
-    train: "TRAIN",
+    train: "UPGRADE",
+    nextChReqTitle: "NEXT CHAPTER REQUIREMENTS",
+    noReqNow: "Ready to advance! Choose your story action.",
     tiers: [
-      "TIER 1: INVISIBLE",
-      "TIER 2: AWAKENING",
-      "TIER 3: SCULPTED",
-      "TIER 4: MOGGER",
-      "TIER 5: APEX ICON"
+      "STAGE 1: INVISIBLE",
+      "STAGE 2: AWAKENING",
+      "STAGE 3: CHISELED",
+      "STAGE 4: MOGGER",
+      "STAGE 5: SOVEREIGN ICON"
     ],
     chapters: [
-      "CH. 1 // THE REJECTION",
-      "CH. 2 // MENTOR VESPER",
-      "CH. 3 // BONE & IRON",
-      "CH. 4 // FIRST MILLION",
-      "CH. 5 // THE PENTHOUSE GALA",
-      "EPILOGUE // UNTOLD EMPIRE"
+      "CH. 1/10 // THE REJECTION",
+      "CH. 2/10 // MENTOR VESPER",
+      "CH. 3/10 // JAWLINE & IRON",
+      "CH. 4/10 // FIRST VELVET SUIT",
+      "CH. 5/10 // MIDNIGHT HUSTLE",
+      "CH. 6/10 // CHROME & DIAMONDS",
+      "CH. 7/10 // VIP PENTHOUSE",
+      "CH. 8/10 // RIVAL CHALLENGE",
+      "CH. 9/10 // SKYLINE GALA",
+      "CH. 10/10 // THE CROWN & FINALE"
     ]
   },
   de: {
     setupHeading: "ASCEND: THE GLOW UP",
-    setupSub: "Wähle zuerst deine Sprache und deine Steuerung aus, bevor das Spiel startet.",
+    setupSub: "Wähle zuerst deine Sprache und deine Steuerung aus, bevor die 10-Kapitel-Story startet.",
     lblLang: "Sprache / Language",
     lblDevice: "Steuerung / Control Mode",
     devPcTitle: "Tastatur & Maus",
     devPcDesc: "Präzise Maussteuerung & Tastenkürzel (1-4, Leertaste, Enter)",
     devTouchTitle: "Handy & Tablet",
-    devTouchDesc: "Untere Daumen-Navigation, große Touch-Buttons & Handy-Ansicht",
+    devTouchDesc: "Untere Daumen-Leiste, große Touch-Buttons & kein Zoom",
     btnToCreator: "WEITER ZUM CHARAKTER-EDITOR →",
     badgeLivePreview: "LIVE-VORSCHAU",
     creatorTitle: "Erstelle deinen Charakter",
     creatorDesc: "Passe Haare, Hautfarbe, Augen, Mund, Brauen und Outfit live an.",
-    creatorMirrorHint: "Jede Änderung siehst du sofort in der Vorschau und in allen Cutscenes.",
+    creatorMirrorHint: "Jede Änderung siehst du live und in allen 10 Kapiteln & Cutscenes.",
     ctabSkin: "Hautfarbe",
     ctabEyes: "Augen & Brauen",
     ctabHair: "Haare & Farbe",
@@ -1464,14 +1373,16 @@ const I18N = {
     btnNextCs: "NÄCHSTE SZENE →",
     btnFinishCs: "WEITER ZUR STORY ▶",
     btnSkipCs: "ÜBERSPRINGEN ⏭",
-    workBtn: "NEBENJOB ARBEITEN",
+    workBtn: "HUSTLE-SCHICHT ARBEITEN",
     restBtn: "SCHLAFEN (+100 ENERGIE)",
     passiveIncome: "Passives Einkommen",
     perSec: "/Sek",
     owned: "AUSGERÜSTET",
     equip: "ANZIEHEN",
     buy: "KAUFEN",
-    train: "TRAINIEREN",
+    train: "UPGRADEN",
+    nextChReqTitle: "BEDINGUNGEN FÜR WEITER",
+    noReqNow: "Bereit für den nächsten Schritt! Wähle eine Option.",
     tiers: [
       "STUFE 1: UNSICHTBAR",
       "STUFE 2: ERWACHEN",
@@ -1480,18 +1391,22 @@ const I18N = {
       "STUFE 5: APEX LEGENDE"
     ],
     chapters: [
-      "KAP. 1 // DER KORB",
-      "KAP. 2 // MENTOR VESPER",
-      "KAP. 3 // EISEN & JAWLINE",
-      "KAP. 4 // DIE ERSTE MILLION",
-      "KAP. 5 // DIE PENTHOUSE-GALA",
-      "EPILOG // UNENDLICHES IMPERIUM"
+      "KAP. 1/10 // DER KORB",
+      "KAP. 2/10 // MENTOR VESPER",
+      "KAP. 3/10 // JAWLINE & EISEN",
+      "KAP. 4/10 // ERSTER ANZUG",
+      "KAP. 5/10 // NACHT-HUSTLE",
+      "KAP. 6/10 // CHROM & DIAMANTEN",
+      "KAP. 7/10 // VIP-PENTHOUSE",
+      "KAP. 8/10 // DAS DUELL",
+      "KAP. 9/10 // SKYLINE-GALA",
+      "KAP. 10/10 // KRONE & FINALE"
     ]
   }
 };
 
 /* ============================================================================
-   2. CHARACTER CUSTOMIZATION CATALOGS (ANATOMICALLY FITTED HAIR & DETAILS)
+   2. CHARACTER CUSTOMIZATION CATALOGS (DETAILED SCULPTED HAIR & FEATURES)
    ============================================================================ */
 const SKIN_TONES = [
   { id: 'porcelain', name: { en: 'Very Fair', de: 'Sehr Weiß' }, base: '#f9e4d4', shadow: '#deb79c', highlight: '#fff4ec' },
@@ -1531,33 +1446,33 @@ const BROW_STYLES = [
 const HAIR_STYLES = [
   {
     id: 'messy',
-    name: { en: 'Textured Fringe', de: 'Textured Fringe (Lockig)' },
-    desc: { en: 'Voluminous messy locks falling over the forehead with tapered sides', de: 'Voluminöse, lockige Strähnen über der Stirn mit sauberen Seiten' }
+    name: { en: 'Curly Textured Fringe', de: 'Lockige Textured Fringe' },
+    desc: { en: 'Layered curly strands resting over the forehead with tapered sides', de: 'Lockige Strähnen über der Stirn mit sauber getrimmten Seiten' }
   },
   {
     id: 'curtains',
-    name: { en: 'Middle Part Curtains', de: 'Mittelscheitel (Curtains)' },
-    desc: { en: 'Classic center-parted flowing locks framing both temples', de: 'Klassischer Mittelscheitel mit weich fallenden Strähnen an den Schläfen' }
+    name: { en: 'Flowing Center Curtains', de: 'Fließender Mittelscheitel' },
+    desc: { en: 'Parted down the middle with curved locks framing both cheeks', de: 'Sauberer Mittelscheitel mit geschwungenen Strähnen an den Seiten' }
   },
   {
     id: 'fade',
-    name: { en: 'Clean Skin Fade & Crop', de: 'Skin Fade & Crop' },
-    desc: { en: 'Razor-sharp skin-faded sides with a neat cropped top', de: 'Messerscharf rasierte Seiten (Fade) mit kurzem, strukturiertem Deckhaar' }
+    name: { en: 'Razor Skin Fade & Crop', de: 'Skin Fade & Crop' },
+    desc: { en: 'Gradual skin fade on the sides with a textured forward crop', de: 'Weicher Übergang an den Seiten mit strukturiertem Deckhaar' }
   },
   {
     id: 'slick',
-    name: { en: 'Old Money Slick Back', de: 'Slick Back (Zurückgegelt)' },
-    desc: { en: 'Swept back with high volume and clean sideburns', de: 'Elegant nach hinten gestyltes Haar mit Volumen und sauberen Konturen' }
+    name: { en: 'Sculpted Slick Back', de: 'Gestylter Slick Back' },
+    desc: { en: 'Sleek combed-back volume with sharp temple contours', de: 'Glatt nach hinten gekämmtes Volumen mit klaren Konturen' }
   },
   {
     id: 'locs',
-    name: { en: 'Dreadlocks / Braids', de: 'Dreadlocks / Braids' },
-    desc: { en: 'Structured crown twists & locs draping past the ears', de: 'Geflochtene Dreadlocks mit sauberem Ansatz, die seitlich herabfallen' }
+    name: { en: 'Braided Locs / Twists', de: 'Geflochtene Locs / Twists' },
+    desc: { en: 'Defined crown twists and hanging locs beside the ears', de: 'Saubere Twists am Oberkopf mit fallenden Locs neben den Ohren' }
   },
   {
     id: 'buzz',
-    name: { en: 'Sharp Buzzcut & Lineup', de: 'Buzzcut mit Kontur' },
-    desc: { en: 'Ultra-clean military buzz with a crisp geometric hairline', de: 'Sehr kurzer Maschinenschnitt mit messerscharfer Haarlinie' }
+    name: { en: 'Crisp Buzz & Lineup', de: 'Buzzcut mit Kontur' },
+    desc: { en: 'Short buzzed crown hugging the skull with sharp forehead edge', de: 'Kurzer Buzzcut eng am Kopf mit scharfer Stirnkontur' }
   }
 ];
 
@@ -1584,7 +1499,7 @@ const NOSE_STYLES = [
 ];
 
 /* ============================================================================
-   3. GAME STATE & PROGRESSION DATA
+   3. GAME STATE, 10 UPGRADES, 6 VENTURES, 8 OUTFITS & 8 JEWELRY ITEMS
    ============================================================================ */
 const DEFAULT_STATE = {
   lang: 'en',
@@ -1604,16 +1519,16 @@ const DEFAULT_STATE = {
     jewelry: 'none'
   },
   stats: {
-    cash: 45,
+    cash: 50,
     looks: 10,
     aura: 8,
     energy: 100,
     maxEnergy: 100,
-    jawlineLevel: 1,
-    physiqueLevel: 1,
-    skincareLevel: 1,
-    mindsetLevel: 1,
-    workClickPower: 18
+    jawlineLevel: 0,
+    physiqueLevel: 0,
+    skincareLevel: 0,
+    mindsetLevel: 0,
+    workClickPower: 22
   },
   story: {
     chapter: 1,
@@ -1630,264 +1545,203 @@ const DEFAULT_STATE = {
 
 let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
 
-/* Glow-Up Training Protocols */
+/* 10 Glow-Up Upgrades with Clear Visual & Stat Effects */
 const GLOWUP_PROTOCOLS = [
   {
-    id: 'mewing_masseter',
+    id: 'mewing_tongue',
+    icon: '👅',
+    name: { en: 'Full-Palate Mewing Posture', de: 'Gaumen-Mewing Haltung' },
+    desc: { en: 'Rests the entire tongue on the roof of the mouth to lift the maxilla and define the jawline.', de: 'Legt die Zunge an den Gaumen an, um Oberkiefer und Jawline zu definieren.' },
+    baseCost: 20, costMult: 1.38, energyCost: 10, looksGain: 6, auraGain: 3, morphKey: 'jawlineLevel'
+  },
+  {
+    id: 'masseter_chew',
     icon: '🗿',
-    name: { en: 'Orthotropic Mewing & Masseter Sculpt', de: 'Mewing & Masseter-Kiefertraining' },
-    desc: { en: 'Correct tongue posture & hard chewing to carve razor-sharp gonial angles and hollow cheeks.', de: 'Perfekte Zungenhaltung & Kiefertraining für messerscharfe Jawline und Hollow Cheeks.' },
-    baseCost: 25,
-    costMult: 1.42,
-    energyCost: 15,
-    looksGain: 6,
-    auraGain: 3,
-    morphKey: 'jawlineLevel'
+    name: { en: 'Masseter Jaw-Chisel Training', de: 'Masseter Kiefer-Training' },
+    desc: { en: 'Targeted jaw conditioning to sharpen gonial angles and carve hollow cheekbones.', de: 'Gezieltes Kiefertraining für scharfe Kieferwinkel und Hollow Cheeks.' },
+    baseCost: 45, costMult: 1.42, energyCost: 14, looksGain: 9, auraGain: 4, morphKey: 'jawlineLevel'
   },
   {
-    id: 'skincare_peptides',
+    id: 'double_cleansing',
+    icon: '🧼',
+    name: { en: 'Oil & Salicylic Double Cleanse', de: 'Doppelte Gesichtsreinigung' },
+    desc: { en: 'Clears pores, removes buildup, and smooths skin tone.', de: 'Befreit die Poren und sorgt für ein glatteres Hautbild.' },
+    baseCost: 35, costMult: 1.40, energyCost: 8, looksGain: 7, auraGain: 2, morphKey: 'skincareLevel'
+  },
+  {
+    id: 'retinoid_vitc',
     icon: '✨',
-    name: { en: 'Retinoid, Ice Plunge & Peptide Stack', de: 'Skincare, Eisbad & Kollagen-Protokoll' },
-    desc: { en: 'Eliminates dark under-eye circles, tightens skin texture, and adds healthy golden-hour glow.', de: 'Beseitigt Augenringe, strafft die Haut und sorgt für einen makellosen Teint.' },
-    baseCost: 40,
-    costMult: 1.45,
-    energyCost: 12,
-    looksGain: 8,
-    auraGain: 4,
-    morphKey: 'skincareLevel'
+    name: { en: 'Retinoid, Vitamin C & SPF 50', de: 'Retinol, Vitamin C & Sonnenschutz' },
+    desc: { en: 'Boosts collagen, fades under-eye shadows, and creates a glass-skin sheen.', de: 'Fördert Kollagen, mindert Augenringe und gibt einen klaren Glow.' },
+    baseCost: 85, costMult: 1.45, energyCost: 12, looksGain: 12, auraGain: 5, morphKey: 'skincareLevel'
   },
   {
-    id: 'hypertrophy_v_taper',
+    id: 'ice_cryo_facial',
+    icon: '🧊',
+    name: { en: 'Cryo Ice-Bowl & Lymphatic Drain', de: 'Eisbad & Lymphdrainage' },
+    desc: { en: 'Depuffs morning water retention so facial bones pop immediately.', de: 'Reduziert Wassereinlagerungen, damit Konturen klarer hervortreten.' },
+    baseCost: 140, costMult: 1.48, energyCost: 15, looksGain: 15, auraGain: 7, morphKey: 'jawlineLevel'
+  },
+  {
+    id: 'shoulder_v_taper',
     icon: '🏋️',
-    name: { en: 'V-Taper Hypertrophy & Neck Training', de: 'V-Taper Krafttraining & Nacken-Workout' },
-    desc: { en: 'Builds broad lateral delts, thick neck, and dominant upright posture.', de: 'Baut breite Schultern, einen starken Nacken und eine dominante Körperhaltung auf.' },
-    baseCost: 65,
-    costMult: 1.48,
-    energyCost: 24,
-    looksGain: 11,
-    auraGain: 7,
-    morphKey: 'physiqueLevel'
+    name: { en: 'Lateral Delt & V-Taper Sculpt', de: 'Schulter- & V-Taper Training' },
+    desc: { en: 'Widens shoulder caps and narrows the waist for an athletic silhouette.', de: 'Verbreitert die Schultern und formt eine athletische V-Linie.' },
+    baseCost: 90, costMult: 1.45, energyCost: 20, looksGain: 14, auraGain: 8, morphKey: 'physiqueLevel'
   },
   {
-    id: 'vesper_stoic_frame',
-    icon: '🧠',
-    name: { en: 'Vesper’s Dark Psychology & Vocal Resonance', de: 'Vespers Aura-Training & Tiefe Stimme' },
-    desc: { en: 'Master unshakeable eye contact, slow deliberate speech, and magnetic presence.', de: 'Meistere unerschütterlichen Blickkontakt, ruhige Stimme und magnetische Präsenz.' },
-    baseCost: 110,
-    costMult: 1.52,
-    energyCost: 18,
-    looksGain: 5,
-    auraGain: 15,
-    morphKey: 'mindsetLevel'
+    id: 'neck_harness',
+    icon: '🦾',
+    name: { en: 'Thick Neck & Trap Architecture', de: 'Nacken- & Trapez-Training' },
+    desc: { en: 'Builds strong neck columns and upright posture that commands respect.', de: 'Stärkt Nacken und aufrechte Haltung für mehr Präsenz.' },
+    baseCost: 190, costMult: 1.50, energyCost: 22, looksGain: 18, auraGain: 12, morphKey: 'physiqueLevel'
   },
   {
-    id: 'model_grooming',
-    icon: '✂️',
-    name: { en: 'Celebrity Barber & Eyebrow Architecture', de: 'Star-Friseur & Augenbrauen-Styling' },
-    desc: { en: 'Precision facial-third framing that maximizes eye area symmetry and contrast.', de: 'Präziser Haarschnitt und Augenbrauen-Formung für maximale Gesichtssymmetrie.' },
-    baseCost: 220,
-    costMult: 1.58,
-    energyCost: 10,
-    looksGain: 18,
-    auraGain: 12,
-    morphKey: 'jawlineLevel'
+    id: 'hunter_brow_groom',
+    icon: '👁️',
+    name: { en: 'Brow Lamination & Eye-Area Framing', de: 'Augenbrauen- & Augen-Styling' },
+    desc: { en: 'Sharpens brow symmetry and intensifies eye-area contrast.', de: 'Schärft Brauensymmetrie und betont die Augenpartie.' },
+    baseCost: 260, costMult: 1.52, energyCost: 10, looksGain: 22, auraGain: 14, morphKey: 'skincareLevel'
+  },
+  {
+    id: 'vesper_frame_aura',
+    icon: '🔥',
+    name: { en: 'Vesper Unshakeable Frame & Voice', de: 'Vespers Souveräne Aura & Stimme' },
+    desc: { en: 'Calm posture, slow cadence, and magnetic confidence in every room.', de: 'Ruhige Haltung, tiefe Stimme und magnetische Ausstrahlung.' },
+    baseCost: 380, costMult: 1.55, energyCost: 18, looksGain: 12, auraGain: 26, morphKey: 'mindsetLevel'
+  },
+  {
+    id: 'apex_bio_stack',
+    icon: '🧬',
+    name: { en: 'Apex Cellular Recovery & Longevity', de: 'Apex Regeneration & Longevity' },
+    desc: { en: 'Peak recovery protocol unlocking maximum physical & aesthetic polish.', de: 'Maximale Regeneration für höchste Ästhetik und Ausstrahlung.' },
+    baseCost: 750, costMult: 1.60, energyCost: 25, looksGain: 32, auraGain: 30, morphKey: 'physiqueLevel'
   }
 ];
 
-/* Wealth & Empire Businesses */
+/* 6 Empire Ventures */
 const EMPIRE_VENTURES = [
   {
-    id: 'resell_watches',
+    id: 'street_flip',
+    icon: '👟',
+    name: { en: 'Limited Sneaker & Jacket Flipping', de: 'Sneaker- & Jacken-Reselling' },
+    desc: { en: 'Spot rare drops early and resell for fast profit.', de: 'Sichere seltene Drops und verkaufe sie mit Gewinn.' },
+    baseCost: 40, costMult: 1.36, incomePerSec: 8, clickBonus: 12
+  },
+  {
+    id: 'vintage_watches',
     icon: '⌚',
-    name: { en: 'Vintage Watch Arbitrage', de: 'Luxusuhren-Reselling' },
-    desc: { en: 'Source undervalued mechanical watches and flip them to collectors.', de: 'Kaufe unterbewertete Uhren und verkaufe sie mit hoher Marge an Sammler.' },
-    baseCost: 50,
-    costMult: 1.38,
-    incomePerSec: 6,
-    clickBonus: 8
+    name: { en: 'Mechanical Watch Trading', de: 'Mechanische Uhren-Händler' },
+    desc: { en: 'Curate and trade classic timepieces with collectors.', de: 'Handle mit klassischen mechanischen Uhren.' },
+    baseCost: 220, costMult: 1.42, incomePerSec: 36, clickBonus: 32
   },
   {
-    id: 'ai_agency',
-    icon: '💻',
-    name: { en: 'Automated E-Com & AI Media Brand', de: 'Automatisierte E-Commerce & AI Agentur' },
-    desc: { en: 'Vesper connects you with high-ticket luxury clients paying monthly retainers.', de: 'Vesper vermittelt dir zahlungskräftige Luxus-Kunden mit monatlichen Verträgen.' },
-    baseCost: 280,
-    costMult: 1.44,
-    incomePerSec: 34,
-    clickBonus: 25
+    id: 'ai_creative_studio',
+    icon: '🎬',
+    name: { en: 'Luxury Brand Media Studio', de: 'Luxus-Media & Content Studio' },
+    desc: { en: 'Produce high-end visual campaigns for lifestyle brands.', de: 'Produziere Kampagnen für Lifestyle- und Modemarken.' },
+    baseCost: 850, costMult: 1.46, incomePerSec: 125, clickBonus: 85
   },
   {
-    id: 'aesthetic_clinic',
-    icon: '🏛️',
-    name: { en: 'ASCEND Longevity & Aesthetics Club', de: 'ASCEND Longevity & Aesthetics Club' },
-    desc: { en: 'An invite-only private wellness and grooming club for the city elite.', de: 'Ein exklusiver Private-Club für Ästhetik und Biohacking der Stadt-Elite.' },
-    baseCost: 1400,
-    costMult: 1.50,
-    incomePerSec: 175,
-    clickBonus: 95
+    id: 'private_gym_club',
+    icon: '🏋️‍♂️',
+    name: { en: 'ASCEND Sculpt & Performance Club', de: 'ASCEND Sculpt & Performance Club' },
+    desc: { en: 'Exclusive training & recovery memberships with recurring revenue.', de: 'Exklusive Trainings- und Recovery-Mitgliedschaften.' },
+    baseCost: 2800, costMult: 1.50, incomePerSec: 420, clickBonus: 210
   },
   {
-    id: 'skylight_holdings',
-    icon: '🌆',
-    name: { en: 'Skyline Penthouse Real Estate Fund', de: 'Skyline Penthouse Immobilien-Fonds' },
-    desc: { en: 'Acquire luxury high-rise properties overlooking the entire metropolis.', de: 'Erwirb Luxus-Penthouses mit Blick über die gesamte Skyline.' },
-    baseCost: 6500,
-    costMult: 1.55,
-    incomePerSec: 820,
-    clickBonus: 350
+    id: 'jewelry_house',
+    icon: '💎',
+    name: { en: 'Aurelia Fine Jewelry Atelier', de: 'Aurelia Schmuck-Atelier' },
+    desc: { en: 'Design custom gold & diamond pieces for VIP clients.', de: 'Entwirf Gold- und Diamantschmuck für VIP-Kunden.' },
+    baseCost: 9000, costMult: 1.54, incomePerSec: 1350, clickBonus: 540
+  },
+  {
+    id: 'skyline_tower',
+    icon: '🏙️',
+    name: { en: 'Skyline Penthouse & Tower Holdings', de: 'Skyline Penthouse & Turm-Anteile' },
+    desc: { en: 'Own prime high-rise penthouses across the city skyline.', de: 'Besitze begehrte Penthouses über der Stadt-Skyline.' },
+    baseCost: 28000, costMult: 1.58, incomePerSec: 4200, clickBonus: 1400
   }
 ];
 
-/* Luxury Outfits & Jewelry Catalog */
+/* 8 Luxury Outfits */
 const OUTFITS_CATALOG = [
-  {
-    id: 'hoodie_worn',
-    name: { en: 'Faded Oversized Hoodie', de: 'Verwaschener Hoodie' },
-    desc: { en: 'Baggy cotton hoodie that hides your frame.', de: 'Schlabberiger Hoodie, der deine Statur versteckt.' },
-    cost: 0,
-    looksBonus: 0,
-    auraBonus: 0,
-    starter: true
-  },
-  {
-    id: 'compression_tee',
-    name: { en: 'Tailored Black Compression Tee', de: 'Schwarzes Compression-Shirt' },
-    desc: { en: 'Form-fitting heavyweight fabric highlighting shoulders & chest.', de: 'Eng anliegender schwerer Stoff für breite Schultern.' },
-    cost: 85,
-    looksBonus: 14,
-    auraBonus: 8,
-    starter: true
-  },
-  {
-    id: 'old_money_knit',
-    name: { en: 'Cashmere Quarter-Zip & Trench', de: 'Kaschmir Quarter-Zip & Mantel' },
-    desc: { en: 'Quiet luxury Italian wool ensemble exuding effortless status.', de: 'Italienischer Kaschmir-Look voller stiller Eleganz.' },
-    cost: 420,
-    looksBonus: 32,
-    auraBonus: 26,
-    starter: false
-  },
-  {
-    id: 'bespoke_tux',
-    name: { en: 'Bespoke Midnight Silk Tuxedo', de: 'Maßgeschneiderter Seiden-Smoking' },
-    desc: { en: 'Hand-stitched peak lapels tailored to razor-sharp proportions.', de: 'Handgefertigter Smoking mit scharfem Revers für Gala-Abende.' },
-    cost: 2200,
-    looksBonus: 65,
-    auraBonus: 58,
-    starter: false
-  },
-  {
-    id: 'apex_imperial',
-    name: { en: 'Vesper Gold-Trimmed Atelier Coat', de: 'Vesper Atelier-Mantel mit Goldstickerei' },
-    desc: { en: 'One-of-one couture masterpiece reserved for true moguls.', de: 'Einzelstück der Haute Couture für wahre Imperiums-Gründer.' },
-    cost: 8500,
-    looksBonus: 120,
-    auraBonus: 110,
-    starter: false
-  }
+  { id: 'hoodie_worn',     name: { en: 'Faded Oversized Hoodie', de: 'Verwaschener Hoodie' }, desc: { en: 'Loose worn hoodie hiding your frame.', de: 'Weiter Hoodie, der deine Statur versteckt.' }, cost: 0, looksBonus: 0, auraBonus: 0, starter: true },
+  { id: 'compression_tee', name: { en: 'Fitted Onyx Compression Tee', de: 'Schwarzes Compression-Shirt' }, desc: { en: 'Snug athletic knit showing shoulder width.', de: 'Eng anliegendes Shirt für breite Schultern.' }, cost: 75, looksBonus: 14, auraBonus: 10, starter: true },
+  { id: 'bomber_street',   name: { en: 'Midnight Satin Bomber', de: 'Mitternachts-Bomberjacke' }, desc: { en: 'Sleek bomber jacket with clean rib trim.', de: 'Glänzende Bomberjacke mit sauberen Bündchen.' }, cost: 240, looksBonus: 26, auraBonus: 20, starter: false },
+  { id: 'old_money_knit',  name: { en: 'Cream Cashmere & Trench', de: 'Creme-Kaschmir & Trenchcoat' }, desc: { en: 'Refined quiet-luxury knit & coat layering.', de: 'Edler Kaschmir-Look mit langem Mantel.' }, cost: 680, looksBonus: 44, auraBonus: 38, starter: false },
+  { id: 'leather_biker',   name: { en: 'Full-Grain Moto Leather Jacket', de: 'Glattleder-Bikerjacke' }, desc: { en: 'Heavyweight supple leather with metallic zips.', de: 'Schweres Echtleder mit Metall-Reißverschlüssen.' }, cost: 1650, looksBonus: 72, auraBonus: 65, starter: false },
+  { id: 'bespoke_tux',     name: { en: 'Tailored Silk Peak Tuxedo', de: 'Maßgeschneiderter Seiden-Smoking' }, desc: { en: 'Sharp satin peak lapels & crisp dress shirt.', de: 'Scharfes Seidenrevers und weißes Hemd.' }, cost: 4200, looksBonus: 110, auraBonus: 100, starter: false },
+  { id: 'royal_velvet',    name: { en: 'Burgundy & Gold Velvet Blazer', de: 'Bordeaux-Samtblazer mit Gold' }, desc: { en: 'Rich velvet blazer with gold crest details.', de: 'Edler Samtblazer mit goldenen Details.' }, cost: 11000, looksBonus: 165, auraBonus: 155, starter: false },
+  { id: 'apex_imperial',   name: { en: 'Vesper Imperial Couture Coat', de: 'Vesper Imperial Couture-Mantel' }, desc: { en: 'Supreme gold-trimmed coat of a true mogul.', de: 'Goldverzierter Meister-Mantel an der Spitze.' }, cost: 26000, looksBonus: 240, auraBonus: 230, starter: false }
 ];
 
+/* 8 Jewelry & Accessories Items */
 const JEWELRY_CATALOG = [
-  {
-    id: 'none',
-    name: { en: 'No Accessories', de: 'Kein Schmuck' },
-    desc: { en: 'Bare wrists and neck.', de: 'Keine Uhren oder Ketten.' },
-    cost: 0,
-    looksBonus: 0,
-    auraBonus: 0,
-    starter: true
-  },
-  {
-    id: 'silver_chain',
-    name: { en: '925 Sterling Cuban Link & Studs', de: '925 Silber-Panzerkette & Ohrstecker' },
-    desc: { en: 'Clean metallic accents catching ambient light.', de: 'Edle Silberakzente, die das Licht perfekt reflektieren.' },
-    cost: 120,
-    looksBonus: 12,
-    auraBonus: 14,
-    starter: true
-  },
-  {
-    id: 'gold_chronograph',
-    name: { en: '18K Rose Gold Royal Chronograph', de: '18K Roségold Chronograph & Kette' },
-    desc: { en: 'Iconic skeleton dial watch paired with a brushed gold chain.', de: 'Legendäre Skelett-Luxusuhr kombiniert mit gebürsteter Goldkette.' },
-    cost: 950,
-    looksBonus: 35,
-    auraBonus: 42,
-    starter: false
-  },
-  {
-    id: 'diamond_tennis',
-    name: { en: 'VVS Diamond Tennis Chain & Tourbillon', de: 'VVS Diamant-Tennis-Kette & Tourbillon' },
-    desc: { en: 'Blinding clarity that commands attention across any rooftop.', de: 'Lupenreine Diamanten, die auf jeder Dachterrasse alle Blicke anziehen.' },
-    cost: 5200,
-    looksBonus: 80,
-    auraBonus: 95,
-    starter: false
-  }
+  { id: 'none',             name: { en: 'No Jewelry', de: 'Kein Schmuck' }, desc: { en: 'Plain neck, ears, and wrists.', de: 'Ohne Kette, Ohrringe oder Uhr.' }, cost: 0, looksBonus: 0, auraBonus: 0, starter: true },
+  { id: 'silver_chain',     name: { en: '925 Silver Cuban Chain', de: '925 Silber-Panzerkette' }, desc: { en: 'Polished sterling silver links.', de: 'Polierte Silberglieder am Hals.' }, cost: 95, looksBonus: 12, auraBonus: 14, starter: true },
+  { id: 'ruby_studs',       name: { en: 'Crimson Ruby Ear Studs', de: 'Rubin-Ohrstecker' }, desc: { en: 'Deep red gemstone studs catching light.', de: 'Tiefrote Edelsteine an beiden Ohren.' }, cost: 260, looksBonus: 22, auraBonus: 24, starter: false },
+  { id: 'gold_chronograph', name: { en: '18K Gold Chronograph & Chain', de: '18K Gold-Chronograph & Kette' }, desc: { en: 'Gold watch & matching chain.', de: 'Goldene Luxusuhr plus passende Kette.' }, cost: 780, looksBonus: 42, auraBonus: 48, starter: false },
+  { id: 'emerald_pendant',  name: { en: 'Emerald Medallion Necklace', de: 'Smaragd-Medaillon Kette' }, desc: { en: 'Green emerald pendant on fine gold.', de: 'Smaragd-Anhänger an feiner Goldkette.' }, cost: 1900, looksBonus: 70, auraBonus: 78, starter: false },
+  { id: 'sapphire_cuff',    name: { en: 'Sapphire Crown Cufflinks & Ring', de: 'Saphir-Manschetten & Siegelring' }, desc: { en: 'Royal blue sapphire signet & cuffs.', de: 'Königsblaue Saphir-Details & Siegelring.' }, cost: 4800, looksBonus: 108, auraBonus: 118, starter: false },
+  { id: 'diamond_tennis',   name: { en: 'VVS Diamond Tennis Chain', de: 'VVS Diamant-Tennis-Kette' }, desc: { en: 'Sparkling diamond links across the collar.', de: 'Funkelnde Diamantkette am Kragen.' }, cost: 12500, looksBonus: 160, auraBonus: 175, starter: false },
+  { id: 'sovereign_crown',  name: { en: 'Sovereign Diamond & Gold Set', de: 'Sovereign Diamant- & Gold-Set' }, desc: { en: 'Full high-carat diamond & gold set.', de: 'Komplettes Diamant- und Gold-Set der Extraklasse.' }, cost: 30000, looksBonus: 230, auraBonus: 250, starter: false }
 ];
 
 /* ============================================================================
-   4. STORY GRAPH & ANIMATED CUTSCENES
+   4. 10-CHAPTER STORY GRAPH & ANIMATED CUTSCENES
    ============================================================================ */
 const CUTSCENES = {
-  cs_ch1_intro: [
+  cs_ch1: [
     {
-      tag: { en: "PROLOGUE // RAINY TUESDAY", de: "PROLOG // REGNERISCHER DIENSTAG" },
-      title: { en: "Invisible in Plain Sight", de: "Unsichtbar mitten in der Menge" },
+      tag: { en: "CHAPTER 1 // RAINY CAFÉ", de: "KAPITEL 1 // REGNERISCHES CAFÉ" },
+      title: { en: "The Rejection That Sparked Everything", de: "Der Korb, der alles auslöste" },
       text: {
-        en: "For years, you kept your head down. Slouched shoulders, tired eyes, and a faded hoodie. Tonight, at the Velvet Bean Café, you finally gathered the courage to ask out Elena—your longtime crush.",
-        de: "Jahrelang hast du den Kopf eingezogen. Hängende Schultern, müde Augen und ein verwaschener Hoodie. Heute Abend im Velvet Bean Café nimmst du endlich deinen ganzen Mut zusammen, um Elena nach einem Date zu fragen."
-      },
-      sceneType: 'rain_cafe'
-    },
-    {
-      tag: { en: "THE MOMENT OF TRUTH", de: "DER MOMENT DER WAHRHEIT" },
-      title: { en: "The Coldest Words", de: "Die kältesten Worte" },
-      text: {
-        en: "Elena barely looks up from her iced matcha. She scans your slumped posture and soft jawline, then laughs softly to her friends: 'You're sweet, really... you're just not attractive enough for me.'",
-        de: "Elena schaut kaum von ihrem Matcha auf. Sie mustert deine schlaffe Haltung und dein weiches Gesicht und lacht leise zu ihren Freunden: ‚Du bist echt nett... aber optisch einfach nicht mein Typ.‘"
+        en: "At the Velvet Bean Café, you ask Elena out. She looks at your slouched posture and soft jawline and laughs: 'You're nice... you're just not attractive enough for me.'",
+        de: "Im Velvet Bean Café fragst du Elena nach einem Date. Sie mustert deine Haltung und dein Gesicht und lacht: ‚Du bist nett... aber optisch einfach nicht mein Typ.‘"
       },
       sceneType: 'rejection_flash'
     },
     {
-      tag: { en: "ENTER THE ARCHITECT", de: "AUFTRITT DES ARCHITEKTEN" },
-      title: { en: "Shadows & Symmetry", de: "Schatten & Symmetrie" },
+      tag: { en: "MIDNIGHT ENCOUNTER", de: "BEGEGNUNG UM MITTERNACHT" },
+      title: { en: "Enter Vesper", de: "Vesper betritt die Szene" },
       text: {
-        en: "As you walk out into the neon rain humiliated, a black Maybach pulls up. Out steps Vesper—a man with razor-sharp cheekbones, piercing hunter eyes, and an aura that silences the entire street.",
-        de: "Als du gedemütigt in den Neon-Regen hinaustrittst, hält ein schwarzer Maybach neben dir. Heraus steigt Vesper – ein Mann mit messerscharfen Wangenknochen, stechenden Hunter Eyes und einer Aura, die die ganze Straße verstummen lässt."
+        en: "In the neon rain outside, a black Maybach stops beside you. Vesper steps out—sharp jawline, commanding posture, and calm authority.",
+        de: "Im Neon-Regen draußen hält ein schwarzer Maybach neben dir. Vesper steigt aus – scharfe Jawline, aufrechte Haltung und ruhige Autorität."
       },
       sceneType: 'vesper_arrival'
     }
   ],
-  cs_ch2_vesper: [
+  cs_ch3: [
     {
-      tag: { en: "CHAPTER 2 // THE PROTOCOL", de: "KAPITEL 2 // DAS PROTOKOLL" },
-      title: { en: "Vesper's Private Penthouse", de: "Vespers Privates Penthouse" },
+      tag: { en: "CHAPTER 3 // BONE & IRON", de: "KAPITEL 3 // JAWLINE & EISEN" },
+      title: { en: "First Real Shift in the Mirror", de: "Erste Veränderung im Spiegel" },
       text: {
-        en: "High above the city lights, Vesper hands you a leather-bound dossier. 'Pain is raw material,' he says. 'We are going to chisel your jawline, build an untouchable physique, and construct a multi-million-dollar empire.'",
-        de: "Hoch über den Lichtern der Stadt überreicht dir Vesper ein schwarzes Dossier. ‚Schmerz ist Rohmaterial‘, sagt er. ‚Wir meißeln deine Jawline heraus, stählen deinen Körper und bauen ein Millionen-Imperium auf.‘"
+        en: "Mewing, skincare, and heavy training start reshaping your face and shoulders. Even strangers notice the new tension and clarity in your look.",
+        de: "Mewing, Skincare und hartes Training verändern Gesicht und Schultern. Selbst Fremde bemerken deine klareren Konturen."
       },
       sceneType: 'penthouse_training'
     }
   ],
-  cs_ch4_empire: [
+  cs_ch6: [
     {
-      tag: { en: "CHAPTER 4 // ASCENSION", de: "KAPITEL 4 // DER AUFSTIEG" },
-      title: { en: "From Zero to Mogul", de: "Vom Außenseiter zum Mogul" },
+      tag: { en: "CHAPTER 6 // CHROME & DIAMONDS", de: "KAPITEL 6 // CHROM & DIAMANTEN" },
+      title: { en: "Turning Heads Across Town", de: "Blicke in der ganzen Stadt" },
       text: {
-        en: "Months of relentless discipline pay off. Your reflection in the penthouse glass is unrecognizable: hollow cheeks, broad shoulders, tailored Italian fabric, and millions flowing into your accounts.",
-        de: "Monate eiserner Disziplin zahlen sich aus. Dein Spiegelbild im Penthouse-Glas ist nicht wiederzuerkennen: markante Wangenknochen, breite Schultern, maßgeschneiderte Kleidung und Millionen auf deinen Konten."
+        en: "Your businesses generate steady income while luxury watches, chains, and tailored pieces elevate your presence.",
+        de: "Deine Geschäfte bringen laufend Geld ein, während Luxusuhren, Ketten und edle Outfits deinen Auftritt prägen."
       },
       sceneType: 'empire_rise'
     }
   ],
-  cs_ch5_gala: [
+  cs_ch9: [
     {
-      tag: { en: "FINALE // THE SKYLINE GALA", de: "FINALE // DIE SKYLINE-GALA" },
-      title: { en: "Every Eye in the Room", de: "Alle Blicke im Raum" },
+      tag: { en: "CHAPTER 9 & 10 // SKYLINE FINALE", de: "KAPITEL 9 & 10 // SKYLINE-FINALE" },
+      title: { en: "The Golden Rooftop Gala", de: "Die Goldene Rooftop-Gala" },
       text: {
-        en: "You step onto the golden rooftop terrace. Cameras flash. Conversations stop. Across the champagne fountain stands Elena—frozen in disbelief as she realizes who you have become.",
-        de: "Du betrittst die goldene Dachterrasse. Kameras blitzen. Gespräche verstummen. Am Champagner-Brunnen steht Elena – erstarrt vor Unglauben, als sie erkennt, wer aus dir geworden ist."
+        en: "Under golden lights high above the city, you walk onto the terrace. Across the room, Elena freezes as she sees who you have become.",
+        de: "Unter goldenem Licht hoch über der Stadt betrittst du die Terrasse. Drüben erstarrt Elena, als sie erkennt, wer aus dir geworden ist."
       },
       sceneType: 'gala_finale'
     }
@@ -1897,172 +1751,236 @@ const CUTSCENES = {
 const STORY_NODES = {
   ch1_start: {
     chapter: 1,
-    location: { en: "VELVET BEAN CAFÉ // RAINY EVENING", de: "VELVET BEAN CAFÉ // REGNERISCHER ABEND" },
+    location: { en: "CH. 1/10 // VELVET BEAN CAFÉ", de: "KAP. 1/10 // VELVET BEAN CAFÉ" },
     bgType: 'cafe',
     actors: ['player', 'elena'],
     speaking: 'elena',
     speakerName: { en: "Elena", de: "Elena" },
     text: {
-      en: "Look, don't make this awkward. Look at yourself—slouched posture, zero edge, and you're counting coins for a coffee. I need a guy with presence and ambition. Maybe try someone in your own league.",
-      de: "Mach es jetzt nicht unangenehm. Schau dich doch an – hängende Schultern, keine Ausstrahlung und du zählst Kleingeld für einen Kaffee. Ich brauche einen Mann mit Präsenz und Erfolg. Such dir jemanden in deiner Liga."
+      en: "Honestly, look at yourself—slouched shoulders, no edge, and barely any money. I'm looking for someone with sharp looks and real drive.",
+      de: "Ganz ehrlich, schau dich an – hängende Schultern, keine Konturen und kaum Geld. Ich suche jemanden mit starkem Aussehen und echtem Drive."
     },
+    nextHint: { en: "Pick a response to walk out and meet Vesper.", de: "Wähle eine Antwort, um hinauszugehen und Vesper zu treffen." },
     choices: [
       {
-        text: { en: "Step outside into the rain in silence...", de: "Schweigend hinaus in den Regen gehen..." },
-        next: 'ch1_vesper_meet',
-        effect: () => { addAura(4); }
+        text: { en: "Walk out into the rain with quiet resolve (+5 Aura)", de: "Ruhig und entschlossen in den Regen gehen (+5 Aura)" },
+        next: 'ch2_vesper_deal',
+        effect: () => { addAura(5); }
       },
       {
-        text: { en: "Swallow your pride and promise yourself: 'Never again.'", de: "Den Stolz herunterschlucken und schwören: ‚Nie wieder.‘" },
-        next: 'ch1_vesper_meet',
-        effect: () => { addAura(7); addLooks(2); }
+        text: { en: "Promise yourself to transform completely (+4 Looks, +4 Aura)", de: "Schwören, dich komplett zu verändern (+4 Looks, +4 Aura)" },
+        next: 'ch2_vesper_deal',
+        effect: () => { addLooks(4); addAura(4); }
       }
     ]
   },
-  ch1_vesper_meet: {
-    chapter: 1,
-    location: { en: "DOWNTOWN NEON ALLEY // 11:42 PM", de: "NEON-STRASSE // 23:42 UHR" },
+  ch2_vesper_deal: {
+    chapter: 2,
+    location: { en: "CH. 2/10 // NEON AVENUE", de: "KAP. 2/10 // NEON-ALEE" },
     bgType: 'street',
     actors: ['player', 'vesper'],
     speaking: 'vesper',
-    speakerName: { en: "Vesper (The Architect)", de: "Vesper (Der Architekt)" },
+    speakerName: { en: "Vesper", de: "Vesper" },
     text: {
-      en: "I saw what happened inside. Don't hate her—thank her. She just gave you the fuel most men never find. Underneath that weak posture is elite bone structure waiting to be carved. Come with me. Are you ready to ascend?",
-      de: "Ich habe gesehen, was drinnen passiert ist. Hass sie nicht – dank ihr. Sie hat dir gerade den Treibstoff gegeben, den die meisten Männer nie finden. Unter deiner schwachen Haltung steckt elite Knochenstruktur. Komm mit mir. Bist du bereit aufzusteigen?"
+      en: "Rejection stings—good. Channel it. First, hit 30 Looks and $140 Cash using Glow-Up & Empire so we can start your first real transformation.",
+      de: "Ein Korb brennt – gut so. Nutze die Energie. Erreiche zuerst 30 Looks und $140 Geld über Glow-Up & Imperium für den nächsten Schritt."
     },
+    nextHint: { en: "Need: 30 Looks & $140 Cash.", de: "Benötigt: 30 Looks & $140 Geld." },
     choices: [
       {
-        text: { en: "Shake Vesper's hand: 'Teach me everything.'", de: "Vespers Hand schütteln: ‚Bring mir alles bei.‘" },
-        next: 'ch2_training_hub',
-        triggerCutscene: 'cs_ch2_vesper',
-        effect: () => { addCash(60); addAura(10); }
+        text: { en: "Report Phase 1 Readiness to Vesper", de: "Phase-1-Fortschritt an Vesper melden" },
+        req: { looks: 30, cash: 140 },
+        next: 'ch3_jaw_iron',
+        triggerCutscene: 'cs_ch3',
+        effect: () => { addAura(10); addCash(80); }
       }
     ]
   },
-  ch2_training_hub: {
-    chapter: 2,
-    location: { en: "VESPER'S PENTHOUSE GYM & ATELIER", de: "VESPERS PENTHOUSE-GYM & ATELIER" },
+  ch3_jaw_iron: {
+    chapter: 3,
+    location: { en: "CH. 3/10 // PENTHOUSE STUDIO", de: "KAP. 3/10 // PENTHOUSE-STUDIO" },
     bgType: 'penthouse',
     actors: ['player', 'vesper'],
     speaking: 'vesper',
     speakerName: { en: "Vesper", de: "Vesper" },
     text: {
-      en: "Rule number one: looks and leverage compound together. Use the Glow-Up tab to sharpen your jawline and physique, and build your first income streams in the Empire tab. Return when your Looks reach 55 and Cash reaches $350.",
-      de: "Regel Nummer eins: Aussehen und Kapital verstärken sich gegenseitig. Nutze den Glow-Up-Tab für Jawline und Körper und verdiene dein erstes Geld im Imperium-Tab. Komm zurück, sobald deine Looks 55 und dein Geld $350 erreichen."
+      en: "Your jawline and shoulders are waking up. Keep training and earning until you reach 65 Looks and 35 Aura.",
+      de: "Deine Jawline und Schultern wachen auf. Trainiere und verdiene weiter bis 65 Looks und 35 Aura."
     },
+    nextHint: { en: "Need: 65 Looks & 35 Aura.", de: "Benötigt: 65 Looks & 35 Aura." },
     choices: [
       {
-        text: { en: "Complete Phase 1 Transformation & Present Results", de: "Phase-1-Transformation abschließen & Ergebnisse zeigen" },
-        req: { looks: 55, cash: 350 },
-        next: 'ch3_street_test',
-        effect: () => { addAura(20); addLooks(10); }
-      },
-      {
-        text: { en: "Ask Vesper for a quick mindset boost (+15 Energy)", de: "Vesper nach einem Motivations-Boost fragen (+15 Energie)" },
-        next: 'ch2_training_hub',
-        effect: () => {
-          state.stats.energy = Math.min(state.stats.maxEnergy, state.stats.energy + 15);
-          showToast(state.lang === 'en' ? "Vesper: 'Discipline over mood.' (+15 Energy)" : "Vesper: ‚Disziplin schlägt Laune.‘ (+15 Energie)");
-        }
+        text: { en: "Show Chiseled Progress (+12 Aura)", de: "Fortschritt bei Jawline & Körper zeigen (+12 Aura)" },
+        req: { looks: 65, aura: 35 },
+        next: 'ch4_first_drip',
+        effect: () => { addAura(12); addCash(150); }
       }
     ]
   },
-  ch3_street_test: {
-    chapter: 3,
-    location: { en: "MILANO LUXURY BOUTIQUE DISTRICT", de: "LUXUS-BOUTIQUEN-VIERTEL" },
+  ch4_first_drip: {
+    chapter: 4,
+    location: { en: "CH. 4/10 // ATELIER DISTRICT", de: "KAP. 4/10 // ATELIER-VIERTEL" },
     bgType: 'boutique',
     actors: ['player', 'vesper'],
     speaking: 'vesper',
     speakerName: { en: "Vesper", de: "Vesper" },
     text: {
-      en: "Look in the boutique glass. Your cheekbones are casting shadows now, and people step aside when you walk. Now we scale from hustler to mogul. Reach 130 Looks, 95 Aura, and $2,500 to unlock the Skyscraper Gala invitation.",
-      de: "Schau in das Schaufenster. Deine Wangenknochen werfen jetzt Schatten und die Leute machen Platz, wenn du gehst. Jetzt skalieren wir vom Hustler zum Mogul. Erreiche 130 Looks, 95 Aura und $2.500 für die Einladung zur Wolkenkratzer-Gala."
+      en: "A sharp face deserves sharp clothing. Build up to $650 Cash and 95 Looks for Chapter 5.",
+      de: "Ein definierter Look braucht gute Kleidung. Sammle $650 Geld und 95 Looks für Kapitel 5."
     },
+    nextHint: { en: "Need: 95 Looks & $650 Cash.", de: "Benötigt: 95 Looks & $650 Geld." },
     choices: [
       {
-        text: { en: "Claim VIP Invitation to the Skyline Gala", de: "VIP-Einladung zur Skyline-Gala annehmen" },
-        req: { looks: 130, aura: 95, cash: 2500 },
-        next: 'ch4_gala_approach',
-        triggerCutscene: 'cs_ch4_empire',
-        effect: () => { addAura(35); }
+        text: { en: "Step Into the Night Hustle (+15 Aura)", de: "In den Nacht-Hustle starten (+15 Aura)" },
+        req: { looks: 95, cash: 650 },
+        next: 'ch5_midnight_hustle',
+        effect: () => { addAura(15); }
       }
     ]
   },
-  ch4_gala_approach: {
-    chapter: 4,
-    location: { en: "AURELIA SKYLINE ROOFTOP GALA", de: "AURELIA SKYLINE ROOFTOP-GALA" },
-    bgType: 'gala',
+  ch5_midnight_hustle: {
+    chapter: 5,
+    location: { en: "CH. 5/10 // DOWNTOWN LOUNGE", de: "KAP. 5/10 // DOWNTOWN-LOUNGE" },
+    bgType: 'street',
     actors: ['player', 'vesper'],
     speaking: 'vesper',
     speakerName: { en: "Vesper", de: "Vesper" },
     text: {
-      en: "Tonight is your coronation. Make sure you are wearing tailored luxury attire and jewelry worthy of your status. Once you hit 220 Looks and 180 Aura, step onto the main terrace.",
-      de: "Heute Abend ist deine Krönung. Zieh dir maßgeschneiderte Luxus-Kleidung und edlen Schmuck an. Sobald du 220 Looks und 180 Aura hast, betritt die Hauptterrasse."
+      en: "Steady passive income separates dreamers from builders. Reach $1,800 Cash and 75 Aura to unlock luxury jewelry.",
+      de: "Laufendes Einkommen trennt Träumer von Machern. Erreiche $1.800 Geld und 75 Aura für edlen Schmuck."
     },
+    nextHint: { en: "Need: $1,800 Cash & 75 Aura.", de: "Benötigt: $1.800 Geld & 75 Aura." },
     choices: [
       {
-        text: { en: "Step onto the Golden Terrace (Finale)", de: "Die Goldene Terrasse betreten (Finale)" },
-        req: { looks: 220, aura: 180 },
-        next: 'ch5_elena_confrontation',
-        triggerCutscene: 'cs_ch5_gala',
-        effect: () => { addAura(50); }
+        text: { en: "Unlock Jewelry & Fine Metals (+15 Looks)", de: "Schmuck & Edelmetalle freischalten (+15 Looks)" },
+        req: { cash: 1800, aura: 75 },
+        next: 'ch6_chrome_diamonds',
+        triggerCutscene: 'cs_ch6',
+        effect: () => { addLooks(15); addAura(15); }
       }
     ]
   },
-  ch5_elena_confrontation: {
-    chapter: 5,
-    location: { en: "CHAMPAGNE TERRACE // MIDNIGHT", de: "CHAMPAGNER-TERRASSE // MITTERNACHT" },
-    bgType: 'gala',
-    actors: ['player', 'elena'],
-    speaking: 'elena',
-    speakerName: { en: "Elena (Stunned)", de: "Elena (Sprachlos)" },
-    text: {
-      en: "Wait... is that really you?! Your jawline, your tailored suit, everyone here is whispering your name... I was so stupid back at the café. Please, let me make it up to you—let's go on that date tonight!",
-      de: "Warte... bist du das wirklich?! Deine Jawline, dein Anzug, jeder hier flüstert deinen Namen... Ich war damals im Café so dumm. Bitte lass es mich wiedergutmachen – lass uns heute Abend auf dieses Date gehen!"
-    },
-    choices: [
-      {
-        text: { en: "ENDING A (STOIC MOGUL): 'I outgrew who I was—and who you are.'", de: "ENDE A (STOISCHER MOGUL): ‚Ich bin über mein altes Ich hinausgewachsen – und über dich.‘" },
-        next: 'epilogue_empire',
-        effect: () => { state.story.ending = 'stoic'; addAura(100); addCash(5000); }
-      },
-      {
-        text: { en: "ENDING B (GRACIOUS KING): 'Everyone deserves a second chapter. One drink.'", de: "ENDE B (SOUVERÄNER KÖNIG): ‚Jeder verdient ein zweites Kapitel. Ein Drink.‘" },
-        next: 'epilogue_empire',
-        effect: () => { state.story.ending = 'grace'; addAura(80); addCash(3000); }
-      }
-    ]
-  },
-  epilogue_empire: {
+  ch6_chrome_diamonds: {
     chapter: 6,
-    location: { en: "EMPIRE SANDBOX // APEX STATUS UNLOCKED", de: "IMPERIUM-SANDBOX // APEX-STATUS FREIGESCHALTET" },
+    location: { en: "CH. 6/10 // JEWELRY SALON", de: "KAP. 6/10 // JUWELIER-SALON" },
+    bgType: 'boutique',
+    actors: ['player', 'vesper'],
+    speaking: 'vesper',
+    speakerName: { en: "Vesper", de: "Vesper" },
+    text: {
+      en: "Watches and jewelry catch every light when your posture is tall. Hit 150 Looks and $4,500 Cash for Chapter 7.",
+      de: "Uhren und Schmuck glänzen am besten bei aufrechter Haltung. Erreiche 150 Looks und $4.500 Geld für Kapitel 7."
+    },
+    nextHint: { en: "Need: 150 Looks & $4,500 Cash.", de: "Benötigt: 150 Looks & $4.500 Geld." },
+    choices: [
+      {
+        text: { en: "Enter the VIP Penthouse Lounge (+20 Aura)", de: "Die VIP-Penthouse-Lounge betreten (+20 Aura)" },
+        req: { looks: 150, cash: 4500 },
+        next: 'ch7_vip_penthouse',
+        effect: () => { addAura(20); }
+      }
+    ]
+  },
+  ch7_vip_penthouse: {
+    chapter: 7,
+    location: { en: "CH. 7/10 // SKY PENTHOUSE", de: "KAP. 7/10 // SKY-PENTHOUSE" },
     bgType: 'penthouse',
     actors: ['player', 'vesper'],
     speaking: 'vesper',
     speakerName: { en: "Vesper", de: "Vesper" },
     text: {
-      en: "You mastered the ultimate truth: self-mastery is the highest currency on earth. Continue scaling your businesses, unlocking bespoke couture, and pushing your Looks beyond limits.",
-      de: "Du hast die höchste Wahrheit gemeistert: Selbstbeherrschung ist die wertvollste Währung der Welt. Baue dein Imperium weiter aus und perfektioniere deinen Style bis ins Unendliche."
+      en: "You're no longer the kid from the café. Reach 190 Looks and 140 Aura before a rival crosses your path.",
+      de: "Du bist nicht mehr derselbe wie im Café. Erreiche 190 Looks und 140 Aura, bevor ein Rivale auftaucht."
     },
+    nextHint: { en: "Need: 190 Looks & 140 Aura.", de: "Benötigt: 190 Looks & 140 Aura." },
     choices: [
       {
-        text: { en: "Toast Champagne with Vesper (+$2,500 Dividend)", de: "Mit Vesper anstoßen (+$2.500 Dividende)" },
-        next: 'epilogue_empire',
-        effect: () => { addCash(2500); addLooks(5); }
+        text: { en: "Face the Rival Challenge (+25 Aura)", de: "Dich der Rivalen-Herausforderung stellen (+25 Aura)" },
+        req: { looks: 190, aura: 140 },
+        next: 'ch8_rival_challenge',
+        effect: () => { addAura(25); addCash(1200); }
+      }
+    ]
+  },
+  ch8_rival_challenge: {
+    chapter: 8,
+    location: { en: "CH. 8/10 // GRAND ATRIUM", de: "KAP. 8/10 // GROSSES ATRIUM" },
+    bgType: 'gala',
+    actors: ['player', 'vesper'],
+    speaking: 'vesper',
+    speakerName: { en: "Vesper", de: "Vesper" },
+    text: {
+      en: "A loud-mouthed rival questions your rise. Let your results and presence answer. Reach $12,000 Cash and 230 Looks for the Gala.",
+      de: "Ein lauter Rivale stellt deinen Aufstieg infrage. Lass Ergebnisse sprechen. Erreiche $12.000 Geld und 230 Looks für die Gala."
+    },
+    nextHint: { en: "Need: 230 Looks & $12,000 Cash.", de: "Benötigt: 230 Looks & $12.000 Geld." },
+    choices: [
+      {
+        text: { en: "Secure Gala Invitation (+25 Aura)", de: "Gala-Einladung sichern (+25 Aura)" },
+        req: { looks: 230, cash: 12000 },
+        next: 'ch9_skyline_gala',
+        triggerCutscene: 'cs_ch9',
+        effect: () => { addAura(25); }
+      }
+    ]
+  },
+  ch9_skyline_gala: {
+    chapter: 9,
+    location: { en: "CH. 9/10 // GOLDEN TERRACE", de: "KAP. 9/10 // GOLDENE TERRASSE" },
+    bgType: 'gala',
+    actors: ['player', 'vesper'],
+    speaking: 'vesper',
+    speakerName: { en: "Vesper", de: "Vesper" },
+    text: {
+      en: "The rooftop gala is underway. Reach 280 Looks and 220 Aura to step face-to-face with Elena in Chapter 10.",
+      de: "Die Rooftop-Gala läuft. Erreiche 280 Looks und 220 Aura, um in Kapitel 10 Elena gegenüberzutreten."
+    },
+    nextHint: { en: "Need: 280 Looks & 220 Aura.", de: "Benötigt: 280 Looks & 220 Aura." },
+    choices: [
+      {
+        text: { en: "Walk Toward Elena on the Terrace (+30 Aura)", de: "Auf der Terrasse auf Elena zugehen (+30 Aura)" },
+        req: { looks: 280, aura: 220 },
+        next: 'ch10_finale',
+        effect: () => { addAura(30); }
+      }
+    ]
+  },
+  ch10_finale: {
+    chapter: 10,
+    location: { en: "CH. 10/10 // FINALE TERRACE", de: "KAP. 10/10 // FINALE-TERRASSE" },
+    bgType: 'gala',
+    actors: ['player', 'elena'],
+    speaking: 'elena',
+    speakerName: { en: "Elena", de: "Elena" },
+    text: {
+      en: "Wait... it's really you. Look at you now... I didn't see it back then. Would you still go out with me tonight?",
+      de: "Warte... du bist es wirklich. Schau dich mal an... Das habe ich damals nicht gesehen. Hättest du heute Abend Lust auf ein Date?"
+    },
+    nextHint: { en: "Choose your finale ending (can still keep playing after!).", de: "Wähle dein Finale (du kannst danach weiterspielen!)." },
+    choices: [
+      {
+        text: { en: "FINALE A: 'I'm booked with my own empire tonight.' (+$10,000, +100 Aura)", de: "FINALE A: ‚Heute Abend gehört mein Imperium mir selbst.‘ (+$10.000, +100 Aura)" },
+        next: 'ch10_finale',
+        effect: () => { state.story.ending = 'empire'; addCash(10000); addAura(100); showToast("ENDING A UNLOCKED!"); }
+      },
+      {
+        text: { en: "FINALE B: 'Fair enough—let's grab a drink.' (+$6,000, +80 Aura, +25 Looks)", de: "FINALE B: ‚Okay, lass uns einen Drink nehmen.‘ (+$6.000, +80 Aura, +25 Looks)" },
+        next: 'ch10_finale',
+        effect: () => { state.story.ending = 'date'; addCash(6000); addAura(80); addLooks(25); showToast("ENDING B UNLOCKED!"); }
       }
     ]
   }
 };
 
 /* ============================================================================
-   5. ULTRA-DETAILED ANATOMICAL SVG CHARACTER RENDERER (FITTED HAIR + MORPH)
+   5. DETAILED SCULPTED SVG CHARACTER RENDERER (FITTED HAIR + REAL MORPHING)
    ============================================================================ */
 function getGlowStage() {
   const L = state.stats.looks;
-  if (L >= 210) return 4;
-  if (L >= 125) return 3;
-  if (L >= 55)  return 2;
-  if (L >= 25)  return 1;
+  if (L >= 240) return 4;
+  if (L >= 150) return 3;
+  if (L >= 75)  return 2;
+  if (L >= 30)  return 1;
   return 0;
 }
 
@@ -2135,17 +2053,20 @@ function buildPersonSVG(p) {
   const s = p.stage;
   const uid = p.uid;
 
-  // Cranial & Facial Coordinates (Consistent Anchor Points for Hair, Ears, Face)
-  // Cranium top is at y=50, temples are at x=56 and x=144 (y=94), ears at x=54 / x=146 (y=112)
-  const shoulderHalf = p.isFemale ? 64 : (58 + s * 9);
-  const shoulderY = p.isFemale ? 202 : (214 - s * 4);
-  const neckHalf = p.isFemale ? 15 : (17 + s * 2.2);
+  // Dynamic body morphing from upgrades & glow stage
+  const physBoost = Math.min(10, (state.stats ? state.stats.physiqueLevel : 0) * 1.1);
+  const jawBoost = Math.min(8, (state.stats ? state.stats.jawlineLevel : 0) * 0.9);
+  const skinBoost = Math.min(8, (state.stats ? state.stats.skincareLevel : 0) * 0.9);
 
-  const jawCornerX = p.isFemale ? 34 : (43 - s * 1.2);
-  const jawCornerY = p.isFemale ? 142 : (136 + s * 2.5);
-  const chinHalf = p.isFemale ? 11 : (22 - s * 2.4);
-  const chinY = p.isFemale ? 166 : (164 + s * 1.5);
-  const cheekInward = p.isFemale ? 38 : (45 - s * 2.2);
+  const shoulderHalf = p.isFemale ? 64 : (58 + s * 8.5 + physBoost);
+  const shoulderY = p.isFemale ? 202 : (214 - s * 3.5 - physBoost * 0.4);
+  const neckHalf = p.isFemale ? 15 : (17 + s * 2.0 + physBoost * 0.35);
+
+  const jawCornerX = p.isFemale ? 34 : (43 - s * 1.1 - jawBoost * 0.35);
+  const jawCornerY = p.isFemale ? 142 : (136 + s * 2.2 + jawBoost * 0.3);
+  const chinHalf = p.isFemale ? 11 : Math.max(9, 22 - s * 2.2 - jawBoost * 0.55);
+  const chinY = p.isFemale ? 166 : (164 + s * 1.4);
+  const cheekInward = p.isFemale ? 38 : (45 - s * 2.0 - jawBoost * 0.4);
 
   const facePath = `
     M 56 94
@@ -2159,8 +2080,8 @@ function buildPersonSVG(p) {
     Z
   `;
 
-  const contourOpacity = p.isFemale ? 0.35 : Math.min(0.68, s * 0.16);
-  const darkCircleOpacity = p.isFemale ? 0 : Math.max(0, 0.36 - s * 0.11);
+  const contourOpacity = p.isFemale ? 0.35 : Math.min(0.76, s * 0.16 + jawBoost * 0.03);
+  const darkCircleOpacity = p.isFemale ? 0 : Math.max(0, 0.38 - s * 0.1 - skinBoost * 0.03);
 
   let eyeHeight = 8.5, eyeTilt = 0, lidDrop = 0;
   if (p.eyeShape === 'round')  { eyeHeight = 10; eyeTilt = -1; lidDrop = 0; }
@@ -2172,7 +2093,7 @@ function buildPersonSVG(p) {
   const browThick = p.brows === 'thin' ? 2.4 : (p.brows === 'sharp' ? 4.4 : 3.6);
   const browTilt = (p.brows === 'sharp' || s >= 3) ? 3.5 : 1.2;
 
-  // Outfit SVG
+  /* 8 Distinct Outfits */
   let outfitSVG = '';
   if (p.outfit === 'hoodie_worn') {
     outfitSVG = `
@@ -2184,16 +2105,34 @@ function buildPersonSVG(p) {
   } else if (p.outfit === 'compression_tee') {
     outfitSVG = `
       <path d="M ${100-shoulderHalf} ${shoulderY} Q 100 184 ${100+shoulderHalf} ${shoulderY} L ${100+shoulderHalf+6} 290 L ${100-shoulderHalf-6} 290 Z" fill="url(#suitGrad_${uid})" />
-      <path d="M ${100-neckHalf-5} 194 Q 100 216 ${100+neckHalf+5} 194" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="2"/>
-      <path d="M 74 228 Q 100 242 126 228" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="2"/>
+      <path d="M ${100-neckHalf-5} 194 Q 100 216 ${100+neckHalf+5} 194" fill="none" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="2"/>
+    `;
+  } else if (p.outfit === 'bomber_street') {
+    outfitSVG = `
+      <path d="M ${100-shoulderHalf} ${shoulderY} Q 100 184 ${100+shoulderHalf} ${shoulderY} L ${100+shoulderHalf+8} 290 L ${100-shoulderHalf-8} 290 Z" fill="#182036" />
+      <path d="M ${100-neckHalf-6} 193 Q 100 214 ${100+neckHalf+6} 193" fill="none" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="100" y1="205" x2="100" y2="270" stroke="#94a3b8" stroke-width="2"/>
     `;
   } else if (p.outfit === 'old_money_knit') {
     outfitSVG = `
-      <path d="M ${100-shoulderHalf} ${shoulderY} Q 100 182 ${100+shoulderHalf} ${shoulderY} L ${100+shoulderHalf+8} 290 L ${100-shoulderHalf-8} 290 Z" fill="#e3dacb" />
-      <path d="M ${100-shoulderHalf} ${shoulderY} L 78 290 L ${100-shoulderHalf-10} 290 Z" fill="#2b231d" />
-      <path d="M ${100+shoulderHalf} ${shoulderY} L 122 290 L ${100+shoulderHalf+10} 290 Z" fill="#2b231d" />
+      <path d="M ${100-shoulderHalf} ${shoulderY} Q 100 182 ${100+shoulderHalf} ${shoulderY} L ${100+shoulderHalf+8} 290 L ${100-shoulderHalf-8} 290 Z" fill="#e6dec8" />
+      <path d="M ${100-shoulderHalf} ${shoulderY} L 76 290 L ${100-shoulderHalf-10} 290 Z" fill="#2c241d" />
+      <path d="M ${100+shoulderHalf} ${shoulderY} L 124 290 L ${100+shoulderHalf+10} 290 Z" fill="#2c241d" />
       <polygon points="${100-neckHalf-6},192 100,224 ${100+neckHalf+6},192 100,206" fill="#181513" />
-      <line x1="100" y1="224" x2="100" y2="255" stroke="#b5a68e" stroke-width="2.5"/>
+    `;
+  } else if (p.outfit === 'leather_biker') {
+    outfitSVG = `
+      <path d="M ${100-shoulderHalf} ${shoulderY} Q 100 183 ${100+shoulderHalf} ${shoulderY} L ${100+shoulderHalf+10} 290 L ${100-shoulderHalf-10} 290 Z" fill="#1a1716" />
+      <polygon points="${100-neckHalf-8},192 78,246 98,210" fill="#2e2826" stroke="#cbd5e1" stroke-width="1.2"/>
+      <polygon points="${100+neckHalf+8},192 122,246 102,210" fill="#2e2826" stroke="#cbd5e1" stroke-width="1.2"/>
+      <line x1="78" y1="246" x2="122" y2="252" stroke="#cbd5e1" stroke-width="2"/>
+    `;
+  } else if (p.outfit === 'royal_velvet') {
+    outfitSVG = `
+      <path d="M ${100-shoulderHalf} ${shoulderY} Q 100 182 ${100+shoulderHalf} ${shoulderY} L ${100+shoulderHalf+8} 290 L ${100-shoulderHalf-8} 290 Z" fill="#4c0d1c" />
+      <polygon points="${100-neckHalf-4},192 100,268 ${100+neckHalf+4},192" fill="#f8fafc" />
+      <polygon points="${100-neckHalf-6},192 78,242 100,268 88,194" fill="#330711" stroke="#f5c26b" stroke-width="1.6"/>
+      <polygon points="${100+neckHalf+6},192 122,242 100,268 112,194" fill="#330711" stroke="#f5c26b" stroke-width="1.6"/>
     `;
   } else if (p.outfit === 'bespoke_tux' || p.outfit === 'apex_imperial') {
     const isApex = p.outfit === 'apex_imperial';
@@ -2201,9 +2140,9 @@ function buildPersonSVG(p) {
     outfitSVG = `
       <path d="M ${100-shoulderHalf} ${shoulderY} Q 100 182 ${100+shoulderHalf} ${shoulderY} L ${100+shoulderHalf+8} 290 L ${100-shoulderHalf-8} 290 Z" fill="#0d1018" />
       <polygon points="${100-neckHalf-4},192 100,268 ${100+neckHalf+4},192" fill="#f8fafc" />
-      <polygon points="${100-neckHalf-6},192 78,242 100,268 88,194" fill="#151a26" stroke="${lapelStroke}" stroke-width="${isApex?1.8:1}" />
-      <polygon points="${100+neckHalf+6},192 122,242 100,268 112,194" fill="#151a26" stroke="${lapelStroke}" stroke-width="${isApex?1.8:1}" />
-      ${isApex ? `<path d="M 52 214 L 68 222 M 148 214 L 132 222" stroke="#f5c26b" stroke-width="2" stroke-linecap="round"/>` : ''}
+      <polygon points="${100-neckHalf-6},192 78,242 100,268 88,194" fill="#151a26" stroke="${lapelStroke}" stroke-width="${isApex?2:1}" />
+      <polygon points="${100+neckHalf+6},192 122,242 100,268 112,194" fill="#151a26" stroke="${lapelStroke}" stroke-width="${isApex?2:1}" />
+      ${isApex ? `<path d="M 52 214 L 70 223 M 148 214 L 130 223" stroke="#f5c26b" stroke-width="2.2" stroke-linecap="round"/>` : ''}
       <circle cx="100" cy="232" r="2.2" fill="${isApex ? '#f5c26b' : '#0f172a'}" />
       <circle cx="100" cy="248" r="2.2" fill="${isApex ? '#f5c26b' : '#0f172a'}" />
     `;
@@ -2214,34 +2153,41 @@ function buildPersonSVG(p) {
     `;
   }
 
-  // Jewelry SVG
+  /* 8 Distinct Jewelry & Accessories Items */
   let jewelrySVG = '';
   if (p.jewelry === 'silver_chain') {
-    jewelrySVG = `
-      <path d="M ${100-neckHalf-1} 195 Q 100 220 ${100+neckHalf+1} 195" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-dasharray="3,1.5"/>
-      <circle cx="54" cy="122" r="2.3" fill="#f8fafc" />
-      <circle cx="146" cy="122" r="2.3" fill="#f8fafc" />
-    `;
+    jewelrySVG = `<path d="M ${100-neckHalf-1} 195 Q 100 220 ${100+neckHalf+1} 195" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-dasharray="3,1.5"/>`;
+  } else if (p.jewelry === 'ruby_studs') {
+    jewelrySVG = `<circle cx="54" cy="122" r="3" fill="#e11d48" stroke="#fda4af" stroke-width="0.9"/><circle cx="146" cy="122" r="3" fill="#e11d48" stroke="#fda4af" stroke-width="0.9"/>`;
   } else if (p.jewelry === 'gold_chronograph') {
     jewelrySVG = `
       <path d="M ${100-neckHalf-1} 195 Q 100 224 ${100+neckHalf+1} 195" fill="none" stroke="#f5c26b" stroke-width="3.6" stroke-dasharray="3.5,1.5"/>
       <circle cx="100" cy="212" r="4.5" fill="#f5c26b" stroke="#78350f" stroke-width="1"/>
-      <circle cx="54" cy="122" r="2.5" fill="#fde047" />
-      <circle cx="146" cy="122" r="2.5" fill="#fde047" />
+    `;
+  } else if (p.jewelry === 'emerald_pendant') {
+    jewelrySVG = `
+      <path d="M ${100-neckHalf-1} 195 Q 100 222 ${100+neckHalf+1} 195" fill="none" stroke="#f5c26b" stroke-width="2.5"/>
+      <polygon points="100,208 106,215 100,223 94,215" fill="#10b981" stroke="#f5c26b" stroke-width="1.3"/>
+    `;
+  } else if (p.jewelry === 'sapphire_cuff') {
+    jewelrySVG = `
+      <circle cx="82" cy="242" r="3.5" fill="#2563eb" stroke="#f5c26b" stroke-width="1.2"/>
+      <circle cx="118" cy="242" r="3.5" fill="#2563eb" stroke="#f5c26b" stroke-width="1.2"/>
     `;
   } else if (p.jewelry === 'diamond_tennis') {
     jewelrySVG = `
       <path d="M ${100-neckHalf-2} 195 Q 100 223 ${100+neckHalf+2} 195" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="2.5,2"/>
       <path d="M ${100-neckHalf-2} 195 Q 100 223 ${100+neckHalf+2} 195" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="6"/>
-      <polygon points="100,208 105,214 100,221 95,214" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/>
-      <circle cx="54" cy="122" r="3" fill="#ffffff" />
-      <circle cx="146" cy="122" r="3" fill="#ffffff" />
+    `;
+  } else if (p.jewelry === 'sovereign_crown') {
+    jewelrySVG = `
+      <path d="M ${100-neckHalf-2} 195 Q 100 224 ${100+neckHalf+2} 195" fill="none" stroke="#fde047" stroke-width="4.5" stroke-dasharray="2.5,2"/>
+      <polygon points="100,207 107,215 100,224 93,215" fill="#e0f2fe" stroke="#f5c26b" stroke-width="1.5"/>
+      <circle cx="54" cy="122" r="3.2" fill="#fde047"/><circle cx="146" cy="122" r="3.2" fill="#fde047"/>
     `;
   }
 
-  /* ==========================================================================
-     ANATOMICALLY FITTED, MULTI-LAYERED HAIRSTYLES (SNUGLY HUGGING SKULL AT x=54..146)
-     ========================================================================== */
+  /* Anatomically Fitted Multi-Layered Hairstyles */
   let hairBack = '';
   let hairFront = '';
   const hc = p.hairColor.color;
@@ -2252,62 +2198,38 @@ function buildPersonSVG(p) {
     hairBack = `<path d="M 48 92 C 38 140, 36 212, 48 252 L 152 252 C 164 212, 162 140, 152 92 Z" fill="${hc}" />`;
     hairFront = `<path d="M 55 96 C 56 50, 144 50, 145 96 C 132 68, 108 72, 100 84 C 92 72, 68 68, 55 96 Z" fill="${hc}" />`;
   } else if (p.hairStyle === 'messy') {
-    // Textured Curly Fringe: Snug crown cap + layered tousled curls resting directly onto forehead (y=78..88) + sideburns
-    hairBack = `
-      <path d="M 54 102 C 47 72, 64 44, 100 44 C 136 44, 153 72, 146 102 Z" fill="${hc}" />
-    `;
+    hairBack = `<path d="M 54 102 C 47 72, 64 44, 100 44 C 136 44, 153 72, 146 102 Z" fill="${hc}" />`;
     hairFront = `
-      <!-- Sideburns hugging temples -->
       <path d="M 55 86 L 55 108 L 59 102 L 59 86 Z" fill="${hc}" />
       <path d="M 145 86 L 145 108 L 141 102 L 141 86 Z" fill="${hc}" />
-      <!-- Crown & Tousled Fringe Locks -->
       <path d="M 54 92 C 51 62, 72 46, 100 46 C 128 46, 149 62, 146 92 C 141 80, 134 86, 127 84 C 120 89, 111 81, 102 87 C 93 80, 84 89, 75 84 C 67 87, 60 80, 54 92 Z" fill="${hc}" />
-      <!-- Textured Curl Clusters -->
       <path d="M 64 68 Q 76 54 92 64 Q 105 52 120 63 Q 134 56 139 71" fill="none" stroke="${hmid}" stroke-width="5" stroke-linecap="round" />
       <path d="M 68 78 Q 80 71 91 81 M 106 81 Q 118 71 131 79 M 82 57 Q 98 49 115 58" fill="none" stroke="${hhi}" stroke-width="2.1" stroke-linecap="round" />
     `;
   } else if (p.hairStyle === 'curtains') {
-    // Middle Part Curtains: Clean center part at x=100, two lush curved wings framing temples down to cheekbones
-    hairBack = `
-      <path d="M 52 106 C 48 64, 72 46, 100 46 C 128 46, 152 64, 148 106 Z" fill="${hc}" />
-    `;
+    hairBack = `<path d="M 52 106 C 48 64, 72 46, 100 46 C 128 46, 152 64, 148 106 Z" fill="${hc}" />`;
     hairFront = `
-      <!-- Left Curtain Wing -->
       <path d="M 100 66 C 84 52, 54 60, 53 108 C 53 116, 57 122, 60 124 C 58 104, 66 84, 96 76 Z" fill="${hc}" />
-      <!-- Right Curtain Wing -->
       <path d="M 100 66 C 116 52, 146 60, 147 108 C 147 116, 143 122, 140 124 C 142 104, 134 84, 104 76 Z" fill="${hc}" />
-      <!-- Crown Top -->
       <path d="M 56 82 C 58 50, 142 50, 144 82 C 126 62, 108 62, 100 72 C 92 62, 74 62, 56 82 Z" fill="${hc}" />
-      <!-- Silk Hair Strand Highlights -->
       <path d="M 94 68 C 76 64, 62 78, 58 106 M 106 68 C 124 64, 138 78, 142 106" fill="none" stroke="${hhi}" stroke-width="2" stroke-linecap="round" />
     `;
   } else if (p.hairStyle === 'fade') {
-    // Clean Skin Fade & Crop: Tightly tapered sides blending into skin + crisp forward-cropped top
     hairFront = `
-      <!-- Subtle Skin-Fade Shadow Gradient on Sides -->
       <path d="M 55 104 L 55 82 L 60 82 L 59 104 Z" fill="${hc}" opacity="0.38" />
       <path d="M 145 104 L 145 82 L 140 82 L 141 104 Z" fill="${hc}" opacity="0.38" />
-      <!-- Cropped Top & Crisp Lineup -->
       <path d="M 56 84 C 56 54, 144 54, 144 84 L 140 75 C 122 69, 78 69, 60 75 Z" fill="${hc}" />
-      <!-- Textured Top Crop Strokes -->
       <path d="M 66 66 Q 100 56 134 66 M 74 71 Q 100 64 126 71" fill="none" stroke="${hhi}" stroke-width="2.2" stroke-linecap="round" />
     `;
   } else if (p.hairStyle === 'slick') {
-    // Old Money Slick Back: Swept back volume above forehead with crisp temple sideburns
-    hairBack = `
-      <path d="M 54 96 C 52 54, 148 54, 146 96 Z" fill="${hc}" />
-    `;
+    hairBack = `<path d="M 54 96 C 52 54, 148 54, 146 96 Z" fill="${hc}" />`;
     hairFront = `
-      <!-- Sideburns -->
       <path d="M 55 82 L 55 106 L 59 100 L 59 82 Z" fill="${hc}" />
       <path d="M 145 82 L 145 106 L 141 100 L 141 82 Z" fill="${hc}" />
-      <!-- Swept-Back Pompadour/Slick Crown -->
       <path d="M 55 88 C 53 50, 147 50, 145 88 L 141 74 C 120 63, 80 63, 59 74 Z" fill="${hc}" />
-      <!-- Combed Shine Lines -->
       <path d="M 68 64 Q 100 55 132 64 M 74 69 Q 100 62 126 69" fill="none" stroke="${hhi}" stroke-width="2" stroke-linecap="round" />
     `;
   } else if (p.hairStyle === 'locs') {
-    // Dreadlocks / Braids: Crown base + individual braided locs draping naturally around head
     hairBack = `
       <g stroke="${hc}" stroke-width="6.5" stroke-linecap="round">
         <path d="M 56 86 Q 48 118 47 148" fill="none"/>
@@ -2317,23 +2239,17 @@ function buildPersonSVG(p) {
       </g>
     `;
     hairFront = `
-      <!-- Crown Base -->
       <path d="M 55 90 C 55 52, 145 52, 145 90 C 130 70, 70 70, 55 90 Z" fill="${hc}" />
-      <!-- Front Draping Locs Framing Forehead -->
       <path d="M 64 74 Q 58 92 56 112 M 136 74 Q 142 92 144 112" fill="none" stroke="${hc}" stroke-width="5.5" stroke-linecap="round" />
-      <path d="M 76 68 Q 73 78 72 86 M 124 68 Q 127 78 128 86" fill="none" stroke="${hc}" stroke-width="5" stroke-linecap="round" />
-      <!-- Twist Texture Highlights -->
       <path d="M 64 66 Q 100 56 136 66" fill="none" stroke="${hhi}" stroke-width="2.2" stroke-dasharray="4,4" />
     `;
   } else if (p.hairStyle === 'buzz') {
-    // Sharp Buzzcut & Lineup: Follows cranium contour with crisp rectangular forehead hairline
     hairFront = `
       <path d="M 56 96 L 56 76 L 62 72 L 138 72 L 144 76 L 144 96 L 142 82 L 138 74 L 62 74 L 58 82 Z" fill="${hc}" opacity="0.85" />
       <path d="M 56 78 C 56 54, 144 54, 144 78 L 138 73 L 62 73 Z" fill="${hc}" opacity="0.92" />
     `;
   }
 
-  // Mouth SVG
   let mouthSVG = '';
   const mY = 143;
   if (p.mouth === 'neutral') {
@@ -2369,40 +2285,33 @@ function buildPersonSVG(p) {
           <stop offset="100%" stop-color="#0b0e14" />
         </linearGradient>
         <radialGradient id="auraBack_${uid}" cx="50%" cy="42%" r="50%">
-          <stop offset="0%" stop-color="#f5c26b" stop-opacity="${s >= 3 ? 0.38 : 0}" />
+          <stop offset="0%" stop-color="#f5c26b" stop-opacity="${s >= 3 ? 0.4 : 0}" />
           <stop offset="100%" stop-color="#f5c26b" stop-opacity="0" />
         </radialGradient>
       </defs>
 
       <circle cx="100" cy="120" r="95" fill="url(#auraBack_${uid})" />
-
       ${hairBack}
 
-      <!-- Neck & Traps -->
       <path d="M ${100-neckHalf} 152 L ${100-neckHalf-4} 206 L ${100+neckHalf+4} 206 L ${100+neckHalf} 152 Z" fill="${p.skin.shadow}" />
       <path d="M ${100-neckHalf+2} 156 L ${100-neckHalf} 204 L ${100+neckHalf} 204 L ${100+neckHalf-2} 156 Z" fill="${p.skin.base}" opacity="0.65" />
 
       ${outfitSVG}
       ${jewelrySVG}
 
-      <!-- Ears -->
       <ellipse cx="54" cy="112" rx="5.5" ry="11" fill="${p.skin.shadow}" />
       <ellipse cx="146" cy="112" rx="5.5" ry="11" fill="${p.skin.shadow}" />
 
-      <!-- Cranium & Sculpted Jawline -->
       <path d="${facePath}" fill="url(#skinGrad_${uid})" />
 
-      <!-- Hollow Cheekbones & Jaw Shadow Contour -->
       <path d="M ${100-cheekInward+2} 118 L ${100-jawCornerX+4} ${jawCornerY-2} L ${100-cheekInward+11} 127 Z" fill="${p.skin.shadow}" opacity="${contourOpacity}" />
       <path d="M ${100+cheekInward-2} 118 L ${100+jawCornerX-4} ${jawCornerY-2} L ${100+cheekInward-11} 127 Z" fill="${p.skin.shadow}" opacity="${contourOpacity}" />
       <line x1="${100-cheekInward+3}" y1="111" x2="${100-24}" y2="115" stroke="${p.skin.highlight}" stroke-width="2.2" stroke-linecap="round" opacity="${contourOpacity}" />
       <line x1="${100+cheekInward-3}" y1="111" x2="${100+24}" y2="115" stroke="${p.skin.highlight}" stroke-width="2.2" stroke-linecap="round" opacity="${contourOpacity}" />
 
-      <!-- Under-Eye Tiredness -->
       <path d="M 68 109 Q 79 114 90 109" fill="none" stroke="#3b2638" stroke-width="2.5" opacity="${darkCircleOpacity}" />
       <path d="M 110 109 Q 121 114 132 109" fill="none" stroke="#3b2638" stroke-width="2.5" opacity="${darkCircleOpacity}" />
 
-      <!-- Eyes -->
       <g transform="rotate(${-eyeTilt}, 79, 102)">
         <ellipse cx="79" cy="102" rx="10.5" ry="${eyeHeight/2}" fill="#f8fafc" />
         <circle cx="80" cy="102" r="${Math.min(4.3, eyeHeight/2)}" fill="${p.eyeColor.color}" />
@@ -2421,36 +2330,27 @@ function buildPersonSVG(p) {
         <path d="M 110 ${102 - eyeHeight/2 + lidDrop} Q 121 ${102 - eyeHeight/2 - 2 + lidDrop} 132 ${102 - eyeHeight/2 + lidDrop}" fill="none" stroke="#18181b" stroke-width="2.1" />
       </g>
 
-      <!-- Eyebrows -->
       <path d="M 66 ${browY} Q 79 ${browY - 3} 92 ${browY + browTilt}" fill="none" stroke="${hc}" stroke-width="${browThick}" stroke-linecap="round" />
       <path d="M 108 ${browY + browTilt} Q 121 ${browY - 3} 134 ${browY}" fill="none" stroke="${hc}" stroke-width="${browThick}" stroke-linecap="round" />
       ${p.brows === 'slit' ? `<line x1="127" y1="${browY-4}" x2="125" y2="${browY+3}" stroke="${p.skin.base}" stroke-width="2" />` : ''}
 
-      <!-- Nose -->
       <path d="${noseShadow}" fill="none" stroke="${p.skin.shadow}" stroke-width="2" stroke-linecap="round" />
       <line x1="100" y1="102" x2="100" y2="120" stroke="${p.skin.highlight}" stroke-width="1.5" opacity="0.6" />
 
-      <!-- Mouth -->
       ${mouthSVG}
-
-      <!-- Front Hair (Snugly hugging skull & temples) -->
       ${hairFront}
     </svg>
   `;
 }
 
 /* ============================================================================
-   6. HIGH-DETAIL SVG SCENE BACKDROPS FOR VISUAL NOVEL STAGE
+   6. HIGH-DETAIL SVG SCENE BACKDROPS
    ============================================================================ */
 function renderBackdropSVG(type) {
   if (type === 'cafe') {
     return `
       <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
-        <defs>
-          <linearGradient id="bgCafe" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#22172b"/><stop offset="100%" stop-color="#0b0912"/>
-          </linearGradient>
-        </defs>
+        <defs><linearGradient id="bgCafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22172b"/><stop offset="100%" stop-color="#0b0912"/></linearGradient></defs>
         <rect width="800" height="260" fill="url(#bgCafe)"/>
         <rect x="40" y="22" width="220" height="155" rx="8" fill="#0f172a" stroke="#473754" stroke-width="3"/>
         <rect x="540" y="22" width="220" height="155" rx="8" fill="#0f172a" stroke="#473754" stroke-width="3"/>
@@ -2485,16 +2385,10 @@ function renderBackdropSVG(type) {
   if (type === 'penthouse') {
     return `
       <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
-        <defs>
-          <linearGradient id="skyPent" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0b1021"/><stop offset="100%" stop-color="#1e2640"/>
-          </linearGradient>
-        </defs>
+        <defs><linearGradient id="skyPent" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b1021"/><stop offset="100%" stop-color="#1e2640"/></linearGradient></defs>
         <rect width="800" height="260" fill="url(#skyPent)"/>
         <g fill="#090d1a" stroke="#f5c26b" stroke-opacity="0.3" stroke-width="2">
-          <rect x="40" y="20" width="220" height="195"/>
-          <rect x="290" y="20" width="220" height="195"/>
-          <rect x="540" y="20" width="220" height="195"/>
+          <rect x="40" y="20" width="220" height="195"/><rect x="290" y="20" width="220" height="195"/><rect x="540" y="20" width="220" height="195"/>
         </g>
         <g fill="#f5c26b" opacity="0.6">
           <rect x="70" y="130" width="35" height="85" fill="#131a2e"/><circle cx="82" cy="145" r="2"/><circle cx="95" cy="160" r="2"/>
@@ -2518,11 +2412,7 @@ function renderBackdropSVG(type) {
   }
   return `
     <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
-      <defs>
-        <radialGradient id="galaGlow" cx="50%" cy="30%" r="65%">
-          <stop offset="0%" stop-color="#422a1a"/><stop offset="100%" stop-color="#090a10"/>
-        </radialGradient>
-      </defs>
+      <defs><radialGradient id="galaGlow" cx="50%" cy="30%" r="65%"><stop offset="0%" stop-color="#422a1a"/><stop offset="100%" stop-color="#090a10"/></radialGradient></defs>
       <rect width="800" height="260" fill="url(#galaGlow)"/>
       <circle cx="200" cy="40" r="55" fill="#f5c26b" opacity="0.24"/>
       <circle cx="400" cy="35" r="78" fill="#f5c26b" opacity="0.28"/>
@@ -2534,7 +2424,7 @@ function renderBackdropSVG(type) {
 }
 
 /* ============================================================================
-   7. SETUP & LIVE CHARACTER CREATOR LOGIC
+   7. SETUP & LIVE CHARACTER CREATOR
    ============================================================================ */
 function selectLanguage(lang) {
   state.lang = lang;
@@ -2605,8 +2495,7 @@ function renderCreatorOptions() {
     });
     html += `</div>`;
   } else if (tab === 'skin') {
-    html += `<div class="setup-section-label">${lang === 'en' ? 'Skin Tone' : 'Hautfarbe'}</div>`;
-    html += `<div class="swatch-grid">`;
+    html += `<div class="setup-section-label">${lang === 'en' ? 'Skin Tone' : 'Hautfarbe'}</div><div class="swatch-grid">`;
     SKIN_TONES.forEach(s => {
       const active = state.character.skin === s.id ? 'active' : '';
       html += `<button class="swatch-btn ${active}" style="background:linear-gradient(135deg,${s.highlight},${s.base},${s.shadow});" title="${s.name[lang]}" onclick="setCharProp('skin','${s.id}')"></button>`;
@@ -2693,12 +2582,12 @@ function finishCharacterCreator() {
   state.setupDone = true;
   document.getElementById('creator-overlay').classList.add('hidden');
   updateAllUI();
-  playCutscene('cs_ch1_intro');
+  playCutscene('cs_ch1');
   saveGame(false);
 }
 
 /* ============================================================================
-   8. ANIMATED CINEMATIC CUTSCENE ENGINE (60FPS CANVAS)
+   8. ANIMATED CUTSCENE ENGINE (60FPS CANVAS)
    ============================================================================ */
 let activeCutsceneSlides = [];
 let activeCutsceneIndex = 0;
@@ -2723,10 +2612,10 @@ function playCutscene(csId) {
 
 function replayCurrentCutscene() {
   const ch = STORY_NODES[state.story.nodeId]?.chapter || 1;
-  if (ch === 1) playCutscene('cs_ch1_intro');
-  else if (ch === 2) playCutscene('cs_ch2_vesper');
-  else if (ch === 3 || ch === 4) playCutscene('cs_ch4_empire');
-  else playCutscene('cs_ch5_gala');
+  if (ch <= 2) playCutscene('cs_ch1');
+  else if (ch <= 5) playCutscene('cs_ch3');
+  else if (ch <= 8) playCutscene('cs_ch6');
+  else playCutscene('cs_ch9');
 }
 
 function renderCutsceneSlide() {
@@ -2789,7 +2678,7 @@ function startCutsceneCanvasLoop() {
     const h = canvas.height = window.innerHeight;
     const elapsed = (now - csStartTime) * 0.001;
     const slide = activeCutsceneSlides[activeCutsceneIndex];
-    const type = slide ? slide.sceneType : 'rain_cafe';
+    const type = slide ? slide.sceneType : 'rejection_flash';
 
     ctx.clearRect(0, 0, w, h);
 
@@ -2799,14 +2688,14 @@ function startCutsceneCanvasLoop() {
     ctx.scale(zoom, zoom);
     ctx.translate(-w / 2, -h / 2);
 
-    if (type === 'rain_cafe' || type === 'rejection_flash') {
+    if (type === 'rejection_flash') {
       const grad = ctx.createRadialGradient(w * 0.5, h * 0.35, 30, w * 0.5, h * 0.5, w * 0.75);
-      grad.addColorStop(0, type === 'rejection_flash' ? '#3d1226' : '#1b243b');
+      grad.addColorStop(0, '#3d1226');
       grad.addColorStop(1, '#040509');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.strokeStyle = type === 'rejection_flash' ? 'rgba(251, 113, 133, 0.36)' : 'rgba(56, 189, 248, 0.34)';
+      ctx.strokeStyle = 'rgba(251, 113, 133, 0.36)';
       ctx.lineWidth = 1.5;
       drops.forEach(d => {
         d.y += d.speed;
@@ -2818,14 +2707,12 @@ function startCutsceneCanvasLoop() {
         ctx.stroke();
       });
 
-      if (type === 'rejection_flash') {
-        const pulseR = (elapsed * 180) % 360;
-        ctx.strokeStyle = `rgba(251, 113, 133, ${Math.max(0, 0.48 - pulseR / 800)})`;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(w * 0.5, h * 0.36, pulseR, 0, Math.PI * 2);
-        ctx.stroke();
-      }
+      const pulseR = (elapsed * 180) % 360;
+      ctx.strokeStyle = `rgba(251, 113, 133, ${Math.max(0, 0.48 - pulseR / 800)})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(w * 0.5, h * 0.36, pulseR, 0, Math.PI * 2);
+      ctx.stroke();
     } else if (type === 'vesper_arrival') {
       const grad = ctx.createLinearGradient(0, 0, w, h);
       grad.addColorStop(0, '#090d1a');
@@ -2912,7 +2799,7 @@ function trainProtocol(id) {
   state.stats.cash -= cost;
   state.stats.energy -= p.energyCost;
   state.upgrades[id] = getUpgradeLevel(id) + 1;
-  state.stats[p.morphKey] = (state.stats[p.morphKey] || 1) + 1;
+  state.stats[p.morphKey] = (state.stats[p.morphKey] || 0) + 1;
   addLooks(p.looksGain);
   addAura(p.auraGain);
 
@@ -2937,7 +2824,7 @@ function buyVenture(id) {
 
 function performActiveWork() {
   if (state.stats.energy < 8) {
-    showToast(state.lang === 'en' ? "Exhausted! Take a power sleep." : "Erschöpft! Gönn dir Schlaf.");
+    showToast(state.lang === 'en' ? "Exhausted! Take a deep sleep." : "Erschöpft! Gönn dir Schlaf.");
     return;
   }
   state.stats.energy -= 8;
@@ -2964,6 +2851,7 @@ function buyOrEquipOutfit(id) {
     state.ownedOutfits.push(id);
     addLooks(item.looksBonus);
     addAura(item.auraBonus);
+    showToast(`+${item.looksBonus} 💎 | +${item.auraBonus} ⚡`);
   }
   state.character.outfit = id;
   updateAllUI();
@@ -2979,6 +2867,7 @@ function buyOrEquipJewelry(id) {
     state.ownedJewelry.push(id);
     addLooks(item.looksBonus);
     addAura(item.auraBonus);
+    showToast(`+${item.looksBonus} 💎 | +${item.auraBonus} ⚡`);
   }
   state.character.jewelry = id;
   updateAllUI();
@@ -3007,6 +2896,41 @@ function chooseStoryOption(idx) {
   if (choice.triggerCutscene) {
     playCutscene(choice.triggerCutscene);
   }
+}
+
+function renderSidebarRoadmap() {
+  const box = document.getElementById('sidebar-roadmap-box');
+  const lang = state.lang;
+  const t = I18N[lang];
+  const node = STORY_NODES[state.story.nodeId] || STORY_NODES.ch1_start;
+  const advancingChoice = node.choices.find(c => c.req) || node.choices[0];
+
+  let itemsHTML = '';
+  if (advancingChoice && advancingChoice.req) {
+    const r = advancingChoice.req;
+    if (r.looks) {
+      const ok = state.stats.looks >= r.looks;
+      itemsHTML += `<div class="rm-item ${ok ? 'done' : 'pending'}"><span>${ok ? '✓' : '○'} Looks</span><span>${state.stats.looks}/${r.looks}</span></div>`;
+    }
+    if (r.aura) {
+      const ok = state.stats.aura >= r.aura;
+      itemsHTML += `<div class="rm-item ${ok ? 'done' : 'pending'}"><span>${ok ? '✓' : '○'} Aura</span><span>${state.stats.aura}/${r.aura}</span></div>`;
+    }
+    if (r.cash) {
+      const ok = state.stats.cash >= r.cash;
+      itemsHTML += `<div class="rm-item ${ok ? 'done' : 'pending'}"><span>${ok ? '✓' : '○'} Cash</span><span>$${Math.floor(state.stats.cash)}/$${r.cash.toLocaleString()}</span></div>`;
+    }
+  } else {
+    itemsHTML = `<div class="rm-item done"><span>✓ ${t.noReqNow}</span></div>`;
+  }
+
+  box.innerHTML = `
+    <div class="roadmap-title">
+      <span>${t.nextChReqTitle}</span>
+      <span>CH.${node.chapter}/10</span>
+    </div>
+    <div class="roadmap-req-list">${itemsHTML}</div>
+  `;
 }
 
 function switchTab(tab) {
@@ -3047,7 +2971,7 @@ function renderActiveTabView() {
         if (c.req.cash) {
           const ok = state.stats.cash >= c.req.cash;
           if (!ok) locked = true;
-          parts.push(`💰 $${Math.floor(state.stats.cash)}/$${c.req.cash}`);
+          parts.push(`💰 $${Math.floor(state.stats.cash).toLocaleString()}/$${c.req.cash.toLocaleString()}`);
         }
         reqText = `<span class="req-badge ${locked ? 'unmet' : 'met'}">${parts.join(' • ')}</span>`;
       }
@@ -3067,6 +2991,10 @@ function renderActiveTabView() {
           <div class="scene-cast-layer">${actorsHTML}</div>
         </div>
         <div class="dialogue-card">
+          <div class="next-goal-banner">
+            <strong>🎯 ${t.nextChReqTitle}:</strong>
+            <span>${node.nextHint ? node.nextHint[lang] : ''}</span>
+          </div>
           <div>
             <div class="speaker-header">
               <span class="speaker-name">${node.speakerName[lang]}</span>
@@ -3129,8 +3057,8 @@ function renderActiveTabView() {
           </div>
           <div>
             <div class="card-meta" style="margin-bottom:8px;">
-              <span>+$${v.incomePerSec}${t.perSec}</span>
-              <span>+$${v.clickBonus} / shift</span>
+              <span>+$${v.incomePerSec.toLocaleString()}${t.perSec}</span>
+              <span>+$${v.clickBonus.toLocaleString()} / shift</span>
             </div>
             <button class="buy-btn" ${canAfford ? '' : 'disabled'} onclick="buyVenture('${v.id}')">
               ${t.buy} ($${cost.toLocaleString()})
@@ -3149,7 +3077,7 @@ function renderActiveTabView() {
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="work-action-btn" onclick="performActiveWork()">💼 ${t.workBtn} (+$${clickEst})</button>
+          <button class="work-action-btn" onclick="performActiveWork()">💼 ${t.workBtn} (+$${clickEst.toLocaleString()})</button>
           <button class="rest-btn" onclick="performRest()">🛌 ${t.restBtn}</button>
         </div>
       </div>
@@ -3192,7 +3120,7 @@ function renderActiveTabView() {
         <div class="action-card ${owned ? 'owned' : ''}">
           <div>
             <div class="card-top">
-              <div class="card-icon">⌚</div>
+              <div class="card-icon">💍</div>
               <div style="flex:1;">
                 <div class="card-title">${j.name[lang]}</div>
                 <div class="card-desc">${j.desc[lang]}</div>
@@ -3213,9 +3141,9 @@ function renderActiveTabView() {
     }).join('');
 
     mount.innerHTML = `
-      <div class="setup-section-label">${lang === 'en' ? 'TAILORED MENSWEAR & COUTURE' : 'MASSGESCHNEIDERTE KLEIDUNG'}</div>
+      <div class="setup-section-label">${lang === 'en' ? 'OUTERWEAR & COUTURE (8 ITEMS)' : 'KLEIDUNG & COUTURE (8 ITEMS)'}</div>
       <div class="cards-grid" style="margin-bottom:18px;">${outfitCards}</div>
-      <div class="setup-section-label">${lang === 'en' ? 'FINE WATCHES & DIAMOND JEWELRY' : 'LUXUSUHREN & DIAMANT-SCHMUCK'}</div>
+      <div class="setup-section-label">${lang === 'en' ? 'WATCHES, CHAINS & GEMS (8 ITEMS)' : 'SCHMUCK, KETTEN & EDELSTEINE (8 ITEMS)'}</div>
       <div class="cards-grid">${jewelryCards}</div>
     `;
   }
@@ -3237,9 +3165,11 @@ function updateAllUI() {
   const avatarMount = document.getElementById('main-avatar-mount');
   avatarMount.innerHTML = `<div class="aura-glow" style="opacity:${stage >= 2 ? 0.35 + stage * 0.15 : 0};"></div>` + renderCharacterSVG('player');
 
-  const jawPct = Math.min(100, Math.round((state.stats.looks / 240) * 100));
-  const physPct = Math.min(100, Math.round(((state.stats.physiqueLevel * 14 + state.stats.looks * 0.4) / 180) * 100));
-  const wealthPct = Math.min(100, Math.round((Math.log10(Math.max(10, state.stats.cash + 10)) / 4.2) * 100));
+  renderSidebarRoadmap();
+
+  const jawPct = Math.min(100, Math.round((state.stats.looks / 280) * 100));
+  const physPct = Math.min(100, Math.round(((state.stats.physiqueLevel * 12 + state.stats.looks * 0.35) / 190) * 100));
+  const wealthPct = Math.min(100, Math.round((Math.log10(Math.max(10, state.stats.cash + 10)) / 4.6) * 100));
 
   document.getElementById('val-bar-jaw').textContent = jawPct + '%';
   document.getElementById('fill-bar-jaw').style.width = jawPct + '%';
@@ -3252,7 +3182,7 @@ function updateAllUI() {
   const curJewelry = JEWELRY_CATALOG.find(j => j.id === state.character.jewelry);
   document.getElementById('equipped-summary').innerHTML = `
     <div class="eq-tag">👔 <strong>${curOutfit ? curOutfit.name[lang] : ''}</strong></div>
-    <div class="eq-tag">⌚ <strong>${curJewelry ? curJewelry.name[lang] : ''}</strong></div>
+    <div class="eq-tag">💍 <strong>${curJewelry ? curJewelry.name[lang] : ''}</strong></div>
   `;
 
   renderActiveTabView();
@@ -3308,13 +3238,13 @@ function showToast(msg) {
   el.className = 'toast-msg';
   el.textContent = msg;
   container.appendChild(el);
-  setTimeout(() => { el.remove(); }, 2400);
+  setTimeout(() => { el.remove(); }, 2200);
 }
 
 /* ============================================================================
-   10. PERSISTENCE, PASSIVE LOOP, AMBIENT PARTICLES & KEYBOARD HOTKEYS
+   10. PERSISTENCE, PASSIVE LOOP, AMBIENT PARTICLES & HOTKEYS
    ============================================================================ */
-const SAVE_KEY = 'ascend_glowup_save_v3';
+const SAVE_KEY = 'ascend_glowup_save_v4';
 
 function saveGame(notify = false) {
   try {
@@ -3340,8 +3270,8 @@ function loadGame() {
 
 function resetGameConfirm() {
   const msg = state.lang === 'en'
-    ? "Start a brand new character & story from scratch?"
-    : "Neuen Charakter & komplette Story von vorne starten?";
+    ? "Start a brand new character & 10-chapter story from scratch?"
+    : "Neuen Charakter & komplette 10-Kapitel-Story von vorne starten?";
   if (confirm(msg)) {
     localStorage.removeItem(SAVE_KEY);
     location.reload();
@@ -3417,7 +3347,6 @@ document.addEventListener('dblclick', (e) => { e.preventDefault(); }, { passive:
 window.addEventListener('DOMContentLoaded', () => {
   const hasSave = loadGame();
 
-  // Auto-detect mobile/tablet viewport on fresh load to highlight touch mode
   if (!hasSave && window.innerWidth <= 920) {
     state.device = 'touch';
   }
