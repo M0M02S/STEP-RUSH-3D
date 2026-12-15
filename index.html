@@ -6,31 +6,33 @@
 <title>ASCEND // ULTIMATE GLOW-UP & EMPIRE CHRONICLES</title>
 <style>
   :root {
-    --bg-0: #06070b;
-    --bg-1: #0c0e16;
-    --bg-2: #131724;
-    --bg-3: #1b2133;
-    --panel: rgba(15, 19, 30, 0.86);
-    --panel-solid: #111522;
+    --bg-0: #05060a;
+    --bg-1: #0b0d14;
+    --bg-2: #121624;
+    --bg-3: #1a2034;
+    --panel: rgba(14, 18, 29, 0.90);
+    --panel-solid: #0f1320;
     --border: rgba(255, 255, 255, 0.09);
-    --border-gold: rgba(245, 194, 107, 0.38);
+    --border-gold: rgba(245, 194, 107, 0.42);
     --gold: #f5c26b;
-    --gold-bright: #ffe09e;
+    --gold-bright: #ffe4ab;
     --gold-dim: #9e7634;
     --cyan: #38bdf8;
     --purple: #a855f7;
     --rose: #fb7185;
     --emerald: #34d399;
-    --text-main: #f3f5f9;
-    --text-sub: #98a2b8;
-    --text-muted: #5f6980;
-    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.72);
+    --text-main: #f4f6fa;
+    --text-sub: #9ea8be;
+    --text-muted: #64708a;
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.78);
     --radius-lg: 18px;
-    --radius-md: 12px;
-    --radius-sm: 8px;
+    --radius-md: 13px;
+    --radius-sm: 9px;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   * {
@@ -45,6 +47,7 @@
     padding: 0;
     width: 100%;
     height: 100%;
+    height: 100dvh;
     background: var(--bg-0);
     color: var(--text-main);
     font-family: var(--font-sans);
@@ -52,32 +55,11 @@
     touch-action: manipulation;
   }
 
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
   ::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
-  ::-webkit-scrollbar-thumb { background: rgba(245,194,107,0.28); border-radius: 99px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(245,194,107,0.5); }
+  ::-webkit-scrollbar-thumb { background: rgba(245,194,107,0.32); border-radius: 99px; }
 
-  /* Fullscreen Overlays (Setup / Cutscenes) */
-  .overlay-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(circle at 50% 20%, #171c2e 0%, #07080d 75%);
-    padding: 16px;
-    overflow-y: auto;
-    transition: opacity 0.45s ease, visibility 0.45s ease;
-  }
-  .overlay-screen.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  /* Ambient Animated Particles Background */
+  /* Ambient Canvas */
   #bg-canvas {
     position: fixed;
     inset: 0;
@@ -87,61 +69,81 @@
     pointer-events: none;
   }
 
-  /* Setup Step 1: Device & Language Card */
+  /* Fullscreen Overlays */
+  .overlay-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 18%, #181e33 0%, #06070c 78%);
+    padding: calc(12px + var(--safe-top)) 12px calc(12px + var(--safe-bottom)) 12px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    transition: opacity 0.38s ease, visibility 0.38s ease;
+  }
+  .overlay-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Setup Card */
   .setup-card {
     position: relative;
     z-index: 2;
     width: 100%;
     max-width: 720px;
-    background: linear-gradient(165deg, rgba(22, 27, 43, 0.94), rgba(10, 12, 20, 0.97));
+    margin: auto;
+    background: linear-gradient(165deg, rgba(21, 26, 43, 0.96), rgba(9, 11, 19, 0.98));
     border: 1px solid var(--border-gold);
     border-radius: 24px;
-    padding: 32px;
-    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(20px);
+    padding: 26px 24px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(22px);
   }
 
   .brand-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     padding: 5px 12px;
     border-radius: 99px;
-    background: rgba(245, 194, 107, 0.12);
-    border: 1px solid rgba(245, 194, 107, 0.35);
+    background: rgba(245, 194, 107, 0.13);
+    border: 1px solid rgba(245, 194, 107, 0.38);
     color: var(--gold);
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .setup-title {
     font-family: var(--font-serif);
-    font-size: clamp(26px, 4vw, 38px);
+    font-size: clamp(24px, 4.5vw, 38px);
     font-weight: 700;
-    margin: 0 0 8px 0;
-    background: linear-gradient(135deg, #fff 15%, var(--gold-bright) 55%, var(--gold) 100%);
+    margin: 0 0 6px 0;
+    background: linear-gradient(135deg, #fff 10%, var(--gold-bright) 55%, var(--gold) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    letter-spacing: 0.4px;
   }
 
   .setup-subtitle {
     color: var(--text-sub);
-    font-size: 14px;
-    margin: 0 0 26px 0;
-    line-height: 1.5;
+    font-size: 13.5px;
+    margin: 0 0 20px 0;
+    line-height: 1.45;
   }
 
   .setup-section-label {
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11.5px;
+    font-weight: 800;
     letter-spacing: 1.4px;
     text-transform: uppercase;
     color: var(--gold);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -150,183 +152,209 @@
   .choice-grid-2 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-bottom: 24px;
+    gap: 12px;
+    margin-bottom: 20px;
   }
 
   .choice-tile {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.035);
     border: 1.5px solid var(--border);
     border-radius: 16px;
-    padding: 18px 16px;
+    padding: 16px 14px;
     cursor: pointer;
-    transition: all 0.22s ease;
+    transition: all 0.2s ease;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 8px;
-    position: relative;
+    gap: 6px;
   }
   .choice-tile:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.065);
     border-color: rgba(245, 194, 107, 0.45);
-    transform: translateY(-2px);
   }
   .choice-tile.selected {
-    background: linear-gradient(160deg, rgba(245, 194, 107, 0.16), rgba(245, 194, 107, 0.04));
+    background: linear-gradient(160deg, rgba(245, 194, 107, 0.18), rgba(245, 194, 107, 0.05));
     border-color: var(--gold);
-    box-shadow: 0 0 25px rgba(245, 194, 107, 0.2);
+    box-shadow: 0 0 24px rgba(245, 194, 107, 0.22);
   }
-  .choice-tile .tile-icon {
-    font-size: 28px;
-    line-height: 1;
-  }
-  .choice-tile .tile-title {
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--text-main);
-  }
-  .choice-tile .tile-desc {
-    font-size: 12px;
-    color: var(--text-sub);
-    line-height: 1.35;
-  }
+  .choice-tile .tile-icon { font-size: 26px; line-height: 1; }
+  .choice-tile .tile-title { font-weight: 700; font-size: 14.5px; color: var(--text-main); }
+  .choice-tile .tile-desc { font-size: 11.5px; color: var(--text-sub); line-height: 1.35; }
 
   .primary-btn {
     width: 100%;
-    padding: 16px 24px;
+    min-height: 50px;
+    padding: 14px 20px;
     border: none;
     border-radius: 14px;
-    background: linear-gradient(135deg, #f5c26b 0%, #d4943a 100%);
-    color: #0b0c10;
+    background: linear-gradient(135deg, #f7ca79 0%, #d49235 100%);
+    color: #090a0e;
     font-weight: 800;
-    font-size: 15px;
-    letter-spacing: 0.8px;
+    font-size: 14px;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 10px 30px rgba(245, 194, 107, 0.35);
-    transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 10px 28px rgba(245, 194, 107, 0.34);
+    transition: transform 0.12s ease, filter 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
-  .primary-btn:hover {
-    filter: brightness(1.08);
-    box-shadow: 0 14px 36px rgba(245, 194, 107, 0.5);
-  }
-  .primary-btn:active {
-    transform: scale(0.98);
-  }
+  .primary-btn:hover { filter: brightness(1.07); }
+  .primary-btn:active { transform: scale(0.97); }
 
-  /* Character Creator Screen */
+  /* Character Creator Screen - Optimized for both Desktop & Mobile */
   .creator-container {
     width: 100%;
     max-width: 1120px;
-    height: min(92vh, 800px);
-    background: linear-gradient(165deg, rgba(18, 22, 36, 0.96), rgba(9, 11, 18, 0.98));
+    height: 100%;
+    max-height: 820px;
+    background: linear-gradient(165deg, rgba(18, 22, 36, 0.97), rgba(8, 10, 17, 0.99));
     border: 1px solid var(--border-gold);
-    border-radius: 24px;
+    border-radius: 22px;
     display: grid;
-    grid-template-columns: 380px 1fr;
+    grid-template-columns: 370px 1fr;
     overflow: hidden;
     box-shadow: var(--shadow-lg);
   }
 
   .creator-preview-pane {
-    background: radial-gradient(circle at 50% 35%, #232b45 0%, #0d101b 80%);
+    background: radial-gradient(circle at 50% 35%, #232c47 0%, #0c0f1a 82%);
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 22px;
+    padding: 16px;
     position: relative;
   }
 
   .mirror-frame {
     width: 100%;
     flex: 1;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    border-radius: 18px;
-    background: radial-gradient(circle at 50% 30%, rgba(245,194,107,0.09), transparent 70%);
-    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 32%, rgba(245,194,107,0.12), transparent 72%);
+    border: 1px solid rgba(255,255,255,0.08);
     overflow: hidden;
-    margin: 12px 0;
+    margin: 8px 0;
   }
 
   .creator-controls-pane {
     display: flex;
     flex-direction: column;
-    padding: 24px 28px;
+    padding: 20px 22px;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    min-height: 0;
   }
 
   .creator-tabs {
     display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
+    gap: 7px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 14px;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 12px;
+    padding-bottom: 10px;
+    flex-shrink: 0;
   }
   .creator-tab-btn {
-    padding: 8px 14px;
+    padding: 9px 14px;
     border-radius: 99px;
     border: 1px solid var(--border);
-    background: rgba(255,255,255,0.03);
+    background: rgba(255,255,255,0.035);
     color: var(--text-sub);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.18s;
   }
   .creator-tab-btn.active {
-    background: rgba(245, 194, 107, 0.16);
+    background: rgba(245, 194, 107, 0.18);
     border-color: var(--gold);
     color: var(--gold-bright);
   }
 
   .swatch-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
   .swatch-btn {
     aspect-ratio: 1;
     border-radius: 12px;
-    border: 2px solid rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.16);
     cursor: pointer;
     transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
-    position: relative;
   }
   .swatch-btn.active {
     border-color: #fff;
-    transform: scale(1.08);
-    box-shadow: 0 0 16px rgba(245, 194, 107, 0.7);
+    transform: scale(1.07);
+    box-shadow: 0 0 16px rgba(245, 194, 107, 0.75);
+  }
+
+  .hair-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .hair-option-card {
+    padding: 11px 12px;
+    border-radius: 13px;
+    border: 1.5px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .hair-option-card:hover { background: rgba(255,255,255,0.065); }
+  .hair-option-card.active {
+    background: rgba(245, 194, 107, 0.16);
+    border-color: var(--gold);
+  }
+  .hair-option-card .h-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .hair-option-card.active .h-title { color: var(--gold-bright); }
+  .hair-option-card .h-sub {
+    font-size: 11px;
+    color: var(--text-sub);
+    line-height: 1.3;
   }
 
   .option-pill-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
-    gap: 10px;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 9px;
+    margin-bottom: 16px;
   }
   .option-pill {
-    padding: 11px 12px;
+    padding: 12px 10px;
     border-radius: 12px;
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     background: rgba(255,255,255,0.03);
     color: var(--text-main);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     text-align: center;
-    transition: all 0.18s;
-  }
-  .option-pill:hover {
-    background: rgba(255,255,255,0.07);
+    transition: all 0.16s;
   }
   .option-pill.active {
     background: rgba(245, 194, 107, 0.18);
@@ -336,31 +364,32 @@
 
   .name-input-box {
     width: 100%;
-    padding: 12px 16px;
+    padding: 12px 14px;
     border-radius: 12px;
     border: 1px solid var(--border-gold);
-    background: rgba(0,0,0,0.35);
+    background: rgba(0,0,0,0.4);
     color: #fff;
     font-size: 15px;
     font-weight: 600;
     outline: none;
-    margin-bottom: 18px;
-  }
-  .name-input-box:focus {
-    border-color: var(--gold-bright);
-    box-shadow: 0 0 15px rgba(245,194,107,0.25);
+    margin-bottom: 14px;
+    flex-shrink: 0;
   }
 
-  /* Main Game Shell */
+  /* ==========================================================================
+     MAIN GAME SHELL (MOBILE-FIRST + DESKTOP RESPONSIVE)
+     ========================================================================== */
   #app-shell {
     position: relative;
     z-index: 5;
     width: 100%;
     height: 100%;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
-    max-width: 1520px;
+    max-width: 1540px;
     margin: 0 auto;
+    padding-top: var(--safe-top);
   }
 
   /* Top HUD Bar */
@@ -368,57 +397,59 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 10px 16px;
-    background: rgba(11, 14, 23, 0.9);
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(10, 13, 22, 0.94);
     border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(14px);
-    flex-wrap: wrap;
+    backdrop-filter: blur(16px);
+    flex-shrink: 0;
   }
 
   .hud-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    flex-shrink: 0;
   }
   .hud-logo {
     font-family: var(--font-serif);
     font-weight: 800;
-    font-size: 18px;
+    font-size: 17px;
     letter-spacing: 1px;
     color: var(--gold);
   }
   .chapter-pill {
-    padding: 4px 10px;
+    padding: 3px 9px;
     border-radius: 99px;
-    background: rgba(168, 85, 247, 0.16);
-    border: 1px solid rgba(168, 85, 247, 0.4);
+    background: rgba(168, 85, 247, 0.18);
+    border: 1px solid rgba(168, 85, 247, 0.42);
     color: #e9d5ff;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .hud-stats-row {
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .stat-chip {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 11px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.04);
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.045);
     border: 1px solid var(--border);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
-  .stat-chip span.val {
-    font-family: var(--font-mono);
-    color: #fff;
-  }
+  .stat-chip span.val { font-family: var(--font-mono); color: #fff; }
   .stat-chip.cash { border-color: rgba(52, 211, 153, 0.35); }
   .stat-chip.cash .val { color: var(--emerald); }
   .stat-chip.looks { border-color: rgba(245, 194, 107, 0.35); }
@@ -431,36 +462,43 @@
   .hud-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    flex-shrink: 0;
   }
   .icon-btn {
-    padding: 7px 10px;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 6px 9px;
     border-radius: 9px;
     border: 1px solid var(--border);
-    background: rgba(255,255,255,0.04);
+    background: rgba(255,255,255,0.05);
     color: var(--text-sub);
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.16s;
   }
-  .icon-btn:hover {
+  .icon-btn:hover, .icon-btn:active {
     color: #fff;
     border-color: var(--gold);
-    background: rgba(245,194,107,0.12);
+    background: rgba(245,194,107,0.14);
   }
 
-  /* Main Content Grid */
+  /* Main Workspace */
   .main-workspace {
     flex: 1;
+    min-height: 0;
     display: grid;
     grid-template-columns: 350px 1fr;
     gap: 14px;
-    padding: 14px 16px;
+    padding: 12px 14px;
     overflow: hidden;
   }
 
-  /* Left Column: Live Avatar Mirror & Transformation Tracker */
+  /* Left Sidebar: Live Avatar Mirror */
   .avatar-sidebar {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -476,28 +514,30 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 6px;
     margin-bottom: 8px;
   }
   .tier-badge {
-    padding: 4px 10px;
+    padding: 3px 9px;
     border-radius: 99px;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
     background: linear-gradient(90deg, rgba(245,194,107,0.22), rgba(168,85,247,0.22));
     border: 1px solid var(--border-gold);
     color: var(--gold-bright);
+    white-space: nowrap;
   }
 
   .avatar-viewport {
     position: relative;
     width: 100%;
-    height: 330px;
+    height: 325px;
     border-radius: 16px;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.1);
-    background: #0d101b;
+    border: 1px solid rgba(255,255,255,0.11);
+    background: radial-gradient(circle at 50% 35%, #1d243b 0%, #0b0e17 85%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -508,7 +548,7 @@
   .avatar-viewport .aura-glow {
     position: absolute;
     inset: -20%;
-    background: radial-gradient(circle at 50% 45%, rgba(245, 194, 107, 0.25), rgba(168, 85, 247, 0.12) 45%, transparent 70%);
+    background: radial-gradient(circle at 50% 45%, rgba(245, 194, 107, 0.28), rgba(168, 85, 247, 0.14) 45%, transparent 72%);
     opacity: 0;
     transition: opacity 0.6s ease;
     pointer-events: none;
@@ -517,12 +557,12 @@
   .morph-bars {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
   }
   .morph-row {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
   }
   .morph-row-top {
     display: flex;
@@ -533,8 +573,8 @@
   }
   .progress-track {
     width: 100%;
-    height: 7px;
-    background: rgba(255,255,255,0.06);
+    height: 6px;
+    background: rgba(255,255,255,0.07);
     border-radius: 99px;
     overflow: hidden;
   }
@@ -545,19 +585,19 @@
   }
 
   .equipped-summary {
-    margin-top: 12px;
-    padding-top: 10px;
+    margin-top: 10px;
+    padding-top: 8px;
     border-top: 1px solid var(--border);
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
-    font-size: 11px;
+    font-size: 10.5px;
   }
   .eq-tag {
-    background: rgba(255,255,255,0.03);
+    background: rgba(255,255,255,0.035);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 6px 8px;
+    padding: 5px 7px;
     color: var(--text-sub);
     white-space: nowrap;
     overflow: hidden;
@@ -565,10 +605,11 @@
   }
   .eq-tag strong { color: var(--text-main); }
 
-  /* Right Column: Navigation + Dynamic View */
+  /* Right Stage */
   .right-stage {
     display: flex;
     flex-direction: column;
+    min-height: 0;
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -578,81 +619,75 @@
 
   .nav-tabs {
     display: flex;
-    background: rgba(9, 11, 18, 0.65);
+    background: rgba(8, 10, 17, 0.85);
     border-bottom: 1px solid var(--border);
-    padding: 8px 10px;
-    gap: 8px;
-    overflow-x: auto;
+    padding: 7px 8px;
+    gap: 6px;
+    flex-shrink: 0;
   }
   .nav-tab {
     flex: 1;
-    min-width: 110px;
-    padding: 11px 14px;
+    padding: 10px 8px;
     border-radius: 11px;
     border: 1px solid transparent;
     background: transparent;
     color: var(--text-sub);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    transition: all 0.2s;
+    gap: 6px;
+    transition: all 0.18s;
     white-space: nowrap;
   }
-  .nav-tab:hover {
-    background: rgba(255,255,255,0.04);
-    color: #fff;
-  }
   .nav-tab.active {
-    background: linear-gradient(135deg, rgba(245,194,107,0.18), rgba(245,194,107,0.06));
+    background: linear-gradient(135deg, rgba(245,194,107,0.2), rgba(245,194,107,0.06));
     border-color: var(--border-gold);
     color: var(--gold-bright);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
   }
 
   .tab-content-area {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
-    padding: 18px;
-    position: relative;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px;
+    padding-bottom: calc(18px + var(--safe-bottom));
   }
 
-  /* Story Scene Visual Novel Stage */
+  /* Visual Novel Stage */
   .vn-stage {
     display: flex;
     flex-direction: column;
-    height: 100%;
-    min-height: 460px;
-    gap: 14px;
+    gap: 12px;
   }
 
   .scene-backdrop {
     position: relative;
     width: 100%;
-    height: 250px;
+    height: 245px;
     border-radius: 16px;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.12);
-    box-shadow: inset 0 0 50px rgba(0,0,0,0.7);
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.75);
     flex-shrink: 0;
   }
 
   .scene-location-badge {
     position: absolute;
-    top: 12px;
-    left: 12px;
+    top: 10px;
+    left: 10px;
     z-index: 4;
-    padding: 6px 12px;
+    padding: 5px 11px;
     border-radius: 99px;
-    background: rgba(8, 10, 16, 0.78);
-    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(7, 9, 15, 0.82);
+    border: 1px solid rgba(245,194,107,0.3);
     backdrop-filter: blur(8px);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.7px;
     color: var(--gold-bright);
   }
 
@@ -662,35 +697,33 @@
     display: flex;
     align-items: flex-end;
     justify-content: space-around;
-    padding: 0 24px;
+    padding: 0 14px;
     z-index: 2;
   }
 
   .cast-actor {
     height: 225px;
     width: 185px;
-    transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
-    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.75));
+    transition: transform 0.35s ease, filter 0.35s ease;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.8));
   }
   .cast-actor.dimmed {
-    filter: brightness(0.55) drop-shadow(0 12px 24px rgba(0,0,0,0.75));
-    transform: scale(0.96);
+    filter: brightness(0.55) drop-shadow(0 12px 24px rgba(0,0,0,0.8));
+    transform: scale(0.95);
   }
   .cast-actor.speaking {
-    transform: scale(1.03) translateY(-4px);
-    filter: brightness(1.06) drop-shadow(0 14px 28px rgba(245,194,107,0.28));
+    transform: scale(1.03) translateY(-3px);
+    filter: brightness(1.06) drop-shadow(0 14px 28px rgba(245,194,107,0.32));
   }
 
   .dialogue-card {
-    flex: 1;
-    background: linear-gradient(180deg, rgba(19, 24, 38, 0.94), rgba(11, 14, 23, 0.98));
+    background: linear-gradient(180deg, rgba(19, 24, 39, 0.95), rgba(10, 13, 22, 0.98));
     border: 1px solid var(--border-gold);
     border-radius: 16px;
-    padding: 18px 20px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
     box-shadow: 0 12px 32px rgba(0,0,0,0.45);
   }
 
@@ -698,19 +731,21 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
   }
   .speaker-name {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     letter-spacing: 0.9px;
     text-transform: uppercase;
     color: var(--gold);
   }
   .dialogue-text {
-    font-size: 15.5px;
-    line-height: 1.65;
+    font-size: 14.5px;
+    line-height: 1.6;
     color: var(--text-main);
-    min-height: 68px;
+    margin: 0;
   }
 
   .dialogue-choices {
@@ -720,72 +755,67 @@
   }
   .story-choice-btn {
     width: 100%;
+    min-height: 50px;
     text-align: left;
-    padding: 13px 16px;
+    padding: 13px 15px;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.12);
-    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(255,255,255,0.13);
+    background: rgba(255,255,255,0.045);
     color: var(--text-main);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    transition: all 0.18s ease;
+    gap: 10px;
+    transition: all 0.16s ease;
   }
-  .story-choice-btn:hover:not(:disabled) {
-    background: rgba(245, 194, 107, 0.15);
+  .story-choice-btn:hover:not(:disabled), .story-choice-btn:active:not(:disabled) {
+    background: rgba(245, 194, 107, 0.16);
     border-color: var(--gold);
-    transform: translateX(4px);
   }
   .story-choice-btn:disabled {
-    opacity: 0.5;
+    opacity: 0.48;
     cursor: not-allowed;
   }
   .req-badge {
     font-size: 11px;
     font-family: var(--font-mono);
-    padding: 3px 8px;
+    padding: 4px 8px;
     border-radius: 6px;
-    background: rgba(0,0,0,0.45);
-    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.14);
     white-space: nowrap;
+    flex-shrink: 0;
   }
-  .req-badge.met { color: var(--emerald); border-color: rgba(52,211,153,0.4); }
-  .req-badge.unmet { color: var(--rose); border-color: rgba(251,113,133,0.4); }
+  .req-badge.met { color: var(--emerald); border-color: rgba(52,211,153,0.45); }
+  .req-badge.unmet { color: var(--rose); border-color: rgba(251,113,133,0.45); }
 
-  /* Upgrade & Shop Cards Grid */
+  /* Cards Grid */
   .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 11px;
   }
 
   .action-card {
-    background: linear-gradient(165deg, rgba(24, 30, 48, 0.85), rgba(13, 16, 27, 0.95));
+    background: linear-gradient(165deg, rgba(23, 29, 47, 0.9), rgba(12, 15, 25, 0.96));
     border: 1px solid var(--border);
     border-radius: 15px;
-    padding: 15px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 12px;
-    transition: transform 0.18s ease, border-color 0.2s ease;
-  }
-  .action-card:hover {
-    border-color: rgba(245,194,107,0.42);
-    transform: translateY(-2px);
+    gap: 10px;
   }
   .action-card.owned {
-    border-color: rgba(52, 211, 153, 0.45);
-    background: linear-gradient(165deg, rgba(16, 42, 36, 0.65), rgba(13, 16, 27, 0.95));
+    border-color: rgba(52, 211, 153, 0.48);
+    background: linear-gradient(165deg, rgba(16, 44, 37, 0.7), rgba(12, 15, 25, 0.96));
   }
 
   .card-top {
     display: flex;
-    justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
   }
@@ -793,25 +823,16 @@
     width: 40px;
     height: 40px;
     border-radius: 11px;
-    background: rgba(245,194,107,0.12);
-    border: 1px solid rgba(245,194,107,0.28);
+    background: rgba(245,194,107,0.13);
+    border: 1px solid rgba(245,194,107,0.3);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 20px;
     flex-shrink: 0;
   }
-  .card-title {
-    font-weight: 700;
-    font-size: 14.5px;
-    color: #fff;
-    margin-bottom: 3px;
-  }
-  .card-desc {
-    font-size: 12px;
-    color: var(--text-sub);
-    line-height: 1.4;
-  }
+  .card-title { font-weight: 700; font-size: 14px; color: #fff; margin-bottom: 3px; }
+  .card-desc { font-size: 12px; color: var(--text-sub); line-height: 1.4; }
   .card-meta {
     display: flex;
     justify-content: space-between;
@@ -819,29 +840,27 @@
     font-size: 11.5px;
     font-family: var(--font-mono);
     color: var(--gold);
-    background: rgba(0,0,0,0.28);
+    background: rgba(0,0,0,0.32);
     padding: 6px 10px;
     border-radius: 8px;
   }
 
   .buy-btn {
     width: 100%;
+    min-height: 44px;
     padding: 10px 14px;
     border-radius: 10px;
     border: 1px solid var(--border-gold);
-    background: linear-gradient(135deg, rgba(245,194,107,0.24), rgba(245,194,107,0.1));
+    background: linear-gradient(135deg, rgba(245,194,107,0.25), rgba(245,194,107,0.1));
     color: var(--gold-bright);
     font-weight: 700;
     font-size: 12.5px;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: all 0.14s;
   }
-  .buy-btn:hover:not(:disabled) {
+  .buy-btn:hover:not(:disabled), .buy-btn:active:not(:disabled) {
     background: linear-gradient(135deg, #f5c26b, #d4943a);
     color: #090b10;
-  }
-  .buy-btn:active:not(:disabled) {
-    transform: scale(0.97);
   }
   .buy-btn:disabled {
     opacity: 0.42;
@@ -851,43 +870,41 @@
     color: var(--text-muted);
   }
 
-  /* Active Hustle Clicker Banner */
+  /* Hustle Hero */
   .hustle-hero {
-    background: linear-gradient(135deg, rgba(245,194,107,0.15), rgba(56,189,248,0.08));
+    background: linear-gradient(135deg, rgba(245,194,107,0.16), rgba(56,189,248,0.09));
     border: 1px solid var(--border-gold);
     border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 16px;
+    padding: 15px;
+    margin-bottom: 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 12px;
     flex-wrap: wrap;
   }
   .work-action-btn {
-    padding: 14px 24px;
+    min-height: 46px;
+    padding: 12px 18px;
     border-radius: 12px;
     border: none;
     background: linear-gradient(135deg, #34d399, #059669);
     color: #04130d;
     font-weight: 800;
-    font-size: 14px;
+    font-size: 13px;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(52, 211, 153, 0.32);
-    transition: transform 0.12s;
+    box-shadow: 0 8px 22px rgba(52, 211, 153, 0.3);
   }
-  .work-action-btn:active {
-    transform: scale(0.95);
-  }
-
+  .work-action-btn:active { transform: scale(0.96); }
   .rest-btn {
-    padding: 14px 20px;
+    min-height: 46px;
+    padding: 12px 16px;
     border-radius: 12px;
     border: 1px solid rgba(56,189,248,0.45);
-    background: rgba(56,189,248,0.14);
+    background: rgba(56,189,248,0.15);
     color: #bae6fd;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 12.5px;
     cursor: pointer;
   }
 
@@ -909,19 +926,20 @@
   }
   .letterbox-bar {
     width: 100%;
-    height: 54px;
-    background: #000;
+    min-height: calc(50px + var(--safe-top));
+    padding: var(--safe-top) 18px 0 18px;
+    background: rgba(0,0,0,0.92);
     z-index: 10;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 24px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.09);
   }
   .letterbox-bar.bottom {
     border-bottom: none;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    height: 68px;
+    border-top: 1px solid rgba(255,255,255,0.09);
+    min-height: calc(66px + var(--safe-bottom));
+    padding: 0 18px var(--safe-bottom) 18px;
   }
   #cutscene-canvas {
     position: absolute;
@@ -933,127 +951,215 @@
   .cutscene-caption-box {
     position: relative;
     z-index: 8;
-    margin: auto auto 92px auto;
+    margin: auto auto 22px auto;
     max-width: 780px;
-    width: calc(100% - 32px);
-    background: rgba(6, 8, 14, 0.84);
+    width: calc(100% - 28px);
+    background: rgba(6, 8, 15, 0.88);
     border: 1px solid var(--border-gold);
     border-radius: 16px;
-    padding: 20px 26px;
+    padding: 18px 20px;
     text-align: center;
     backdrop-filter: blur(14px);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.9);
-    animation: fadeSlideUp 0.5s ease;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.92);
+    animation: fadeSlideUp 0.45s ease;
   }
   .cutscene-chapter-tag {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
-    letter-spacing: 2.2px;
+    letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--gold);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .cutscene-headline {
     font-family: var(--font-serif);
-    font-size: clamp(20px, 3vw, 28px);
+    font-size: clamp(19px, 4vw, 27px);
     font-weight: 700;
     color: #fff;
-    margin: 0 0 10px 0;
+    margin: 0 0 8px 0;
   }
   .cutscene-body {
-    font-size: 15px;
-    line-height: 1.6;
-    color: #d6dce8;
+    font-size: 14px;
+    line-height: 1.55;
+    color: #dbe1ed;
     margin: 0;
   }
 
   @keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(18px); }
+    from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Floating Notification Toast */
+  /* Toast */
   #toast-container {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    top: calc(58px + var(--safe-top));
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 3000;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    align-items: center;
+    gap: 6px;
     pointer-events: none;
+    width: max-content;
+    max-width: 92vw;
   }
   .toast-msg {
-    background: rgba(14, 18, 29, 0.95);
+    background: rgba(12, 16, 27, 0.96);
     border: 1px solid var(--border-gold);
     color: #fff;
-    padding: 11px 16px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 600;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-    animation: fadeSlideUp 0.25s ease;
+    padding: 9px 15px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+    animation: fadeSlideUp 0.22s ease;
   }
 
-  /* Touch-Friendly Mode Enhancements */
-  body.mode-touch .nav-tab { padding: 14px 16px; font-size: 14px; }
-  body.mode-touch .buy-btn { padding: 14px 16px; font-size: 14px; }
-  body.mode-touch .story-choice-btn { padding: 16px 18px; font-size: 15px; }
-  body.mode-touch .option-pill { padding: 14px; font-size: 14px; }
-  body.mode-touch .swatch-btn { min-width: 48px; }
-
-  /* Keyboard Shortcut Hints in Desktop Mode */
+  /* Keyboard Shortcut Hints */
   .kbd-hint {
     display: inline-block;
-    padding: 2px 6px;
+    padding: 2px 5px;
     font-size: 10px;
     font-family: var(--font-mono);
     background: rgba(255,255,255,0.1);
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 4px;
     color: var(--text-sub);
-    margin-left: 6px;
   }
   body.mode-touch .kbd-hint { display: none; }
+  body.mode-touch .buy-btn { min-height: 48px; font-size: 13.5px; }
+  body.mode-touch .story-choice-btn { min-height: 54px; font-size: 14px; }
 
-  /* Responsive Layout */
+  /* ==========================================================================
+     MOBILE & TABLET SPECIFIC OVERRIDES (NO TRAPPED SCROLLING, COMPACT HUD)
+     ========================================================================== */
   @media (max-width: 920px) {
     .creator-container {
       grid-template-columns: 1fr;
-      height: 94vh;
+      grid-template-rows: 235px 1fr;
+      height: 100%;
+      max-height: none;
+      border-radius: 18px;
     }
     .creator-preview-pane {
-      height: 270px;
       border-right: none;
       border-bottom: 1px solid var(--border);
-      padding: 12px;
+      padding: 10px 14px;
+      flex-direction: row;
+      gap: 12px;
     }
+    .mirror-frame {
+      width: 175px;
+      height: 205px;
+      flex: none;
+      margin: 0;
+    }
+    .creator-preview-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .creator-controls-pane {
+      padding: 14px 16px;
+    }
+
+    /* Main Workspace Mobile Layout: Compact Horizontal Avatar Card + Bottom Fixed Nav Bar */
+    .top-hud {
+      padding: 7px 10px;
+      flex-wrap: wrap;
+    }
+    .hud-stats-row {
+      order: 3;
+      width: 100%;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+    .stat-chip {
+      flex: 1;
+      justify-content: center;
+      padding: 5px 6px;
+      font-size: 11px;
+    }
+    .stat-label-text { display: none; }
+
     .main-workspace {
-      grid-template-columns: 1fr;
-      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px 0 10px;
+      gap: 8px;
     }
+
     .avatar-sidebar {
       flex-direction: row;
       align-items: center;
-      gap: 14px;
+      padding: 8px 10px;
+      gap: 10px;
+      flex-shrink: 0;
       overflow: visible;
     }
     .avatar-viewport {
-      width: 155px;
-      height: 190px;
+      width: 96px;
+      height: 116px;
       margin-bottom: 0;
+      border-radius: 12px;
     }
     .avatar-details-col {
       flex: 1;
+      min-width: 0;
+    }
+    .equipped-summary {
+      display: none;
+    }
+
+    .right-stage {
+      flex: 1;
+      min-height: 0;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      border-bottom: none;
+    }
+
+    /* Bottom Ergonomic Thumb Navigation Bar on Mobile/Tablet */
+    .nav-tabs {
+      order: 2;
+      padding: 6px 8px calc(6px + var(--safe-bottom)) 8px;
+      border-bottom: none;
+      border-top: 1px solid var(--border-gold);
+      background: rgba(8, 10, 17, 0.98);
+      gap: 5px;
+    }
+    .nav-tab {
+      flex-direction: column;
+      gap: 2px;
+      padding: 7px 4px;
+      font-size: 11px;
+      min-width: 0;
+    }
+    .tab-content-area {
+      order: 1;
+      padding: 12px;
+    }
+    .scene-backdrop {
+      height: 195px;
+    }
+    .cast-actor {
+      width: 145px;
+      height: 185px;
+    }
+    .cards-grid {
+      grid-template-columns: 1fr;
     }
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 520px) {
     .choice-grid-2 { grid-template-columns: 1fr; }
-    .avatar-sidebar { flex-direction: column; }
-    .avatar-viewport { width: 100%; height: 230px; }
-    .scene-backdrop { height: 205px; }
-    .cast-actor { width: 140px; height: 185px; }
+    .hair-card-grid { grid-template-columns: 1fr 1fr; }
+    .hustle-hero { flex-direction: column; align-items: stretch; }
+    .hustle-hero button { width: 100%; }
   }
 </style>
 </head>
@@ -1092,7 +1198,7 @@
       <div class="choice-tile" data-device="touch" onclick="selectDevice('touch')">
         <div class="tile-icon">📱</div>
         <div class="tile-title" id="dev-touch-title">Mobile & Tablet</div>
-        <div class="tile-desc" id="dev-touch-desc">Enlarged ergonomic touch targets & zero-zoom gestures</div>
+        <div class="tile-desc" id="dev-touch-desc">Bottom thumb navigation, enlarged touch buttons & zero-zoom</div>
       </div>
     </div>
 
@@ -1106,33 +1212,32 @@
 <div id="creator-overlay" class="overlay-screen hidden">
   <div class="creator-container">
     <div class="creator-preview-pane">
-      <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
-        <span class="brand-badge" style="margin:0;" id="badge-live-preview">LIVE MIRROR</span>
-        <span style="font-size:12px; color:var(--text-sub);" id="creator-stage-tag">STAGE 1: UNREFINED</span>
-      </div>
       <div class="mirror-frame" id="creator-svg-mount"></div>
-      <div style="font-size:12px; color:var(--text-sub); text-align:center;" id="creator-mirror-hint">
-        Every change updates your character in real time across all cutscenes.
+      <div class="creator-preview-info" style="text-align:center;">
+        <div><span class="brand-badge" style="margin:0;" id="badge-live-preview">LIVE MIRROR</span></div>
+        <div style="font-size:11.5px; color:var(--text-sub); margin-top:4px;" id="creator-mirror-hint">
+          Every change updates your character live across all cutscenes.
+        </div>
       </div>
     </div>
 
     <div class="creator-controls-pane">
-      <h2 class="setup-title" style="font-size:26px; margin-bottom:4px;" id="creator-title">Design Your Protagonist</h2>
-      <p class="setup-subtitle" style="margin-bottom:14px;" id="creator-desc">Customize skin tone, eyes, hair, mouth, brows, and starter drip.</p>
+      <h2 class="setup-title" style="font-size:23px; margin-bottom:2px;" id="creator-title">Design Your Protagonist</h2>
+      <p class="setup-subtitle" style="margin-bottom:10px; font-size:12.5px;" id="creator-desc">Customize skin tone, eyes, hair, mouth, brows, and starter outfit.</p>
 
       <input type="text" id="player-name-input" class="name-input-box" maxlength="18" value="Leo" placeholder="Enter your name..." oninput="updateCreatorName(this.value)" />
 
       <div class="creator-tabs" id="creator-tabs">
-        <button class="creator-tab-btn active" data-ctab="skin" onclick="switchCreatorTab('skin')" id="ctab-skin">Skin & Face</button>
+        <button class="creator-tab-btn active" data-ctab="hair" onclick="switchCreatorTab('hair')" id="ctab-hair">Hair & Color</button>
+        <button class="creator-tab-btn" data-ctab="skin" onclick="switchCreatorTab('skin')" id="ctab-skin">Skin Tone</button>
         <button class="creator-tab-btn" data-ctab="eyes" onclick="switchCreatorTab('eyes')" id="ctab-eyes">Eyes & Brows</button>
-        <button class="creator-tab-btn" data-ctab="hair" onclick="switchCreatorTab('hair')" id="ctab-hair">Hair & Color</button>
         <button class="creator-tab-btn" data-ctab="mouth" onclick="switchCreatorTab('mouth')" id="ctab-mouth">Mouth & Nose</button>
         <button class="creator-tab-btn" data-ctab="style" onclick="switchCreatorTab('style')" id="ctab-style">Outfit & Drip</button>
       </div>
 
       <div id="creator-options-mount" style="flex:1;"></div>
 
-      <button class="primary-btn" id="btn-start-story" onclick="finishCharacterCreator()">
+      <button class="primary-btn" style="margin-top:8px; flex-shrink:0;" id="btn-start-story" onclick="finishCharacterCreator()">
         BEGIN CHAPTER 1: THE REJECTION →
       </button>
     </div>
@@ -1143,8 +1248,8 @@
 <div id="cutscene-overlay" class="overlay-screen hidden">
   <div class="cutscene-stage">
     <div class="letterbox-bar">
-      <span style="font-family:var(--font-mono); font-size:12px; color:var(--gold); letter-spacing:2px;" id="cs-top-label">CINEMATIC SEQUENCE</span>
-      <button class="icon-btn" onclick="skipCutscene()" id="btn-skip-cs">SKIP ⏭</button>
+      <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--gold); letter-spacing:1.8px;" id="cs-top-label">CINEMATIC SEQUENCE</span>
+      <button class="icon-btn" style="padding:6px 12px;" onclick="skipCutscene()" id="btn-skip-cs">SKIP ⏭</button>
     </div>
 
     <canvas id="cutscene-canvas"></canvas>
@@ -1157,7 +1262,7 @@
 
     <div class="letterbox-bar bottom">
       <span style="font-size:12px; color:var(--text-sub);" id="cs-progress-dots">● ○ ○</span>
-      <button class="primary-btn" style="width:auto; padding:11px 26px; font-size:13px;" onclick="advanceCutscene()" id="btn-next-cs">
+      <button class="primary-btn" style="width:auto; min-height:44px; padding:10px 22px; font-size:13px;" onclick="advanceCutscene()" id="btn-next-cs">
         NEXT SCENE →
       </button>
     </div>
@@ -1170,19 +1275,19 @@
   <header class="top-hud">
     <div class="hud-brand">
       <span class="hud-logo">ASCEND</span>
-      <span class="chapter-pill" id="hud-chapter-pill">CH. 1 // ROCK BOTTOM</span>
+      <span class="chapter-pill" id="hud-chapter-pill">CH. 1 // THE REJECTION</span>
     </div>
 
     <div class="hud-stats-row">
-      <div class="stat-chip cash">💰 <span id="lbl-hud-cash">Cash</span>: <span class="val" id="val-cash">$45</span></div>
-      <div class="stat-chip looks">💎 <span id="lbl-hud-looks">Aesthetics</span>: <span class="val" id="val-looks">12</span></div>
-      <div class="stat-chip aura">⚡ <span id="lbl-hud-aura">Aura</span>: <span class="val" id="val-aura">8</span></div>
-      <div class="stat-chip energy">🔋 <span id="lbl-hud-energy">Energy</span>: <span class="val" id="val-energy">100/100</span></div>
+      <div class="stat-chip cash">💰 <span class="stat-label-text" id="lbl-hud-cash">Cash:</span> <span class="val" id="val-cash">$45</span></div>
+      <div class="stat-chip looks">💎 <span class="stat-label-text" id="lbl-hud-looks">Aesthetics:</span> <span class="val" id="val-looks">10</span></div>
+      <div class="stat-chip aura">⚡ <span class="stat-label-text" id="lbl-hud-aura">Aura:</span> <span class="val" id="val-aura">8</span></div>
+      <div class="stat-chip energy">🔋 <span class="stat-label-text" id="lbl-hud-energy">Energy:</span> <span class="val" id="val-energy">100/100</span></div>
     </div>
 
     <div class="hud-actions">
       <button class="icon-btn" onclick="replayCurrentCutscene()" title="Replay Cutscene">🎬</button>
-      <button class="icon-btn" onclick="toggleLanguageQuick()" id="btn-quick-lang">EN / DE</button>
+      <button class="icon-btn" onclick="toggleLanguageQuick()" id="btn-quick-lang">EN/DE</button>
       <button class="icon-btn" onclick="saveGame(true)" id="btn-save">💾</button>
       <button class="icon-btn" onclick="resetGameConfirm()" id="btn-reset">↺</button>
     </div>
@@ -1198,7 +1303,7 @@
 
       <div class="avatar-details-col">
         <div class="avatar-stage-header">
-          <strong style="font-size:15px;" id="sidebar-char-name">Leo</strong>
+          <strong style="font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebar-char-name">Leo</strong>
           <span class="tier-badge" id="sidebar-tier-badge">TIER 1: INVISIBLE</span>
         </div>
 
@@ -1242,16 +1347,16 @@
     <section class="right-stage">
       <nav class="nav-tabs">
         <button class="nav-tab active" data-tab="story" onclick="switchTab('story')">
-          📖 <span id="tab-lbl-story">Story</span> <span class="kbd-hint">1</span>
+          <span>📖</span> <span id="tab-lbl-story">Story</span> <span class="kbd-hint">1</span>
         </button>
         <button class="nav-tab" data-tab="glowup" onclick="switchTab('glowup')">
-          🗿 <span id="tab-lbl-glowup">Glow-Up Protocol</span> <span class="kbd-hint">2</span>
+          <span>🗿</span> <span id="tab-lbl-glowup">Glow-Up</span> <span class="kbd-hint">2</span>
         </button>
         <button class="nav-tab" data-tab="hustle" onclick="switchTab('hustle')">
-          💸 <span id="tab-lbl-hustle">Empire & Hustle</span> <span class="kbd-hint">3</span>
+          <span>💸</span> <span id="tab-lbl-hustle">Empire</span> <span class="kbd-hint">3</span>
         </button>
         <button class="nav-tab" data-tab="wardrobe" onclick="switchTab('wardrobe')">
-          👑 <span id="tab-lbl-wardrobe">Luxury & Jewelry</span> <span class="kbd-hint">4</span>
+          <span>👑</span> <span id="tab-lbl-wardrobe">Luxury</span> <span class="kbd-hint">4</span>
         </button>
       </nav>
 
@@ -1275,26 +1380,26 @@ const I18N = {
     devPcTitle: "Keyboard & Mouse",
     devPcDesc: "Precision hover states & hotkeys (1-4, Space, Enter)",
     devTouchTitle: "Mobile & Tablet",
-    devTouchDesc: "Enlarged ergonomic touch buttons & responsive layout",
+    devTouchDesc: "Bottom thumb bar, large touch buttons & responsive mobile layout",
     btnToCreator: "CONTINUE TO CHARACTER STUDIO →",
     badgeLivePreview: "LIVE MIRROR",
     creatorTitle: "Design Your Protagonist",
-    creatorDesc: "Customize skin tone, eyes, hair, mouth, brows, and starter outfit in real time.",
+    creatorDesc: "Customize hair, skin tone, eyes, mouth, brows, and starter outfit in real time.",
     creatorMirrorHint: "Every trait updates live and carries into all story scenes & cutscenes.",
-    ctabSkin: "Skin & Face",
+    ctabSkin: "Skin Tone",
     ctabEyes: "Eyes & Brows",
     ctabHair: "Hair & Color",
     ctabMouth: "Mouth & Nose",
     ctabStyle: "Outfit & Jewelry",
     btnStartStory: "BEGIN CHAPTER 1: THE REJECTION →",
     tabStory: "Story",
-    tabGlowup: "Glow-Up Protocol",
-    tabHustle: "Empire & Hustle",
-    tabWardrobe: "Luxury & Jewelry",
-    hudCash: "Cash",
-    hudLooks: "Aesthetics",
-    hudAura: "Aura",
-    hudEnergy: "Energy",
+    tabGlowup: "Glow-Up",
+    tabHustle: "Empire",
+    tabWardrobe: "Luxury",
+    hudCash: "Cash:",
+    hudLooks: "Looks:",
+    hudAura: "Aura:",
+    hudEnergy: "Energy:",
     barJaw: "Jawline & Cheekbones",
     barPhys: "Physique & Posture",
     barWealth: "Net Worth & Drip",
@@ -1309,9 +1414,6 @@ const I18N = {
     equip: "EQUIP",
     buy: "PURCHASE",
     train: "TRAIN",
-    reqLooks: "Requires Aesthetics",
-    reqAura: "Requires Aura",
-    reqCash: "Requires Cash",
     tiers: [
       "TIER 1: INVISIBLE",
       "TIER 2: AWAKENING",
@@ -1336,26 +1438,26 @@ const I18N = {
     devPcTitle: "Tastatur & Maus",
     devPcDesc: "Präzise Maussteuerung & Tastenkürzel (1-4, Leertaste, Enter)",
     devTouchTitle: "Handy & Tablet",
-    devTouchDesc: "Große Touch-Buttons & optimiertes Touchscreen-Layout",
+    devTouchDesc: "Untere Daumen-Navigation, große Touch-Buttons & Handy-Ansicht",
     btnToCreator: "WEITER ZUM CHARAKTER-EDITOR →",
     badgeLivePreview: "LIVE-VORSCHAU",
     creatorTitle: "Erstelle deinen Charakter",
-    creatorDesc: "Passe Hautfarbe, Augen, Haare, Mund, Brauen und Outfit live an.",
-    creatorMirrorHint: "Jede Änderung siehst du sofort links und in allen Cutscenes.",
-    ctabSkin: "Haut & Gesicht",
+    creatorDesc: "Passe Haare, Hautfarbe, Augen, Mund, Brauen und Outfit live an.",
+    creatorMirrorHint: "Jede Änderung siehst du sofort in der Vorschau und in allen Cutscenes.",
+    ctabSkin: "Hautfarbe",
     ctabEyes: "Augen & Brauen",
     ctabHair: "Haare & Farbe",
     ctabMouth: "Mund & Nase",
     ctabStyle: "Kleidung & Schmuck",
     btnStartStory: "KAPITEL 1 STARTEN: DER KORB →",
     tabStory: "Story",
-    tabGlowup: "Glow-Up Training",
-    tabHustle: "Geld & Imperium",
-    tabWardrobe: "Luxus & Schmuck",
-    hudCash: "Geld",
-    hudLooks: "Aussehen",
-    hudAura: "Aura",
-    hudEnergy: "Energie",
+    tabGlowup: "Glow-Up",
+    tabHustle: "Imperium",
+    tabWardrobe: "Luxus",
+    hudCash: "Geld:",
+    hudLooks: "Looks:",
+    hudAura: "Aura:",
+    hudEnergy: "Energie:",
     barJaw: "Jawline & Cheekbones",
     barPhys: "Körper & Haltung",
     barWealth: "Reichtum & Drip",
@@ -1366,13 +1468,10 @@ const I18N = {
     restBtn: "SCHLAFEN (+100 ENERGIE)",
     passiveIncome: "Passives Einkommen",
     perSec: "/Sek",
-    owned: "AUSGERÜSTET / GEKAUFT",
+    owned: "AUSGERÜSTET",
     equip: "ANZIEHEN",
     buy: "KAUFEN",
     train: "TRAINIEREN",
-    reqLooks: "Benötigt Aussehen",
-    reqAura: "Benötigt Aura",
-    reqCash: "Benötigt Geld",
     tiers: [
       "STUFE 1: UNSICHTBAR",
       "STUFE 2: ERWACHEN",
@@ -1392,27 +1491,27 @@ const I18N = {
 };
 
 /* ============================================================================
-   2. CHARACTER CUSTOMIZATION CATALOGS
+   2. CHARACTER CUSTOMIZATION CATALOGS (ANATOMICALLY FITTED HAIR & DETAILS)
    ============================================================================ */
 const SKIN_TONES = [
-  { id: 'porcelain', name: { en: 'Very Fair', de: 'Sehr Weiß' }, base: '#f9e4d4', shadow: '#dfb99f', highlight: '#fff3ea' },
-  { id: 'ivory',     name: { en: 'Fair', de: 'Hell / Weiß' }, base: '#f1cfb4', shadow: '#cfa07e', highlight: '#fbe4d1' },
-  { id: 'warm',      name: { en: 'Warm Beige', de: 'Warmes Beige' }, base: '#e2b38c', shadow: '#ba845b', highlight: '#f2cca9' },
-  { id: 'olive',     name: { en: 'Olive Tan', de: 'Olive / Gebräunt' }, base: '#c99368', shadow: '#9c673f', highlight: '#dca980' },
-  { id: 'caramel',   name: { en: 'Medium Brown', de: 'Braun' }, base: '#a66e46', shadow: '#7a4927', highlight: '#bd845b' },
-  { id: 'chestnut',  name: { en: 'Rich Brown', de: 'Dunkelbraun' }, base: '#7c4c2d', shadow: '#543019', highlight: '#945f3d' },
-  { id: 'espresso',  name: { en: 'Deep Black', de: 'Schwarz' }, base: '#52301d', shadow: '#331b0e', highlight: '#69412b' },
-  { id: 'onyx',      name: { en: 'Ebony', de: 'Tiefschwarz' }, base: '#382015', shadow: '#1f1009', highlight: '#4d2e20' }
+  { id: 'porcelain', name: { en: 'Very Fair', de: 'Sehr Weiß' }, base: '#f9e4d4', shadow: '#deb79c', highlight: '#fff4ec' },
+  { id: 'ivory',     name: { en: 'Fair', de: 'Hell / Weiß' }, base: '#f1cfb4', shadow: '#ce9e7b', highlight: '#fce6d4' },
+  { id: 'warm',      name: { en: 'Warm Beige', de: 'Warmes Beige' }, base: '#e2b38c', shadow: '#b88158', highlight: '#f3cea9' },
+  { id: 'olive',     name: { en: 'Olive Tan', de: 'Olive / Gebräunt' }, base: '#c99368', shadow: '#9a653d', highlight: '#deab82' },
+  { id: 'caramel',   name: { en: 'Medium Brown', de: 'Braun' }, base: '#a66e46', shadow: '#784826', highlight: '#bf865d' },
+  { id: 'chestnut',  name: { en: 'Rich Brown', de: 'Dunkelbraun' }, base: '#7c4c2d', shadow: '#522e18', highlight: '#96603e' },
+  { id: 'espresso',  name: { en: 'Deep Black', de: 'Schwarz' }, base: '#52301d', shadow: '#311a0d', highlight: '#6b422b' },
+  { id: 'onyx',      name: { en: 'Ebony', de: 'Tiefschwarz' }, base: '#382015', shadow: '#1d0f08', highlight: '#4f2f21' }
 ];
 
 const EYE_COLORS = [
-  { id: 'brown',  color: '#4a2e1b', iris: '#6e472b' },
-  { id: 'hazel',  color: '#5b5e2a', iris: '#858a3e' },
-  { id: 'green',  color: '#1f6344', iris: '#34996b' },
-  { id: 'blue',   color: '#1d568f', iris: '#388be0' },
-  { id: 'ice',    color: '#5a8fa8', iris: '#9ad8f5' },
-  { id: 'amber',  color: '#8f5214', iris: '#d98426' },
-  { id: 'violet', color: '#582987', iris: '#9352d4' }
+  { id: 'brown',  color: '#4a2e1b', iris: '#754b2e' },
+  { id: 'hazel',  color: '#5b5e2a', iris: '#8d9241' },
+  { id: 'green',  color: '#1f6344', iris: '#34a371' },
+  { id: 'blue',   color: '#1d568f', iris: '#3890e8' },
+  { id: 'ice',    color: '#5a8fa8', iris: '#9ee0ff' },
+  { id: 'amber',  color: '#8f5214', iris: '#e08928' },
+  { id: 'violet', color: '#582987', iris: '#9b56de' }
 ];
 
 const EYE_SHAPES = [
@@ -1430,21 +1529,45 @@ const BROW_STYLES = [
 ];
 
 const HAIR_STYLES = [
-  { id: 'messy',    name: { en: 'Bedhead Mop', de: 'Unordentlich' } },
-  { id: 'curtains', name: { en: '90s Textured Curtains', de: 'Mittelscheitel / Curtains' } },
-  { id: 'fade',     name: { en: 'Low Taper Fade', de: 'Taper Fade' } },
-  { id: 'slick',    name: { en: 'Old Money Slick Back', de: 'Slick Back' } },
-  { id: 'locs',     name: { en: 'Braids / Taper Locs', de: 'Braids / Locs' } },
-  { id: 'buzz',     name: { en: 'Sharp Buzzcut', de: 'Buzzcut' } }
+  {
+    id: 'messy',
+    name: { en: 'Textured Fringe', de: 'Textured Fringe (Lockig)' },
+    desc: { en: 'Voluminous messy locks falling over the forehead with tapered sides', de: 'Voluminöse, lockige Strähnen über der Stirn mit sauberen Seiten' }
+  },
+  {
+    id: 'curtains',
+    name: { en: 'Middle Part Curtains', de: 'Mittelscheitel (Curtains)' },
+    desc: { en: 'Classic center-parted flowing locks framing both temples', de: 'Klassischer Mittelscheitel mit weich fallenden Strähnen an den Schläfen' }
+  },
+  {
+    id: 'fade',
+    name: { en: 'Clean Skin Fade & Crop', de: 'Skin Fade & Crop' },
+    desc: { en: 'Razor-sharp skin-faded sides with a neat cropped top', de: 'Messerscharf rasierte Seiten (Fade) mit kurzem, strukturiertem Deckhaar' }
+  },
+  {
+    id: 'slick',
+    name: { en: 'Old Money Slick Back', de: 'Slick Back (Zurückgegelt)' },
+    desc: { en: 'Swept back with high volume and clean sideburns', de: 'Elegant nach hinten gestyltes Haar mit Volumen und sauberen Konturen' }
+  },
+  {
+    id: 'locs',
+    name: { en: 'Dreadlocks / Braids', de: 'Dreadlocks / Braids' },
+    desc: { en: 'Structured crown twists & locs draping past the ears', de: 'Geflochtene Dreadlocks mit sauberem Ansatz, die seitlich herabfallen' }
+  },
+  {
+    id: 'buzz',
+    name: { en: 'Sharp Buzzcut & Lineup', de: 'Buzzcut mit Kontur' },
+    desc: { en: 'Ultra-clean military buzz with a crisp geometric hairline', de: 'Sehr kurzer Maschinenschnitt mit messerscharfer Haarlinie' }
+  }
 ];
 
 const HAIR_COLORS = [
-  { id: 'jet',      color: '#121318', hi: '#2b2e3b' },
-  { id: 'espresso', color: '#2b1b12', hi: '#4a3123' },
-  { id: 'chestnut', color: '#57331d', hi: '#7d4c2e' },
-  { id: 'blonde',   color: '#bfa065', hi: '#e3c78d' },
-  { id: 'platinum', color: '#d8dde6', hi: '#ffffff' },
-  { id: 'burgundy', color: '#591c27', hi: '#8a2d3e' }
+  { id: 'jet',      color: '#111217', mid: '#1e212b', hi: '#353a4a' },
+  { id: 'espresso', color: '#291911', mid: '#3d261a', hi: '#5c3b29' },
+  { id: 'chestnut', color: '#54301b', mid: '#6e4025', hi: '#915836' },
+  { id: 'blonde',   color: '#b89758', mid: '#cfb072', hi: '#ebd19b' },
+  { id: 'platinum', color: '#cfd6e3', mid: '#e2e7f0', hi: '#ffffff' },
+  { id: 'burgundy', color: '#541924', mid: '#732332', hi: '#9c3347' }
 ];
 
 const MOUTH_STYLES = [
@@ -1499,7 +1622,7 @@ const DEFAULT_STATE = {
     ending: null
   },
   activeTab: 'story',
-  creatorTab: 'skin',
+  creatorTab: 'hair',
   upgrades: {},
   ownedOutfits: ['hoodie_worn'],
   ownedJewelry: ['none']
@@ -1507,7 +1630,7 @@ const DEFAULT_STATE = {
 
 let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
 
-/* Glow-Up Training Protocols (Repeatable & Deep Progression) */
+/* Glow-Up Training Protocols */
 const GLOWUP_PROTOCOLS = [
   {
     id: 'mewing_masseter',
@@ -1824,8 +1947,8 @@ const STORY_NODES = {
     speaking: 'vesper',
     speakerName: { en: "Vesper", de: "Vesper" },
     text: {
-      en: "Rule number one: looks and leverage compound together. Use the Glow-Up Protocol tab to sharpen your jawline and physique, and build your first income streams in the Empire tab. Return when your Aesthetics reach 55 and Cash reaches $350.",
-      de: "Regel Nummer eins: Aussehen und Kapital verstärken sich gegenseitig. Nutze den Glow-Up-Tab für Jawline und Körper und verdiene dein erstes Geld im Imperium-Tab. Komm zurück, sobald dein Aussehen 55 und dein Geld $350 erreicht."
+      en: "Rule number one: looks and leverage compound together. Use the Glow-Up tab to sharpen your jawline and physique, and build your first income streams in the Empire tab. Return when your Looks reach 55 and Cash reaches $350.",
+      de: "Regel Nummer eins: Aussehen und Kapital verstärken sich gegenseitig. Nutze den Glow-Up-Tab für Jawline und Körper und verdiene dein erstes Geld im Imperium-Tab. Komm zurück, sobald deine Looks 55 und dein Geld $350 erreichen."
     },
     choices: [
       {
@@ -1852,8 +1975,8 @@ const STORY_NODES = {
     speaking: 'vesper',
     speakerName: { en: "Vesper", de: "Vesper" },
     text: {
-      en: "Look in the boutique glass. Your cheekbones are casting shadows now, and people step aside when you walk. Now we scale from hustler to mogul. Reach 130 Aesthetics, 95 Aura, and $2,500 to unlock the Skyscraper Gala invitation.",
-      de: "Schau in das Schaufenster. Deine Wangenknochen werfen jetzt Schatten und die Leute machen Platz, wenn du gehst. Jetzt skalieren wir vom Hustler zum Mogul. Erreiche 130 Aussehen, 95 Aura und $2.500 für die Einladung zur Wolkenkratzer-Gala."
+      en: "Look in the boutique glass. Your cheekbones are casting shadows now, and people step aside when you walk. Now we scale from hustler to mogul. Reach 130 Looks, 95 Aura, and $2,500 to unlock the Skyscraper Gala invitation.",
+      de: "Schau in das Schaufenster. Deine Wangenknochen werfen jetzt Schatten und die Leute machen Platz, wenn du gehst. Jetzt skalieren wir vom Hustler zum Mogul. Erreiche 130 Looks, 95 Aura und $2.500 für die Einladung zur Wolkenkratzer-Gala."
     },
     choices: [
       {
@@ -1873,8 +1996,8 @@ const STORY_NODES = {
     speaking: 'vesper',
     speakerName: { en: "Vesper", de: "Vesper" },
     text: {
-      en: "Tonight is your coronation. Make sure you are wearing tailored luxury attire and jewelry worthy of your status. Once you hit 220 Aesthetics and 180 Aura, step onto the main terrace.",
-      de: "Heute Abend ist deine Krönung. Zieh dir maßgeschneiderte Luxus-Kleidung und edlen Schmuck an. Sobald du 220 Aussehen und 180 Aura hast, betritt die Hauptterrasse."
+      en: "Tonight is your coronation. Make sure you are wearing tailored luxury attire and jewelry worthy of your status. Once you hit 220 Looks and 180 Aura, step onto the main terrace.",
+      de: "Heute Abend ist deine Krönung. Zieh dir maßgeschneiderte Luxus-Kleidung und edlen Schmuck an. Sobald du 220 Looks und 180 Aura hast, betritt die Hauptterrasse."
     },
     choices: [
       {
@@ -1918,7 +2041,7 @@ const STORY_NODES = {
     speaking: 'vesper',
     speakerName: { en: "Vesper", de: "Vesper" },
     text: {
-      en: "You mastered the ultimate truth: self-mastery is the highest currency on earth. Continue scaling your businesses, unlocking bespoke couture, and pushing your Aesthetics beyond limits.",
+      en: "You mastered the ultimate truth: self-mastery is the highest currency on earth. Continue scaling your businesses, unlocking bespoke couture, and pushing your Looks beyond limits.",
       de: "Du hast die höchste Wahrheit gemeistert: Selbstbeherrschung ist die wertvollste Währung der Welt. Baue dein Imperium weiter aus und perfektioniere deinen Style bis ins Unendliche."
     },
     choices: [
@@ -1932,22 +2055,21 @@ const STORY_NODES = {
 };
 
 /* ============================================================================
-   5. HIGH-DETAIL DYNAMIC SVG CHARACTER RENDERER (LIVE MORPHING)
+   5. ULTRA-DETAILED ANATOMICAL SVG CHARACTER RENDERER (FITTED HAIR + MORPH)
    ============================================================================ */
 function getGlowStage() {
   const L = state.stats.looks;
-  if (L >= 210) return 4; // Apex Icon
-  if (L >= 125) return 3; // Mogger
-  if (L >= 55)  return 2; // Sculpted
-  if (L >= 25)  return 1; // Awakening
-  return 0;               // Invisible / Unrefined
+  if (L >= 210) return 4;
+  if (L >= 125) return 3;
+  if (L >= 55)  return 2;
+  if (L >= 25)  return 1;
+  return 0;
 }
 
 function renderCharacterSVG(role = 'player', customConfig = null, overrideStage = null) {
   const cfg = customConfig || state.character;
   const stage = overrideStage !== null ? overrideStage : (role === 'player' ? getGlowStage() : 4);
 
-  // Preset actors: Vesper & Elena
   if (role === 'vesper') {
     return buildPersonSVG({
       skin: { base: '#d9a782', shadow: '#a6724e', highlight: '#f0c7a8' },
@@ -1955,7 +2077,7 @@ function renderCharacterSVG(role = 'player', customConfig = null, overrideStage 
       eyeShape: 'hunter',
       brows: 'sharp',
       hairStyle: 'slick',
-      hairColor: { color: '#11131a', hi: '#2f3547' },
+      hairColor: { color: '#11131a', mid: '#1f2330', hi: '#3a4159' },
       mouth: 'stoic',
       nose: 'sharp',
       outfit: 'apex_imperial',
@@ -1973,7 +2095,7 @@ function renderCharacterSVG(role = 'player', customConfig = null, overrideStage 
       eyeShape: 'fox',
       brows: 'sharp',
       hairStyle: 'elena_waves',
-      hairColor: { color: '#3b2216', hi: '#6b412c' },
+      hairColor: { color: '#3b2216', mid: '#523020', hi: '#784831' },
       mouth: 'full',
       nose: 'button',
       outfit: 'elena_dress',
@@ -1988,7 +2110,6 @@ function renderCharacterSVG(role = 'player', customConfig = null, overrideStage 
   const eyeObj = EYE_COLORS.find(e => e.id === cfg.eyeColor) || EYE_COLORS[0];
   const hairColObj = HAIR_COLORS.find(h => h.id === cfg.hairColor) || HAIR_COLORS[0];
 
-  // Auto-upgrade eye sharpness slightly as stage increases if user started with tired round eyes
   let effectiveEyeShape = cfg.eyeShape;
   if (stage >= 3 && cfg.eyeShape === 'round') effectiveEyeShape = 'hunter';
   else if (stage >= 2 && cfg.eyeShape === 'round') effectiveEyeShape = 'almond';
@@ -2011,17 +2132,15 @@ function renderCharacterSVG(role = 'player', customConfig = null, overrideStage 
 }
 
 function buildPersonSVG(p) {
-  const s = p.stage; // 0 to 4
+  const s = p.stage;
   const uid = p.uid;
 
-  // Shoulder width & neck thickness scale dynamically with stage
-  const shoulderHalf = p.isFemale ? 64 : (58 + s * 9); // 58 -> 94
-  const shoulderY = p.isFemale ? 202 : (214 - s * 4);   // Slouched 214 -> Upright 198
-  const neckHalf = p.isFemale ? 15 : (17 + s * 2.2);    // 17 -> 25.8
+  // Cranial & Facial Coordinates (Consistent Anchor Points for Hair, Ears, Face)
+  // Cranium top is at y=50, temples are at x=56 and x=144 (y=94), ears at x=54 / x=146 (y=112)
+  const shoulderHalf = p.isFemale ? 64 : (58 + s * 9);
+  const shoulderY = p.isFemale ? 202 : (214 - s * 4);
+  const neckHalf = p.isFemale ? 15 : (17 + s * 2.2);
 
-  // Jawline & Cheekbone geometry morphing
-  // Stage 0: soft round chin, wide lower cheeks, no hollow cheek contour
-  // Stage 4: sharp angular gonial corners, chiseled chin, deep hollow cheekbones
   const jawCornerX = p.isFemale ? 34 : (43 - s * 1.2);
   const jawCornerY = p.isFemale ? 142 : (136 + s * 2.5);
   const chinHalf = p.isFemale ? 11 : (22 - s * 2.4);
@@ -2029,8 +2148,8 @@ function buildPersonSVG(p) {
   const cheekInward = p.isFemale ? 38 : (45 - s * 2.2);
 
   const facePath = `
-    M ${100 - 44} 92
-    C ${100 - 45} 56, ${100 + 45} 56, ${100 + 44} 92
+    M 56 94
+    C 55 54, 145 54, 144 94
     L ${100 + cheekInward} 118
     L ${100 + jawCornerX} ${jawCornerY}
     L ${100 + chinHalf} ${chinY}
@@ -2040,45 +2159,40 @@ function buildPersonSVG(p) {
     Z
   `;
 
-  // Cheekbone highlight & hollow cheek shadow opacity
   const contourOpacity = p.isFemale ? 0.35 : Math.min(0.68, s * 0.16);
   const darkCircleOpacity = p.isFemale ? 0 : Math.max(0, 0.36 - s * 0.11);
 
-  // Eye geometry
-  let eyeHeight = 8.5;
-  let eyeTilt = 0;
-  let lidDrop = 0;
+  let eyeHeight = 8.5, eyeTilt = 0, lidDrop = 0;
   if (p.eyeShape === 'round')  { eyeHeight = 10; eyeTilt = -1; lidDrop = 0; }
   if (p.eyeShape === 'almond') { eyeHeight = 8;  eyeTilt = 1.5; lidDrop = 1; }
   if (p.eyeShape === 'hunter') { eyeHeight = 6.2; eyeTilt = 3.2; lidDrop = 2.4; }
   if (p.eyeShape === 'fox')    { eyeHeight = 6.8; eyeTilt = 4.5; lidDrop = 1.8; }
 
-  // Brows
   const browY = 93 + (s >= 2 ? 1.5 : 0);
   const browThick = p.brows === 'thin' ? 2.4 : (p.brows === 'sharp' ? 4.4 : 3.6);
   const browTilt = (p.brows === 'sharp' || s >= 3) ? 3.5 : 1.2;
 
-  // Outfit SVG Layer
+  // Outfit SVG
   let outfitSVG = '';
   if (p.outfit === 'hoodie_worn') {
     outfitSVG = `
-      <path d="M ${100-shoulderHalf} ${shoulderY} Q 100 186 ${100+shoulderHalf} ${shoulderY} L ${100+shoulderHalf+12} 290 L ${100-shoulderHalf-12} 290 Z" fill="#2d3340" />
-      <path d="M ${100-neckHalf-12} 195 Q 100 226 ${100+neckHalf+12} 195 L ${100+neckHalf+6} 215 Q 100 238 ${100-neckHalf-6} 215 Z" fill="#1e222b" />
-      <line x1="90" y1="216" x2="88" y2="256" stroke="#5c6475" stroke-width="2.2" stroke-linecap="round"/>
-      <line x1="110" y1="216" x2="112" y2="252" stroke="#5c6475" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M ${100-shoulderHalf} ${shoulderY} Q 100 186 ${100+shoulderHalf} ${shoulderY} L ${100+shoulderHalf+12} 290 L ${100-shoulderHalf-12} 290 Z" fill="#2c3240" />
+      <path d="M ${100-neckHalf-12} 195 Q 100 226 ${100+neckHalf+12} 195 L ${100+neckHalf+6} 215 Q 100 238 ${100-neckHalf-6} 215 Z" fill="#1b1f29" />
+      <line x1="90" y1="216" x2="88" y2="256" stroke="#646d80" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="110" y1="216" x2="112" y2="252" stroke="#646d80" stroke-width="2.2" stroke-linecap="round"/>
     `;
   } else if (p.outfit === 'compression_tee') {
     outfitSVG = `
       <path d="M ${100-shoulderHalf} ${shoulderY} Q 100 184 ${100+shoulderHalf} ${shoulderY} L ${100+shoulderHalf+6} 290 L ${100-shoulderHalf-6} 290 Z" fill="url(#suitGrad_${uid})" />
-      <path d="M ${100-neckHalf-5} 194 Q 100 216 ${100+neckHalf+5} 194" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="2"/>
-      <path d="M 74 228 Q 100 242 126 228" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+      <path d="M ${100-neckHalf-5} 194 Q 100 216 ${100+neckHalf+5} 194" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="2"/>
+      <path d="M 74 228 Q 100 242 126 228" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="2"/>
     `;
   } else if (p.outfit === 'old_money_knit') {
     outfitSVG = `
-      <path d="M ${100-shoulderHalf} ${shoulderY} Q 100 182 ${100+shoulderHalf} ${shoulderY} L ${100+shoulderHalf+8} 290 L ${100-shoulderHalf-8} 290 Z" fill="#dfd6c7" />
-      <path d="M ${100-shoulderHalf} ${shoulderY} L 78 290 L ${100-shoulderHalf-10} 290 Z" fill="#2c241e" />
-      <path d="M ${100+shoulderHalf} ${shoulderY} L 122 290 L ${100+shoulderHalf+10} 290 Z" fill="#2c241e" />
-      <polygon points="${100-neckHalf-6},192 100,224 ${100+neckHalf+6},192 100,206" fill="#1a1715" />
+      <path d="M ${100-shoulderHalf} ${shoulderY} Q 100 182 ${100+shoulderHalf} ${shoulderY} L ${100+shoulderHalf+8} 290 L ${100-shoulderHalf-8} 290 Z" fill="#e3dacb" />
+      <path d="M ${100-shoulderHalf} ${shoulderY} L 78 290 L ${100-shoulderHalf-10} 290 Z" fill="#2b231d" />
+      <path d="M ${100+shoulderHalf} ${shoulderY} L 122 290 L ${100+shoulderHalf+10} 290 Z" fill="#2b231d" />
+      <polygon points="${100-neckHalf-6},192 100,224 ${100+neckHalf+6},192 100,206" fill="#181513" />
       <line x1="100" y1="224" x2="100" y2="255" stroke="#b5a68e" stroke-width="2.5"/>
     `;
   } else if (p.outfit === 'bespoke_tux' || p.outfit === 'apex_imperial') {
@@ -2100,73 +2214,123 @@ function buildPersonSVG(p) {
     `;
   }
 
-  // Jewelry Layer
+  // Jewelry SVG
   let jewelrySVG = '';
   if (p.jewelry === 'silver_chain') {
     jewelrySVG = `
       <path d="M ${100-neckHalf-1} 195 Q 100 220 ${100+neckHalf+1} 195" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-dasharray="3,1.5"/>
-      <circle cx="55" cy="122" r="2.3" fill="#f8fafc" />
-      <circle cx="145" cy="122" r="2.3" fill="#f8fafc" />
+      <circle cx="54" cy="122" r="2.3" fill="#f8fafc" />
+      <circle cx="146" cy="122" r="2.3" fill="#f8fafc" />
     `;
   } else if (p.jewelry === 'gold_chronograph') {
     jewelrySVG = `
       <path d="M ${100-neckHalf-1} 195 Q 100 224 ${100+neckHalf+1} 195" fill="none" stroke="#f5c26b" stroke-width="3.6" stroke-dasharray="3.5,1.5"/>
       <circle cx="100" cy="212" r="4.5" fill="#f5c26b" stroke="#78350f" stroke-width="1"/>
-      <circle cx="55" cy="122" r="2.5" fill="#fde047" />
-      <circle cx="145" cy="122" r="2.5" fill="#fde047" />
+      <circle cx="54" cy="122" r="2.5" fill="#fde047" />
+      <circle cx="146" cy="122" r="2.5" fill="#fde047" />
     `;
   } else if (p.jewelry === 'diamond_tennis') {
     jewelrySVG = `
       <path d="M ${100-neckHalf-2} 195 Q 100 223 ${100+neckHalf+2} 195" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="2.5,2"/>
       <path d="M ${100-neckHalf-2} 195 Q 100 223 ${100+neckHalf+2} 195" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="6"/>
       <polygon points="100,208 105,214 100,221 95,214" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/>
-      <circle cx="55" cy="122" r="3" fill="#ffffff" />
-      <circle cx="145" cy="122" r="3" fill="#ffffff" />
+      <circle cx="54" cy="122" r="3" fill="#ffffff" />
+      <circle cx="146" cy="122" r="3" fill="#ffffff" />
     `;
   }
 
-  // Hair SVG Layer
+  /* ==========================================================================
+     ANATOMICALLY FITTED, MULTI-LAYERED HAIRSTYLES (SNUGLY HUGGING SKULL AT x=54..146)
+     ========================================================================== */
   let hairBack = '';
   let hairFront = '';
   const hc = p.hairColor.color;
+  const hmid = p.hairColor.mid || p.hairColor.color;
   const hhi = p.hairColor.hi;
 
   if (p.hairStyle === 'elena_waves') {
-    hairBack = `<path d="M 46 92 C 36 140, 34 210, 46 252 L 154 252 C 166 210, 164 140, 154 92 Z" fill="${hc}" />`;
-    hairFront = `<path d="M 54 94 C 56 52, 144 52, 146 94 C 132 68, 108 72, 100 84 C 92 72, 68 68, 54 94 Z" fill="${hc}" />`;
+    hairBack = `<path d="M 48 92 C 38 140, 36 212, 48 252 L 152 252 C 164 212, 162 140, 152 92 Z" fill="${hc}" />`;
+    hairFront = `<path d="M 55 96 C 56 50, 144 50, 145 96 C 132 68, 108 72, 100 84 C 92 72, 68 68, 55 96 Z" fill="${hc}" />`;
   } else if (p.hairStyle === 'messy') {
+    // Textured Curly Fringe: Snug crown cap + layered tousled curls resting directly onto forehead (y=78..88) + sideburns
+    hairBack = `
+      <path d="M 54 102 C 47 72, 64 44, 100 44 C 136 44, 153 72, 146 102 Z" fill="${hc}" />
+    `;
     hairFront = `
-      <path d="M 52 98 C 48 54, 152 54, 148 98 C 142 84, 134 90, 126 82 C 116 92, 104 80, 96 90 C 84 78, 72 92, 62 84 Z" fill="${hc}" />
-      <path d="M 68 64 L 62 50 L 78 58 L 86 45 L 98 56 L 114 46 L 120 58 L 136 52 L 130 66 Z" fill="${hc}" />
+      <!-- Sideburns hugging temples -->
+      <path d="M 55 86 L 55 108 L 59 102 L 59 86 Z" fill="${hc}" />
+      <path d="M 145 86 L 145 108 L 141 102 L 141 86 Z" fill="${hc}" />
+      <!-- Crown & Tousled Fringe Locks -->
+      <path d="M 54 92 C 51 62, 72 46, 100 46 C 128 46, 149 62, 146 92 C 141 80, 134 86, 127 84 C 120 89, 111 81, 102 87 C 93 80, 84 89, 75 84 C 67 87, 60 80, 54 92 Z" fill="${hc}" />
+      <!-- Textured Curl Clusters -->
+      <path d="M 64 68 Q 76 54 92 64 Q 105 52 120 63 Q 134 56 139 71" fill="none" stroke="${hmid}" stroke-width="5" stroke-linecap="round" />
+      <path d="M 68 78 Q 80 71 91 81 M 106 81 Q 118 71 131 79 M 82 57 Q 98 49 115 58" fill="none" stroke="${hhi}" stroke-width="2.1" stroke-linecap="round" />
     `;
   } else if (p.hairStyle === 'curtains') {
+    // Middle Part Curtains: Clean center part at x=100, two lush curved wings framing temples down to cheekbones
+    hairBack = `
+      <path d="M 52 106 C 48 64, 72 46, 100 46 C 128 46, 152 64, 148 106 Z" fill="${hc}" />
+    `;
     hairFront = `
-      <path d="M 52 104 C 48 52, 152 52, 148 104 C 144 74, 114 68, 100 88 C 86 68, 56 74, 52 104 Z" fill="${hc}" />
-      <path d="M 64 68 Q 84 62 98 84 M 136 68 Q 116 62 102 84" fill="none" stroke="${hhi}" stroke-width="2" stroke-linecap="round"/>
+      <!-- Left Curtain Wing -->
+      <path d="M 100 66 C 84 52, 54 60, 53 108 C 53 116, 57 122, 60 124 C 58 104, 66 84, 96 76 Z" fill="${hc}" />
+      <!-- Right Curtain Wing -->
+      <path d="M 100 66 C 116 52, 146 60, 147 108 C 147 116, 143 122, 140 124 C 142 104, 134 84, 104 76 Z" fill="${hc}" />
+      <!-- Crown Top -->
+      <path d="M 56 82 C 58 50, 142 50, 144 82 C 126 62, 108 62, 100 72 C 92 62, 74 62, 56 82 Z" fill="${hc}" />
+      <!-- Silk Hair Strand Highlights -->
+      <path d="M 94 68 C 76 64, 62 78, 58 106 M 106 68 C 124 64, 138 78, 142 106" fill="none" stroke="${hhi}" stroke-width="2" stroke-linecap="round" />
     `;
   } else if (p.hairStyle === 'fade') {
+    // Clean Skin Fade & Crop: Tightly tapered sides blending into skin + crisp forward-cropped top
     hairFront = `
-      <path d="M 55 96 L 56 68 Q 100 48 144 68 L 145 96 L 141 76 Q 100 64 59 76 Z" fill="${hc}" />
-      <path d="M 62 64 Q 100 52 138 64" fill="none" stroke="${hhi}" stroke-width="2.5"/>
+      <!-- Subtle Skin-Fade Shadow Gradient on Sides -->
+      <path d="M 55 104 L 55 82 L 60 82 L 59 104 Z" fill="${hc}" opacity="0.38" />
+      <path d="M 145 104 L 145 82 L 140 82 L 141 104 Z" fill="${hc}" opacity="0.38" />
+      <!-- Cropped Top & Crisp Lineup -->
+      <path d="M 56 84 C 56 54, 144 54, 144 84 L 140 75 C 122 69, 78 69, 60 75 Z" fill="${hc}" />
+      <!-- Textured Top Crop Strokes -->
+      <path d="M 66 66 Q 100 56 134 66 M 74 71 Q 100 64 126 71" fill="none" stroke="${hhi}" stroke-width="2.2" stroke-linecap="round" />
     `;
   } else if (p.hairStyle === 'slick') {
+    // Old Money Slick Back: Swept back volume above forehead with crisp temple sideburns
+    hairBack = `
+      <path d="M 54 96 C 52 54, 148 54, 146 96 Z" fill="${hc}" />
+    `;
     hairFront = `
-      <path d="M 54 96 C 52 52, 148 52, 146 96 L 142 74 C 122 60, 78 60, 58 74 Z" fill="${hc}" />
-      <path d="M 68 62 Q 100 54 132 62 M 74 68 Q 100 61 126 68" fill="none" stroke="${hhi}" stroke-width="2"/>
+      <!-- Sideburns -->
+      <path d="M 55 82 L 55 106 L 59 100 L 59 82 Z" fill="${hc}" />
+      <path d="M 145 82 L 145 106 L 141 100 L 141 82 Z" fill="${hc}" />
+      <!-- Swept-Back Pompadour/Slick Crown -->
+      <path d="M 55 88 C 53 50, 147 50, 145 88 L 141 74 C 120 63, 80 63, 59 74 Z" fill="${hc}" />
+      <!-- Combed Shine Lines -->
+      <path d="M 68 64 Q 100 55 132 64 M 74 69 Q 100 62 126 69" fill="none" stroke="${hhi}" stroke-width="2" stroke-linecap="round" />
     `;
   } else if (p.hairStyle === 'locs') {
+    // Dreadlocks / Braids: Crown base + individual braided locs draping naturally around head
     hairBack = `
       <g stroke="${hc}" stroke-width="6.5" stroke-linecap="round">
-        <line x1="54" y1="88" x2="46" y2="152"/><line x1="146" y1="88" x2="154" y2="152"/>
-        <line x1="50" y1="104" x2="42" y2="164"/><line x1="150" y1="104" x2="158" y2="164"/>
+        <path d="M 56 86 Q 48 118 47 148" fill="none"/>
+        <path d="M 144 86 Q 152 118 153 148" fill="none"/>
+        <path d="M 53 98 Q 44 130 43 160" fill="none"/>
+        <path d="M 147 98 Q 156 130 157 160" fill="none"/>
       </g>
     `;
     hairFront = `
-      <path d="M 54 92 C 54 54, 146 54, 146 92 C 132 70, 68 70, 54 92 Z" fill="${hc}" />
-      <path d="M 64 68 Q 100 58 136 68" fill="none" stroke="${hhi}" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <!-- Crown Base -->
+      <path d="M 55 90 C 55 52, 145 52, 145 90 C 130 70, 70 70, 55 90 Z" fill="${hc}" />
+      <!-- Front Draping Locs Framing Forehead -->
+      <path d="M 64 74 Q 58 92 56 112 M 136 74 Q 142 92 144 112" fill="none" stroke="${hc}" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M 76 68 Q 73 78 72 86 M 124 68 Q 127 78 128 86" fill="none" stroke="${hc}" stroke-width="5" stroke-linecap="round" />
+      <!-- Twist Texture Highlights -->
+      <path d="M 64 66 Q 100 56 136 66" fill="none" stroke="${hhi}" stroke-width="2.2" stroke-dasharray="4,4" />
     `;
   } else if (p.hairStyle === 'buzz') {
-    hairFront = `<path d="M 55 94 C 55 56, 145 56, 145 94 C 138 72, 62 72, 55 94 Z" fill="${hc}" opacity="0.88"/>`;
+    // Sharp Buzzcut & Lineup: Follows cranium contour with crisp rectangular forehead hairline
+    hairFront = `
+      <path d="M 56 96 L 56 76 L 62 72 L 138 72 L 144 76 L 144 96 L 142 82 L 138 74 L 62 74 L 58 82 Z" fill="${hc}" opacity="0.85" />
+      <path d="M 56 78 C 56 54, 144 54, 144 78 L 138 73 L 62 73 Z" fill="${hc}" opacity="0.92" />
+    `;
   }
 
   // Mouth SVG
@@ -2188,7 +2352,6 @@ function buildPersonSVG(p) {
     `;
   }
 
-  // Nose SVG
   const noseShadow = p.nose === 'sharp'
     ? `M 98 98 L 95 123 L 100 126 L 105 123`
     : `M 97 102 L 95 122 Q 100 126 105 122`;
@@ -2206,40 +2369,36 @@ function buildPersonSVG(p) {
           <stop offset="100%" stop-color="#0b0e14" />
         </linearGradient>
         <radialGradient id="auraBack_${uid}" cx="50%" cy="42%" r="50%">
-          <stop offset="0%" stop-color="#f5c26b" stop-opacity="${s >= 3 ? 0.35 : 0}" />
+          <stop offset="0%" stop-color="#f5c26b" stop-opacity="${s >= 3 ? 0.38 : 0}" />
           <stop offset="100%" stop-color="#f5c26b" stop-opacity="0" />
         </radialGradient>
       </defs>
 
-      <!-- Aura Halo -->
       <circle cx="100" cy="120" r="95" fill="url(#auraBack_${uid})" />
 
-      <!-- Back Hair -->
       ${hairBack}
 
       <!-- Neck & Traps -->
       <path d="M ${100-neckHalf} 152 L ${100-neckHalf-4} 206 L ${100+neckHalf+4} 206 L ${100+neckHalf} 152 Z" fill="${p.skin.shadow}" />
       <path d="M ${100-neckHalf+2} 156 L ${100-neckHalf} 204 L ${100+neckHalf} 204 L ${100+neckHalf-2} 156 Z" fill="${p.skin.base}" opacity="0.65" />
 
-      <!-- Outfit & Jewelry -->
       ${outfitSVG}
       ${jewelrySVG}
 
       <!-- Ears -->
-      <ellipse cx="55" cy="112" rx="5.5" ry="11" fill="${p.skin.shadow}" />
-      <ellipse cx="145" cy="112" rx="5.5" ry="11" fill="${p.skin.shadow}" />
+      <ellipse cx="54" cy="112" rx="5.5" ry="11" fill="${p.skin.shadow}" />
+      <ellipse cx="146" cy="112" rx="5.5" ry="11" fill="${p.skin.shadow}" />
 
-      <!-- Head & Sculpted Jawline -->
+      <!-- Cranium & Sculpted Jawline -->
       <path d="${facePath}" fill="url(#skinGrad_${uid})" />
 
       <!-- Hollow Cheekbones & Jaw Shadow Contour -->
       <path d="M ${100-cheekInward+2} 118 L ${100-jawCornerX+4} ${jawCornerY-2} L ${100-cheekInward+11} 127 Z" fill="${p.skin.shadow}" opacity="${contourOpacity}" />
       <path d="M ${100+cheekInward-2} 118 L ${100+jawCornerX-4} ${jawCornerY-2} L ${100+cheekInward-11} 127 Z" fill="${p.skin.shadow}" opacity="${contourOpacity}" />
-      <!-- Cheekbone Highlights -->
       <line x1="${100-cheekInward+3}" y1="111" x2="${100-24}" y2="115" stroke="${p.skin.highlight}" stroke-width="2.2" stroke-linecap="round" opacity="${contourOpacity}" />
       <line x1="${100+cheekInward-3}" y1="111" x2="${100+24}" y2="115" stroke="${p.skin.highlight}" stroke-width="2.2" stroke-linecap="round" opacity="${contourOpacity}" />
 
-      <!-- Under-Eye Tiredness (Fades with Skincare/Glowup) -->
+      <!-- Under-Eye Tiredness -->
       <path d="M 68 109 Q 79 114 90 109" fill="none" stroke="#3b2638" stroke-width="2.5" opacity="${darkCircleOpacity}" />
       <path d="M 110 109 Q 121 114 132 109" fill="none" stroke="#3b2638" stroke-width="2.5" opacity="${darkCircleOpacity}" />
 
@@ -2274,14 +2433,14 @@ function buildPersonSVG(p) {
       <!-- Mouth -->
       ${mouthSVG}
 
-      <!-- Front Hair -->
+      <!-- Front Hair (Snugly hugging skull & temples) -->
       ${hairFront}
     </svg>
   `;
 }
 
 /* ============================================================================
-   6. DETAILED SVG SCENE BACKDROPS FOR VISUAL NOVEL STAGE
+   6. HIGH-DETAIL SVG SCENE BACKDROPS FOR VISUAL NOVEL STAGE
    ============================================================================ */
 function renderBackdropSVG(type) {
   if (type === 'cafe') {
@@ -2289,23 +2448,21 @@ function renderBackdropSVG(type) {
       <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
         <defs>
           <linearGradient id="bgCafe" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1e1624"/><stop offset="100%" stop-color="#0c0a12"/>
+            <stop offset="0%" stop-color="#22172b"/><stop offset="100%" stop-color="#0b0912"/>
           </linearGradient>
         </defs>
         <rect width="800" height="260" fill="url(#bgCafe)"/>
-        <rect x="40" y="25" width="220" height="150" rx="8" fill="#101829" stroke="#3b2f45" stroke-width="3"/>
-        <rect x="540" y="25" width="220" height="150" rx="8" fill="#101829" stroke="#3b2f45" stroke-width="3"/>
-        <!-- Rain streaks in window -->
-        <g stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.5">
+        <rect x="40" y="22" width="220" height="155" rx="8" fill="#0f172a" stroke="#473754" stroke-width="3"/>
+        <rect x="540" y="22" width="220" height="155" rx="8" fill="#0f172a" stroke="#473754" stroke-width="3"/>
+        <g stroke="#38bdf8" stroke-opacity="0.34" stroke-width="1.6">
           <line x1="80" y1="40" x2="65" y2="95"/><line x1="140" y1="50" x2="125" y2="115"/>
           <line x1="200" y1="35" x2="185" y2="100"/><line x1="590" y1="45" x2="575" y2="110"/>
           <line x1="670" y1="40" x2="655" y2="105"/><line x1="720" y1="60" x2="705" y2="130"/>
         </g>
-        <!-- Warm Pendant Lights -->
-        <circle cx="290" cy="45" r="42" fill="#f59e0b" opacity="0.16"/>
-        <circle cx="510" cy="45" r="42" fill="#f59e0b" opacity="0.16"/>
-        <line x1="290" y1="0" x2="290" y2="38" stroke="#78350f" stroke-width="2"/>
-        <line x1="510" y1="0" x2="510" y2="38" stroke="#78350f" stroke-width="2"/>
+        <circle cx="290" cy="45" r="46" fill="#f59e0b" opacity="0.18"/>
+        <circle cx="510" cy="45" r="46" fill="#f59e0b" opacity="0.18"/>
+        <line x1="290" y1="0" x2="290" y2="38" stroke="#92400e" stroke-width="2"/>
+        <line x1="510" y1="0" x2="510" y2="38" stroke="#92400e" stroke-width="2"/>
         <rect y="215" width="800" height="45" fill="#18121e"/>
       </svg>
     `;
@@ -2318,11 +2475,9 @@ function renderBackdropSVG(type) {
         <rect x="140" y="10" width="120" height="220" fill="#131c31"/>
         <rect x="540" y="20" width="110" height="210" fill="#0f172a"/>
         <rect x="670" y="45" width="100" height="185" fill="#162038"/>
-        <!-- Neon Reflections -->
-        <rect x="155" y="65" width="90" height="6" rx="3" fill="#a855f7" opacity="0.7"/>
-        <rect x="555" y="85" width="75" height="6" rx="3" fill="#38bdf8" opacity="0.7"/>
-        <!-- Maybach Headlights -->
-        <ellipse cx="400" cy="195" rx="180" ry="32" fill="#f5c26b" opacity="0.14"/>
+        <rect x="155" y="65" width="90" height="6" rx="3" fill="#a855f7" opacity="0.75"/>
+        <rect x="555" y="85" width="75" height="6" rx="3" fill="#38bdf8" opacity="0.75"/>
+        <ellipse cx="400" cy="195" rx="190" ry="34" fill="#f5c26b" opacity="0.18"/>
         <rect y="220" width="800" height="40" fill="#0b0f19"/>
       </svg>
     `;
@@ -2332,18 +2487,16 @@ function renderBackdropSVG(type) {
       <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
         <defs>
           <linearGradient id="skyPent" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0b1021"/><stop offset="100%" stop-color="#1c233b"/>
+            <stop offset="0%" stop-color="#0b1021"/><stop offset="100%" stop-color="#1e2640"/>
           </linearGradient>
         </defs>
         <rect width="800" height="260" fill="url(#skyPent)"/>
-        <!-- Panoramic Windows -->
-        <g fill="#090d1a" stroke="#f5c26b" stroke-opacity="0.25" stroke-width="2">
+        <g fill="#090d1a" stroke="#f5c26b" stroke-opacity="0.3" stroke-width="2">
           <rect x="40" y="20" width="220" height="195"/>
           <rect x="290" y="20" width="220" height="195"/>
           <rect x="540" y="20" width="220" height="195"/>
         </g>
-        <!-- City Skyline Dots -->
-        <g fill="#f5c26b" opacity="0.55">
+        <g fill="#f5c26b" opacity="0.6">
           <rect x="70" y="130" width="35" height="85" fill="#131a2e"/><circle cx="82" cy="145" r="2"/><circle cx="95" cy="160" r="2"/>
           <rect x="330" y="105" width="45" height="110" fill="#131a2e"/><circle cx="348" cy="125" r="2"/><circle cx="360" cy="140" r="2"/>
           <rect x="610" y="115" width="40" height="100" fill="#131a2e"/><circle cx="625" cy="135" r="2"/>
@@ -2356,27 +2509,25 @@ function renderBackdropSVG(type) {
     return `
       <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
         <rect width="800" height="260" fill="#17141c"/>
-        <rect x="80" y="24" width="640" height="186" rx="6" fill="#211d29" stroke="#f5c26b" stroke-opacity="0.4" stroke-width="2"/>
-        <circle cx="220" cy="60" r="65" fill="#f5c26b" opacity="0.12"/>
-        <circle cx="580" cy="60" r="65" fill="#f5c26b" opacity="0.12"/>
+        <rect x="80" y="24" width="640" height="186" rx="6" fill="#211d29" stroke="#f5c26b" stroke-opacity="0.45" stroke-width="2"/>
+        <circle cx="220" cy="60" r="65" fill="#f5c26b" opacity="0.14"/>
+        <circle cx="580" cy="60" r="65" fill="#f5c26b" opacity="0.14"/>
         <rect y="210" width="800" height="50" fill="#100e14"/>
       </svg>
     `;
   }
-  // Gala Rooftop
   return `
     <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
       <defs>
         <radialGradient id="galaGlow" cx="50%" cy="30%" r="65%">
-          <stop offset="0%" stop-color="#3b2618"/><stop offset="100%" stop-color="#090a10"/>
+          <stop offset="0%" stop-color="#422a1a"/><stop offset="100%" stop-color="#090a10"/>
         </radialGradient>
       </defs>
       <rect width="800" height="260" fill="url(#galaGlow)"/>
-      <!-- Chandeliers & Golden Pillars -->
-      <circle cx="200" cy="40" r="55" fill="#f5c26b" opacity="0.22"/>
-      <circle cx="400" cy="35" r="75" fill="#f5c26b" opacity="0.26"/>
-      <circle cx="600" cy="40" r="55" fill="#f5c26b" opacity="0.22"/>
-      <line x1="0" y1="190" x2="800" y2="190" stroke="#f5c26b" stroke-opacity="0.45" stroke-width="2"/>
+      <circle cx="200" cy="40" r="55" fill="#f5c26b" opacity="0.24"/>
+      <circle cx="400" cy="35" r="78" fill="#f5c26b" opacity="0.28"/>
+      <circle cx="600" cy="40" r="55" fill="#f5c26b" opacity="0.24"/>
+      <line x1="0" y1="190" x2="800" y2="190" stroke="#f5c26b" stroke-opacity="0.48" stroke-width="2"/>
       <rect y="215" width="800" height="45" fill="#141118"/>
     </svg>
   `;
@@ -2424,7 +2575,7 @@ function switchCreatorTab(tab) {
 function renderCreatorPreview() {
   const mount = document.getElementById('creator-svg-mount');
   if (mount) {
-    mount.innerHTML = `<div style="width:240px; height:320px;">${renderCharacterSVG('player', state.character, 1)}</div>`;
+    mount.innerHTML = `<div style="width:185px; height:245px;">${renderCharacterSVG('player', state.character, 1)}</div>`;
   }
 }
 
@@ -2434,7 +2585,26 @@ function renderCreatorOptions() {
   const tab = state.creatorTab;
   let html = '';
 
-  if (tab === 'skin') {
+  if (tab === 'hair') {
+    html += `<div class="setup-section-label">${lang === 'en' ? 'Haircut & Style' : 'Haarschnitt & Styling'}</div><div class="hair-card-grid">`;
+    HAIR_STYLES.forEach(h => {
+      const active = state.character.hairStyle === h.id ? 'active' : '';
+      html += `
+        <button class="hair-option-card ${active}" onclick="setCharProp('hairStyle','${h.id}')">
+          <span class="h-title">${h.name[lang]}</span>
+          <span class="h-sub">${h.desc[lang]}</span>
+        </button>
+      `;
+    });
+    html += `</div>`;
+
+    html += `<div class="setup-section-label">${lang === 'en' ? 'Hair Color' : 'Haarfarbe'}</div><div class="swatch-grid">`;
+    HAIR_COLORS.forEach(hc => {
+      const active = state.character.hairColor === hc.id ? 'active' : '';
+      html += `<button class="swatch-btn ${active}" style="background:linear-gradient(135deg,${hc.hi},${hc.mid},${hc.color});" onclick="setCharProp('hairColor','${hc.id}')"></button>`;
+    });
+    html += `</div>`;
+  } else if (tab === 'skin') {
     html += `<div class="setup-section-label">${lang === 'en' ? 'Skin Tone' : 'Hautfarbe'}</div>`;
     html += `<div class="swatch-grid">`;
     SKIN_TONES.forEach(s => {
@@ -2442,7 +2612,7 @@ function renderCreatorOptions() {
       html += `<button class="swatch-btn ${active}" style="background:linear-gradient(135deg,${s.highlight},${s.base},${s.shadow});" title="${s.name[lang]}" onclick="setCharProp('skin','${s.id}')"></button>`;
     });
     html += `</div>`;
-    html += `<div style="font-size:12px; color:var(--text-sub); margin-top:8px;">${lang === 'en' ? 'Selected:' : 'Ausgewählt:'} <strong style="color:var(--gold);">${(SKIN_TONES.find(x=>x.id===state.character.skin)||SKIN_TONES[0]).name[lang]}</strong></div>`;
+    html += `<div style="font-size:12.5px; color:var(--text-sub); margin-top:6px;">${lang === 'en' ? 'Selected:' : 'Ausgewählt:'} <strong style="color:var(--gold);">${(SKIN_TONES.find(x=>x.id===state.character.skin)||SKIN_TONES[0]).name[lang]}</strong></div>`;
   } else if (tab === 'eyes') {
     html += `<div class="setup-section-label">${lang === 'en' ? 'Eye Color' : 'Augenfarbe'}</div><div class="swatch-grid">`;
     EYE_COLORS.forEach(e => {
@@ -2462,20 +2632,6 @@ function renderCreatorOptions() {
     BROW_STYLES.forEach(br => {
       const active = state.character.brows === br.id ? 'active' : '';
       html += `<button class="option-pill ${active}" onclick="setCharProp('brows','${br.id}')">${br.name[lang]}</button>`;
-    });
-    html += `</div>`;
-  } else if (tab === 'hair') {
-    html += `<div class="setup-section-label">${lang === 'en' ? 'Hairstyle' : 'Frisur'}</div><div class="option-pill-grid">`;
-    HAIR_STYLES.forEach(h => {
-      const active = state.character.hairStyle === h.id ? 'active' : '';
-      html += `<button class="option-pill ${active}" onclick="setCharProp('hairStyle','${h.id}')">${h.name[lang]}</button>`;
-    });
-    html += `</div>`;
-
-    html += `<div class="setup-section-label">${lang === 'en' ? 'Hair Color' : 'Haarfarbe'}</div><div class="swatch-grid">`;
-    HAIR_COLORS.forEach(hc => {
-      const active = state.character.hairColor === hc.id ? 'active' : '';
-      html += `<button class="swatch-btn ${active}" style="background:linear-gradient(135deg,${hc.hi},${hc.color});" onclick="setCharProp('hairColor','${hc.id}')"></button>`;
     });
     html += `</div>`;
   } else if (tab === 'mouth') {
@@ -2546,14 +2702,12 @@ function finishCharacterCreator() {
    ============================================================================ */
 let activeCutsceneSlides = [];
 let activeCutsceneIndex = 0;
-let activeCutsceneId = null;
 let csAnimFrame = null;
 let csStartTime = 0;
 
 function playCutscene(csId) {
   const slides = CUTSCENES[csId];
   if (!slides) return;
-  activeCutsceneId = csId;
   activeCutsceneSlides = slides;
   activeCutsceneIndex = 0;
   csStartTime = performance.now();
@@ -2591,11 +2745,10 @@ function renderCutsceneSlide() {
   const dots = activeCutsceneSlides.map((_, idx) => idx === activeCutsceneIndex ? '●' : '○').join(' ');
   document.getElementById('cs-progress-dots').textContent = dots;
 
-  // Re-trigger caption entrance animation
   const box = document.getElementById('cs-caption-box');
   box.style.animation = 'none';
   void box.offsetWidth;
-  box.style.animation = 'fadeSlideUp 0.45s ease';
+  box.style.animation = 'fadeSlideUp 0.42s ease';
 }
 
 function advanceCutscene() {
@@ -2621,7 +2774,6 @@ function startCutsceneCanvasLoop() {
   const canvas = document.getElementById('cutscene-canvas');
   const ctx = canvas.getContext('2d');
 
-  // Pre-seed particles
   const drops = Array.from({ length: 120 }, () => ({
     x: Math.random() * 1920,
     y: Math.random() * 1080,
@@ -2641,7 +2793,6 @@ function startCutsceneCanvasLoop() {
 
     ctx.clearRect(0, 0, w, h);
 
-    // Dynamic Cinematic Lighting & Camera Zoom
     const zoom = 1 + Math.sin(elapsed * 0.4) * 0.035;
     ctx.save();
     ctx.translate(w / 2, h / 2);
@@ -2649,15 +2800,14 @@ function startCutsceneCanvasLoop() {
     ctx.translate(-w / 2, -h / 2);
 
     if (type === 'rain_cafe' || type === 'rejection_flash') {
-      const grad = ctx.createRadialGradient(w * 0.5, h * 0.35, 30, w * 0.5, h * 0.5, w * 0.7);
-      grad.addColorStop(0, type === 'rejection_flash' ? '#3b1224' : '#1b243b');
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.35, 30, w * 0.5, h * 0.5, w * 0.75);
+      grad.addColorStop(0, type === 'rejection_flash' ? '#3d1226' : '#1b243b');
       grad.addColorStop(1, '#040509');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Rain streaks
-      ctx.strokeStyle = type === 'rejection_flash' ? 'rgba(251, 113, 133, 0.35)' : 'rgba(56, 189, 248, 0.32)';
-      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = type === 'rejection_flash' ? 'rgba(251, 113, 133, 0.36)' : 'rgba(56, 189, 248, 0.34)';
+      ctx.lineWidth = 1.5;
       drops.forEach(d => {
         d.y += d.speed;
         d.x -= d.speed * 0.22;
@@ -2668,10 +2818,9 @@ function startCutsceneCanvasLoop() {
         ctx.stroke();
       });
 
-      // Heartbeat pulse ring on rejection
       if (type === 'rejection_flash') {
         const pulseR = (elapsed * 180) % 360;
-        ctx.strokeStyle = `rgba(251, 113, 133, ${Math.max(0, 0.45 - pulseR / 800)})`;
+        ctx.strokeStyle = `rgba(251, 113, 133, ${Math.max(0, 0.48 - pulseR / 800)})`;
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.arc(w * 0.5, h * 0.36, pulseR, 0, Math.PI * 2);
@@ -2680,46 +2829,42 @@ function startCutsceneCanvasLoop() {
     } else if (type === 'vesper_arrival') {
       const grad = ctx.createLinearGradient(0, 0, w, h);
       grad.addColorStop(0, '#090d1a');
-      grad.addColorStop(0.5, '#1a152e');
+      grad.addColorStop(0.5, '#1c1633');
       grad.addColorStop(1, '#06070c');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Sweeping Headlight Beams
-      const beamAlpha = 0.14 + Math.sin(elapsed * 2) * 0.04;
+      const beamAlpha = 0.15 + Math.sin(elapsed * 2) * 0.04;
       ctx.fillStyle = `rgba(245, 194, 107, ${beamAlpha})`;
       ctx.beginPath();
-      ctx.moveTo(w * 0.15, h * 0.45);
-      ctx.lineTo(w * 0.85, h * 0.2);
-      ctx.lineTo(w * 0.85, h * 0.7);
+      ctx.moveTo(w * 0.12, h * 0.45);
+      ctx.lineTo(w * 0.88, h * 0.18);
+      ctx.lineTo(w * 0.88, h * 0.72);
       ctx.closePath();
       ctx.fill();
     } else {
-      // Penthouse / Empire / Gala Golden Particles
-      const grad = ctx.createRadialGradient(w * 0.5, h * 0.32, 20, w * 0.5, h * 0.5, w * 0.75);
-      grad.addColorStop(0, '#2e2212');
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.32, 20, w * 0.5, h * 0.5, w * 0.78);
+      grad.addColorStop(0, '#332513');
       grad.addColorStop(0.55, '#121524');
       grad.addColorStop(1, '#05060a');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Golden Light Rays
       ctx.save();
       ctx.translate(w * 0.5, h * 0.28);
       ctx.rotate(elapsed * 0.12);
       for (let i = 0; i < 12; i++) {
         ctx.rotate(Math.PI / 6);
-        ctx.fillStyle = 'rgba(245, 194, 107, 0.035)';
-        ctx.fillRect(-14, 0, 28, w * 0.6);
+        ctx.fillStyle = 'rgba(245, 194, 107, 0.04)';
+        ctx.fillRect(-14, 0, 28, w * 0.65);
       }
       ctx.restore();
 
-      // Floating Champagne / Gold Embers
       drops.forEach(d => {
         d.y -= d.speed * 0.16;
         d.x += Math.sin(elapsed + d.len) * 0.6;
         if (d.y < 0) { d.y = h; d.x = Math.random() * w; }
-        ctx.fillStyle = 'rgba(255, 224, 158, 0.55)';
+        ctx.fillStyle = 'rgba(255, 224, 158, 0.58)';
         ctx.beginPath();
         ctx.arc(d.x % w, d.y, d.size, 0, Math.PI * 2);
         ctx.fill();
@@ -2739,30 +2884,15 @@ function startCutsceneCanvasLoop() {
 function addCash(amount) {
   state.stats.cash = Math.round((state.stats.cash + amount) * 100) / 100;
 }
-function addLooks(amount) {
-  state.stats.looks += amount;
-}
-function addAura(amount) {
-  state.stats.aura += amount;
-}
-
-function getUpgradeLevel(id) {
-  return state.upgrades[id] || 0;
-}
-
-function getProtocolCost(p) {
-  return Math.round(p.baseCost * Math.pow(p.costMult, getUpgradeLevel(p.id)));
-}
-
-function getVentureCost(v) {
-  return Math.round(v.baseCost * Math.pow(v.costMult, getUpgradeLevel(v.id)));
-}
+function addLooks(amount) { state.stats.looks += amount; }
+function addAura(amount) { state.stats.aura += amount; }
+function getUpgradeLevel(id) { return state.upgrades[id] || 0; }
+function getProtocolCost(p) { return Math.round(p.baseCost * Math.pow(p.costMult, getUpgradeLevel(p.id))); }
+function getVentureCost(v) { return Math.round(v.baseCost * Math.pow(v.costMult, getUpgradeLevel(v.id))); }
 
 function getPassiveIncomePerSec() {
   let total = 0;
-  EMPIRE_VENTURES.forEach(v => {
-    total += getUpgradeLevel(v.id) * v.incomePerSec;
-  });
+  EMPIRE_VENTURES.forEach(v => { total += getUpgradeLevel(v.id) * v.incomePerSec; });
   return total;
 }
 
@@ -2775,7 +2905,7 @@ function trainProtocol(id) {
     return;
   }
   if (state.stats.energy < p.energyCost) {
-    showToast(state.lang === 'en' ? "Low energy! Sleep in Empire tab." : "Zu wenig Energie! Schlaf im Geld-Tab.");
+    showToast(state.lang === 'en' ? "Low energy! Sleep in Empire tab." : "Zu wenig Energie! Schlaf im Imperium-Tab.");
     return;
   }
 
@@ -3014,11 +3144,11 @@ function renderActiveTabView() {
       <div class="hustle-hero">
         <div>
           <div style="font-size:12px; color:var(--gold); font-weight:700; letter-spacing:1px;">${t.passiveIncome.toUpperCase()}: <span style="color:var(--emerald);">+$${passive.toLocaleString()}${t.perSec}</span></div>
-          <div style="font-size:13px; color:var(--text-sub); margin-top:4px;">
+          <div style="font-size:12.5px; color:var(--text-sub); margin-top:4px;">
             ${lang === 'en' ? 'Higher Aura multiplies your active shift payout.' : 'Höhere Aura multipliziert deinen aktiven Verdienst.'}
           </div>
         </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="work-action-btn" onclick="performActiveWork()">💼 ${t.workBtn} (+$${clickEst})</button>
           <button class="rest-btn" onclick="performRest()">🛌 ${t.restBtn}</button>
         </div>
@@ -3084,7 +3214,7 @@ function renderActiveTabView() {
 
     mount.innerHTML = `
       <div class="setup-section-label">${lang === 'en' ? 'TAILORED MENSWEAR & COUTURE' : 'MASSGESCHNEIDERTE KLEIDUNG'}</div>
-      <div class="cards-grid" style="margin-bottom:20px;">${outfitCards}</div>
+      <div class="cards-grid" style="margin-bottom:18px;">${outfitCards}</div>
       <div class="setup-section-label">${lang === 'en' ? 'FINE WATCHES & DIAMOND JEWELRY' : 'LUXUSUHREN & DIAMANT-SCHMUCK'}</div>
       <div class="cards-grid">${jewelryCards}</div>
     `;
@@ -3096,20 +3226,17 @@ function updateAllUI() {
   const t = I18N[lang];
   const stage = getGlowStage();
 
-  // HUD Values
   document.getElementById('val-cash').textContent = '$' + Math.floor(state.stats.cash).toLocaleString();
   document.getElementById('val-looks').textContent = state.stats.looks;
   document.getElementById('val-aura').textContent = state.stats.aura;
   document.getElementById('val-energy').textContent = `${state.stats.energy}/${state.stats.maxEnergy}`;
   document.getElementById('hud-chapter-pill').textContent = t.chapters[(state.story.chapter || 1) - 1] || t.chapters[0];
 
-  // Sidebar Live Morphing Portrait
   document.getElementById('sidebar-char-name').textContent = state.character.name;
   document.getElementById('sidebar-tier-badge').textContent = t.tiers[stage];
   const avatarMount = document.getElementById('main-avatar-mount');
   avatarMount.innerHTML = `<div class="aura-glow" style="opacity:${stage >= 2 ? 0.35 + stage * 0.15 : 0};"></div>` + renderCharacterSVG('player');
 
-  // Morph Bars
   const jawPct = Math.min(100, Math.round((state.stats.looks / 240) * 100));
   const physPct = Math.min(100, Math.round(((state.stats.physiqueLevel * 14 + state.stats.looks * 0.4) / 180) * 100));
   const wealthPct = Math.min(100, Math.round((Math.log10(Math.max(10, state.stats.cash + 10)) / 4.2) * 100));
@@ -3121,7 +3248,6 @@ function updateAllUI() {
   document.getElementById('val-bar-wealth').textContent = wealthPct + '%';
   document.getElementById('fill-bar-wealth').style.width = wealthPct + '%';
 
-  // Equipped Summary Pills
   const curOutfit = OUTFITS_CATALOG.find(o => o.id === state.character.outfit);
   const curJewelry = JEWELRY_CATALOG.find(j => j.id === state.character.jewelry);
   document.getElementById('equipped-summary').innerHTML = `
@@ -3182,13 +3308,13 @@ function showToast(msg) {
   el.className = 'toast-msg';
   el.textContent = msg;
   container.appendChild(el);
-  setTimeout(() => { el.remove(); }, 2600);
+  setTimeout(() => { el.remove(); }, 2400);
 }
 
 /* ============================================================================
    10. PERSISTENCE, PASSIVE LOOP, AMBIENT PARTICLES & KEYBOARD HOTKEYS
    ============================================================================ */
-const SAVE_KEY = 'ascend_glowup_save_v2';
+const SAVE_KEY = 'ascend_glowup_save_v3';
 
 function saveGame(notify = false) {
   try {
@@ -3222,7 +3348,6 @@ function resetGameConfirm() {
   }
 }
 
-// Passive Income & Energy Regeneration Tick (Every 1 second)
 setInterval(() => {
   if (!state.setupDone) return;
   const passive = getPassiveIncomePerSec();
@@ -3236,12 +3361,10 @@ setInterval(() => {
   }
 }, 1000);
 
-// Auto-save every 15s
 setInterval(() => {
   if (state.setupDone) saveGame(false);
 }, 15000);
 
-// Ambient Background Luxury Dust Canvas
 (function initAmbientBg() {
   const canvas = document.getElementById('bg-canvas');
   const ctx = canvas.getContext('2d');
@@ -3271,7 +3394,6 @@ setInterval(() => {
   tick();
 })();
 
-// Desktop Keyboard Hotkeys (1-4 tabs, Space/Enter in cutscenes)
 window.addEventListener('keydown', (e) => {
   if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
 
@@ -3290,12 +3412,16 @@ window.addEventListener('keydown', (e) => {
   if (e.key === '4') switchTab('wardrobe');
 });
 
-// Prevent double-tap zoom on mobile touchscreens
 document.addEventListener('dblclick', (e) => { e.preventDefault(); }, { passive: false });
 
-// Boot Initialization
 window.addEventListener('DOMContentLoaded', () => {
   const hasSave = loadGame();
+
+  // Auto-detect mobile/tablet viewport on fresh load to highlight touch mode
+  if (!hasSave && window.innerWidth <= 920) {
+    state.device = 'touch';
+  }
+
   applyTranslations();
   selectDevice(state.device);
 
